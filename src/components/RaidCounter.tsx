@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   Target,
   Trash2,
+  Undo2,
 } from 'lucide-react';
 import {
   DECODER_TIERS,
@@ -132,6 +133,17 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
     return { d1: 0, d2: 0, d3: 0 };
   });
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [undoBanner, setUndoBanner] = useState<{
+    message: string;
+    prevCounts: DecoderCounts;
+    savedLogId?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!undoBanner) return;
+    const timer = window.setTimeout(() => setUndoBanner(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [undoBanner]);
 
   const [raidLogs, setRaidLogs] = useState<RaidLogEntry[]>(() => {
     try {
@@ -215,8 +227,24 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
   };
 
   const handleResetDecoders = () => {
+    if (decoderTotals.totalPieces === 0) return;
     hapticTap('medium');
+    setUndoBanner({
+      message: 'Счётчики декодеров сброшены',
+      prevCounts: { ...counts },
+    });
     setCounts({ d1: 0, d2: 0, d3: 0 });
+  };
+
+  const handleUndo = () => {
+    if (!undoBanner) return;
+    hapticTap('medium');
+    setCounts(undoBanner.prevCounts);
+    if (undoBanner.savedLogId) {
+      const targetId = undoBanner.savedLogId;
+      setRaidLogs((prev) => prev.filter((x) => x.id !== targetId));
+    }
+    setUndoBanner(null);
   };
 
   const handleSendOptimalToLoadout = () => {
@@ -236,10 +264,6 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
   };
 
   const handleSendDecodersToLoadout = () => {
-    if (targetState.calcMode === 'target' && decoderTotals.totalPieces === 0) {
-      handleSendOptimalToLoadout();
-      return;
-    }
     const items: Record<string, number> = {};
     if (counts.d3 > 0) items.decoder_3 = counts.d3;
     if (counts.d2 > 0) items.decoder_2 = counts.d2;
@@ -259,8 +283,9 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
     if (decoderTotals.totalPieces === 0) return;
     hapticNotify('success');
     const isTarget = targetState.calcMode === 'target';
+    const entryId = `${Date.now()}`;
     const entry: RaidLogEntry = {
-      id: `${Date.now()}`,
+      id: entryId,
       buildingName: isTarget
         ? `${selectedBuilding.nameRu}${targetState.nearBunker ? ' (+Бункер)' : ''}`
         : `Рейд (${decoderTotals.totalPoints} очк.)`,
@@ -272,6 +297,11 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
       completed: isTarget ? targetProgress.breached : true,
       timestamp: Date.now(),
     };
+    setUndoBanner({
+      message: 'Запись сохранена в журнал',
+      prevCounts: { ...counts },
+      savedLogId: entryId,
+    });
     setRaidLogs((prev) => [entry, ...prev].slice(0, 30));
     setCounts({ d1: 0, d2: 0, d3: 0 });
   };
@@ -321,9 +351,7 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
     }
   };
 
-  const canSendLoadout =
-    decoderTotals.totalPieces > 0 ||
-    (targetState.calcMode === 'target' && optimalFinish.totalPieces > 0);
+  const canSendSpentLoadout = decoderTotals.totalPieces > 0;
   const canCopy = decoderTotals.totalPieces > 0 || targetState.calcMode === 'target';
 
   const progressBase =
@@ -420,6 +448,7 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
                       id={selectedBuilding.iconId}
                       alt={selectedBuilding.nameRu}
                       size="xs"
+                      eager
                     />
                     <div className="min-w-0">
                       <div className="text-xs sm:text-sm font-semibold text-[var(--ink)] truncate leading-tight">
@@ -634,7 +663,7 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
                         className="min-h-[34px] px-2.5 rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1 hover:opacity-90"
                       >
                         <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
-                        <span>В закуп</span>
+                        <span>Добить в закуп</span>
                       </button>
                     </div>
                   )}
@@ -646,8 +675,8 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
                   <div>
                     <div className="text-xs text-[var(--ink-muted)]">Сносят защиты</div>
                     <div className="font-display text-4xl sm:text-5xl font-bold font-mono-num tracking-tight text-[var(--ink)] leading-none mt-1">
-                      {decoderTotals.totalPoints}
-                      <span className="text-sm sm:text-base font-normal text-[var(--ink-muted)] ml-1.5">
+                      {decoderTotals.totalPoints}{' '}
+                      <span className="text-sm sm:text-base font-normal text-[var(--ink-muted)]">
                         очк.
                       </span>
                     </div>
@@ -721,7 +750,7 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                    <ItemIcon id={dec.id} alt={dec.shortName} size="sm" rarity={dec.rarity} />
+                    <ItemIcon id={dec.id} alt={dec.shortName} size="sm" rarity={dec.rarity} eager />
                     <div className="min-w-0 flex-1">
                       <div
                         className="text-sm font-bold leading-tight truncate"
@@ -781,16 +810,39 @@ export function RaidCounter({ onAddToLoadout, onBurnedCostChange }: RaidCounterP
             })}
           </div>
 
+          {/* Undo Banner after saving to journal or resetting decoders */}
+          {undoBanner && (
+            <div
+              role="status"
+              data-testid="raid-undo-banner"
+              className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-2 flex items-center justify-between gap-2"
+            >
+              <span className="text-xs font-medium text-[var(--ink)] truncate">
+                {undoBanner.message}
+              </span>
+              <button
+                type="button"
+                onClick={handleUndo}
+                className="min-h-[30px] px-2.5 rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+              >
+                <Undo2 className="w-3.5 h-3.5 shrink-0" />
+                <span>Отменить</span>
+              </button>
+            </div>
+          )}
+
           {/* Action Controls */}
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={handleSendDecodersToLoadout}
-              disabled={!canSendLoadout}
-              className="min-h-[44px] px-3 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs sm:text-sm font-semibold disabled:opacity-35 inline-flex items-center justify-center gap-1.5 hover:opacity-90 whitespace-nowrap"
+              disabled={!canSendSpentLoadout}
+              className="min-h-[44px] px-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-[11px] sm:text-xs font-semibold disabled:opacity-35 inline-flex items-center justify-center gap-1.5 hover:opacity-90 whitespace-nowrap"
             >
-              <ShoppingBag className="w-4 h-4 shrink-0" />
-              <span>В закуп</span>
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                {targetState.calcMode === 'target' ? 'Потраченное в закуп' : 'В закуп'}
+              </span>
             </button>
 
             <button

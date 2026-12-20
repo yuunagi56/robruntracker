@@ -192,11 +192,11 @@ export function FederalRaidTimer({ variant = 'full', onOpenSettings }: FederalRa
           className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg)] px-2.5 text-xs font-medium text-[var(--ink)]"
         >
           <option value={0}>День 1 (сегодня)</option>
-          <option value={1}>День 2 (1 дн. назад)</option>
-          <option value={2}>День 3 (2 дн. назад)</option>
-          <option value={3}>День 4 (3 дн. назад)</option>
-          <option value={4}>День 5 (4 дн. назад)</option>
-          <option value={5}>День 6 (5 дн. назад)</option>
+          <option value={1}>День 2 (−1 дн.)</option>
+          <option value={2}>День 3 (−2 дн.)</option>
+          <option value={3}>День 4 (−3 дн.)</option>
+          <option value={4}>День 5 (−4 дн.)</option>
+          <option value={5}>День 6 (−5 дн.)</option>
           <option value={6}>День 7 (финал)</option>
         </select>
       </div>

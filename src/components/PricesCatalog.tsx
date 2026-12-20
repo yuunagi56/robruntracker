@@ -207,7 +207,10 @@ export function PricesCatalog({
           </h1>
           <p className="text-xs text-[var(--ink-muted)] mt-0.5">
             {scopedItems.length}{' '}
-            {pluralizeRu(scopedItems.length, 'предмет', 'предмета', 'предметов')} · жмите «+», чтобы посчитать профит рейда
+            {pluralizeRu(scopedItems.length, 'предмет', 'предмета', 'предметов')} ·{' '}
+            {scope === 'loot'
+              ? 'жмите «+», чтобы посчитать профит рейда'
+              : 'цены покупки и продажи построек и верстаков'}
           </p>
         </div>
 
@@ -288,7 +291,7 @@ export function PricesCatalog({
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Поиск предмета (BIG EGG, слиток, часы, ключ)..."
+            placeholder="Поиск лута (слиток, часы, ключ)..."
             className="w-full min-h-[44px] pl-9 pr-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
           />
           {search && (
@@ -326,7 +329,7 @@ export function PricesCatalog({
             }
             className="w-full min-h-[42px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink)]"
           >
-            <option value="per-slot">Выгоднее за слот ($/сл.)</option>
+            <option value="per-slot">Выгоднее ($/сл.)</option>
             <option value="price-desc">Дорогие сверху</option>
             <option value="price-asc">Дешёвые сверху</option>
             <option value="name">По алфавиту</option>
@@ -336,7 +339,7 @@ export function PricesCatalog({
 
       {/* Item Cards */}
       <div className="space-y-2.5">
-        {filtered.slice(0, 120).map((item) => {
+        {filtered.slice(0, 120).map((item, idx) => {
           const inBag = lootBag[item.id] ?? 0;
           const slots = getItemSlots(item.id);
           const avgPrice = getAvgValue(item);
@@ -346,14 +349,20 @@ export function PricesCatalog({
           return (
             <div
               key={item.id}
-              className={`rounded-2xl border p-3 flex items-center justify-between gap-3 transition-colors ${
+              className={`rounded-2xl border p-3 flex items-center justify-between gap-2.5 transition-colors ${
                 inBag > 0
                   ? 'border-[var(--accent)] bg-[var(--surface-elevated)]'
                   : 'border-[var(--border)] bg-[var(--surface)]'
               }`}
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <ItemIcon id={item.id} alt={item.nameRu} size="lg" rarity={item.rarity} />
+                <ItemIcon
+                  id={item.id}
+                  alt={item.nameRu}
+                  size="lg"
+                  rarity={item.rarity}
+                  eager={idx < 6}
+                />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold text-[var(--ink)] leading-snug break-words">
                     {item.nameRu}
@@ -388,25 +397,25 @@ export function PricesCatalog({
               </div>
 
               {scope === 'loot' && (
-                <div className="flex items-center gap-1 shrink-0">
+                <div className="flex items-center justify-end gap-1 shrink-0 w-[92px]">
                   {inBag > 0 ? (
                     <>
                       <button
                         type="button"
                         aria-label={`Убрать ${item.nameRu} из добычи`}
                         onClick={() => updateBag(item.id, -1)}
-                        className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink)]"
+                        className="w-8 h-9 rounded-xl border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink)]"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="w-6 text-center font-mono-num text-xs font-bold text-[var(--ink)]">
+                      <span className="w-5 text-center font-mono-num text-xs font-bold text-[var(--ink)]">
                         {inBag}
                       </span>
                       <button
                         type="button"
                         aria-label={`Добавить ${item.nameRu} в добычу`}
                         onClick={() => updateBag(item.id, 1)}
-                        className="w-9 h-9 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center"
+                        className="w-8 h-9 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -416,9 +425,9 @@ export function PricesCatalog({
                       type="button"
                       aria-label={`Добавить ${item.nameRu} в добычу`}
                       onClick={() => updateBag(item.id, 1)}
-                      className="min-h-[40px] px-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] flex items-center justify-center gap-1 text-xs font-semibold text-[var(--ink)] shrink-0"
+                      className="w-full min-h-[36px] px-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] flex items-center justify-center gap-1 text-xs font-semibold text-[var(--ink)] whitespace-nowrap"
                     >
-                      <Plus className="w-4 h-4" />
+                      <Plus className="w-3.5 h-3.5 shrink-0" />
                       <span>В лут</span>
                     </button>
                   )}
@@ -453,10 +462,13 @@ export function PricesCatalog({
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs font-semibold text-[var(--ink)] truncate">
-                    Лут {formatUsd(bagSummary.avg)} · {bagSummary.count} шт. ({bagSummary.slots}&nbsp;сл.)
+                    Лут {formatUsd(bagSummary.avg)} · {bagSummary.count}&nbsp;шт. ({bagSummary.slots}&nbsp;сл.)
                   </div>
-                  <div className="text-[11px] font-mono-num text-[var(--ink-muted)] truncate">
-                    {includeLoadoutCost ? `Закуп −${formatUsd(loadoutCost)}` : 'Без вычета закупа'}
+                  <div
+                    data-testid="prices-profit-subline"
+                    className="text-[10.5px] sm:text-[11px] font-mono-num text-[var(--ink-muted)] truncate"
+                  >
+                    {includeLoadoutCost ? `Закуп −${formatUsd(loadoutCost)}` : 'Без закупа'}
                     {raidBurnedCost > 0 ? ` · Взлом −${formatUsd(raidBurnedCost)}` : ''}
                   </div>
                 </div>
@@ -571,37 +583,42 @@ export function PricesCatalog({
             {bagSummary.entries.map((entry) => (
               <div
                 key={entry.id}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 flex items-center justify-between gap-2.5"
+                data-testid={`profit-loot-row-${entry.id}`}
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 flex items-center justify-between gap-2"
               >
-                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
                   <ItemIcon id={entry.id} alt={entry.nameRu} size="sm" rarity={entry.rarity} />
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 overflow-hidden">
                     <div className="text-xs sm:text-sm font-semibold text-[var(--ink)] leading-snug break-words">
                       {entry.nameRu}
                     </div>
-                    <div className="text-[11px] font-mono-num text-[var(--ink-muted)] whitespace-nowrap">
-                      {formatUsdRange(entry.minEach * entry.qty, entry.maxEach * entry.qty)} ·{' '}
-                      {entry.slotsTotal}&nbsp;сл.
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 font-mono-num">
+                      <span className="text-[11px] text-[var(--ink-muted)] whitespace-nowrap">
+                        {formatUsdRange(entry.minEach * entry.qty, entry.maxEach * entry.qty)}
+                      </span>
+                      <span className="px-1.5 py-0.5 rounded-md border border-[var(--border)] bg-[var(--bg)] text-[10px] font-semibold text-[var(--ink-secondary)] whitespace-nowrap">
+                        {entry.slotsTotal}&nbsp;сл.
+                      </span>
                     </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
-                    aria-label="Уменьшить"
+                    aria-label={`Уменьшить ${entry.nameRu}`}
                     onClick={() => updateBag(entry.id, -1)}
-                    className="w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink)]"
+                    className="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink)]"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
-                  <span className="w-6 text-center font-mono-num text-xs font-bold text-[var(--ink)]">
+                  <span className="w-5 text-center font-mono-num text-xs font-bold text-[var(--ink)]">
                     {entry.qty}
                   </span>
                   <button
                     type="button"
-                    aria-label="Увеличить"
+                    aria-label={`Увеличить ${entry.nameRu}`}
                     onClick={() => updateBag(entry.id, 1)}
-                    className="w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink)]"
+                    className="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink)]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>

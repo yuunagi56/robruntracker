@@ -7,6 +7,7 @@ interface ItemIconProps {
   alt: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   rarity?: string;
+  eager?: boolean;
   className?: string;
 }
 
@@ -18,7 +19,14 @@ const SIZE_CLASSES: Record<NonNullable<ItemIconProps['size']>, string> = {
   xl: 'w-20 h-20 sm:w-[88px] sm:h-[88px] p-2',
 };
 
-export function ItemIcon({ id, alt, size = 'md', rarity, className = '' }: ItemIconProps) {
+export function ItemIcon({
+  id,
+  alt,
+  size = 'md',
+  rarity,
+  eager = false,
+  className = '',
+}: ItemIconProps) {
   const localSrc = getIconSrc(id);
   const [stage, setStage] = useState<'local' | 'wiki' | 'fallback'>(localSrc ? 'local' : 'wiki');
 
@@ -42,7 +50,7 @@ export function ItemIcon({ id, alt, size = 'md', rarity, className = '' }: ItemI
         <img
           src={src}
           alt={alt}
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain select-none"

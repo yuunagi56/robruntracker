@@ -3,6 +3,8 @@ import type { ResolvedThemeId, ThemeId } from '../types';
 interface TelegramWebApp {
   ready: () => void;
   expand: () => void;
+  version?: string;
+  isVersionAtLeast?: (version: string) => boolean;
   colorScheme?: 'light' | 'dark';
   setHeaderColor?: (color: string) => void;
   setBackgroundColor?: (color: string) => void;
@@ -34,6 +36,29 @@ const THEME_HEX: Record<ResolvedThemeId, string> = {
   paper: '#f6f6f8',
 };
 
+function supportsWebAppVersion(tg: TelegramWebApp | undefined, minVersion: string): boolean {
+  if (!tg) return false;
+  try {
+    if (typeof tg.isVersionAtLeast === 'function') {
+      return tg.isVersionAtLeast(minVersion);
+    }
+    if (typeof tg.version === 'string') {
+      const a = tg.version.split('.').map(Number);
+      const b = minVersion.split('.').map(Number);
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        const av = a[i] || 0;
+        const bv = b[i] || 0;
+        if (av > bv) return true;
+        if (av < bv) return false;
+      }
+      return true;
+    }
+  } catch {
+    // ignore
+  }
+  return false;
+}
+
 export function resolveTheme(theme: ThemeId): ResolvedThemeId {
   if (theme === 'noir' || theme === 'paper') return theme;
   try {
@@ -63,7 +88,7 @@ export function initTelegramWebApp(theme: ThemeId): void {
 
 export function syncTelegramTheme(theme: ThemeId): void {
   const tg = window.Telegram?.WebApp;
-  if (!tg) return;
+  if (!tg || !supportsWebAppVersion(tg, '6.1')) return;
   const resolved = resolveTheme(theme);
   const hex = THEME_HEX[resolved];
   try {
@@ -75,16 +100,20 @@ export function syncTelegramTheme(theme: ThemeId): void {
 }
 
 export function hapticTap(style: 'light' | 'medium' | 'heavy' = 'light'): void {
+  const tg = window.Telegram?.WebApp;
+  if (!supportsWebAppVersion(tg, '6.1')) return;
   try {
-    window.Telegram?.WebApp?.HapticFeedback?.impactOccurred(style);
+    tg?.HapticFeedback?.impactOccurred(style);
   } catch {
     // Ignore outside Telegram
   }
 }
 
 export function hapticNotify(type: 'success' | 'warning' | 'error' = 'success'): void {
+  const tg = window.Telegram?.WebApp;
+  if (!supportsWebAppVersion(tg, '6.1')) return;
   try {
-    window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(type);
+    tg?.HapticFeedback?.notificationOccurred(type);
   } catch {
     // Ignore outside Telegram
   }

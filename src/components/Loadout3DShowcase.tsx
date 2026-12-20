@@ -1486,10 +1486,10 @@ export function Loadout3DShowcase({
             data-testid="loadout-3d-canvas-wrap"
             className={`w-full transition-[height] duration-200 ${
               expanded
-                ? 'h-[310px]'
+                ? 'h-[300px]'
                 : compact
-                ? 'h-[176px]'
-                : 'h-[184px] sm:h-[210px]'
+                ? 'h-[156px]'
+                : 'h-[156px] sm:h-[200px]'
             }`}
             style={{ touchAction: 'none' }}
           />

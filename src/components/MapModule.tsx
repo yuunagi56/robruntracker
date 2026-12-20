@@ -19,6 +19,7 @@ import {
 import mapPinsRaw from '../data/map-pins.json';
 import { MAP_SUMMARY, formatUsd, getRarityColorVar } from '../data/catalog';
 import type { MapPin } from '../types';
+import { buildMapClusters, type PinCluster } from '../utils/mapClustering';
 import { hapticNotify, hapticTap } from '../utils/telegram';
 import { BottomSheet } from './BottomSheet';
 import { ItemIcon } from './ItemIcon';
@@ -54,15 +55,15 @@ const CATEGORIES = [
 const DISTRICT_LABELS = [
   { name: 'ЛОРЕН-ХИЛЛЗ', xPct: 29.5, yPct: 11.5 },
   { name: 'САННИ-БИЧ', xPct: 19.5, yPct: 39.5 },
-  { name: 'ПАРКСАЙД', xPct: 49.5, yPct: 52.5 },
+  { name: 'ПАРКСАЙД', xPct: 49.5, yPct: 47.5 },
   { name: 'ДАУНТАУН', xPct: 78.2, yPct: 26.2 },
 ];
 
-// Positioned cleanly clear of Parkside red S-tier heist markers
+// Inset cleanly from viewport edges and clear of Parkside / Downtown pins
 const SERVICE_MARKERS = [
-  { id: 'exit-west', kind: 'exit' as const, label: 'Выход · Запад', xPct: 6.2, yPct: 74.8 },
-  { id: 'exit-east', kind: 'exit' as const, label: 'Выход · Восток', xPct: 93.8, yPct: 74.8 },
-  { id: 'hospital', kind: 'hospital' as const, label: 'Больница (Спавн)', xPct: 58.6, yPct: 61.5 },
+  { id: 'exit-west', kind: 'exit' as const, label: 'Выход · Запад', xPct: 10.5, yPct: 77.8 },
+  { id: 'exit-east', kind: 'exit' as const, label: 'Выход · Восток', xPct: 89.2, yPct: 73.5 },
+  { id: 'hospital', kind: 'hospital' as const, label: 'Больница (Спавн)', xPct: 52.0, yPct: 59.5 },
 ];
 
 const TIER_META: Record<MapPin['tier'], { color: string; label: string; rank: number }> = {
@@ -73,63 +74,6 @@ const TIER_META: Record<MapPin['tier'], { color: string; label: string; rank: nu
 };
 
 type KeyFilterMode = 'all' | 'no-key' | 'need-key';
-
-interface PinCluster {
-  id: string;
-  pins: MapPin[];
-  xPct: number;
-  yPct: number;
-  topTier: MapPin['tier'];
-}
-
-function buildClusters(pins: MapPin[], zoom: number): PinCluster[] {
-  if (zoom >= 1.65) {
-    return pins.map((p) => ({
-      id: p.id,
-      pins: [p],
-      xPct: p.xPct,
-      yPct: p.yPct,
-      topTier: p.tier,
-    }));
-  }
-
-  const threshold = zoom < 1.25 ? 7.2 : 5.0;
-  const used = new Set<string>();
-  const clusters: PinCluster[] = [];
-
-  for (const pin of pins) {
-    if (used.has(pin.id)) continue;
-    const group: MapPin[] = [pin];
-    used.add(pin.id);
-
-    for (const other of pins) {
-      if (used.has(other.id)) continue;
-      const dx = pin.xPct - other.xPct;
-      const dy = pin.yPct - other.yPct;
-      if (Math.hypot(dx, dy) <= threshold) {
-        group.push(other);
-        used.add(other.id);
-      }
-    }
-
-    const avgX = group.reduce((s, p) => s + p.xPct, 0) / group.length;
-    const avgY = group.reduce((s, p) => s + p.yPct, 0) / group.length;
-    const topTier = group.reduce<MapPin['tier']>(
-      (best, p) => (TIER_META[p.tier].rank > TIER_META[best].rank ? p.tier : best),
-      group[0].tier
-    );
-
-    clusters.push({
-      id: group.length === 1 ? group[0].id : `cluster-${group.map((g) => g.id).join('_')}`,
-      pins: group,
-      xPct: avgX,
-      yPct: avgY,
-      topTier,
-    });
-  }
-
-  return clusters;
-}
 
 interface MapModuleProps {
   onAddToLoadout: (items: Record<string, number>, label: string) => void;
@@ -416,7 +360,7 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
     });
   }, [selectedDistrict, selectedCategory, keyFilter, search]);
 
-  const clusters = useMemo(() => buildClusters(matchingPins, zoom), [matchingPins, zoom]);
+  const clusters = useMemo(() => buildMapClusters(matchingPins, zoom), [matchingPins, zoom]);
 
   const selectedPin = useMemo(
     () => MAP_PINS.find((p) => p.id === selectedPinId) ?? MAP_PINS[0],
@@ -429,6 +373,25 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
         (a, b) => TIER_META[b.tier].rank - TIER_META[a.tier].rank || b.totalPoints - a.totalPoints
       ),
     [matchingPins]
+  );
+
+  const zoomToClusterArea = useCallback(
+    (cluster: PinCluster) => {
+      const vp = viewportRef.current;
+      const content = contentRef.current;
+      const nextZoom = 2.1;
+      if (vp && content) {
+        const targetX = (cluster.xPct / 100) * content.offsetWidth;
+        const targetY = (cluster.yPct / 100) * content.offsetHeight;
+        const rawPanX = vp.clientWidth / 2 - targetX * nextZoom;
+        const rawPanY = vp.clientHeight / 2 - targetY * nextZoom;
+        setZoom(nextZoom);
+        setPan(clampPan(rawPanX, rawPanY, nextZoom));
+      } else {
+        setZoom(nextZoom);
+      }
+    },
+    [clampPan]
   );
 
   const handleOpenPin = (pinId: string) => {
@@ -446,25 +409,15 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
       return;
     }
     hapticTap('medium');
+    // Immediately zoom into the cluster so it splits into individual pins AND open its quick-pick sheet
+    zoomToClusterArea(cluster);
     setClusterPicker(cluster);
   };
 
   const handleZoomToCluster = (cluster: PinCluster) => {
     hapticTap('light');
     setClusterPicker(null);
-    const vp = viewportRef.current;
-    const content = contentRef.current;
-    const nextZoom = 2.1;
-    if (vp && content) {
-      const targetX = (cluster.xPct / 100) * content.offsetWidth;
-      const targetY = (cluster.yPct / 100) * content.offsetHeight;
-      const rawPanX = vp.clientWidth / 2 - targetX * nextZoom;
-      const rawPanY = vp.clientHeight / 2 - targetY * nextZoom;
-      setZoom(nextZoom);
-      setPan(clampPan(rawPanX, rawPanY, nextZoom));
-    } else {
-      setZoom(nextZoom);
-    }
+    zoomToClusterArea(cluster);
   };
 
   const handleAddKeyRequirements = (keyEntry: MapPin['keys'][number]) => {
@@ -633,14 +586,18 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
                 <button
                   key={cluster.id}
                   type="button"
-                  aria-label={`Группа из ${cluster.pins.length} зданий`}
-                  onClick={() => handleTapCluster(cluster)}
+                  data-testid="map-cluster-btn"
+                  aria-label={`Кластер: ${cluster.pins.length} зданий`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleTapCluster(cluster);
+                  }}
                   style={{
                     left: `${cluster.xPct}%`,
                     top: `${cluster.yPct}%`,
                     borderColor: tierColor,
                   }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-[#09090b]/92 border-2 text-white font-mono-num text-xs font-bold flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.6)] active:scale-95 transition-transform"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-[#09090b]/92 border-2 text-white font-mono-num text-xs font-bold flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.6)] active:scale-95 transition-transform cursor-pointer"
                 >
                   {cluster.pins.length}
                 </button>
@@ -653,7 +610,10 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
                 type="button"
                 title={`${singlePin.nameRu} (${singlePin.district})`}
                 aria-label={`${singlePin.nameRu} — ${singlePin.district}`}
-                onClick={() => handleOpenPin(singlePin.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpenPin(singlePin.id);
+                }}
                 style={{
                   left: `${singlePin.xPct}%`,
                   top: `${singlePin.yPct}%`,
@@ -661,7 +621,7 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
                     ? `0 0 0 2.5px ${tierColor}, 0 0 0 5px rgba(0,0,0,0.8)`
                     : `0 0 0 2px ${tierColor}, 0 2px 5px rgba(0,0,0,0.6)`,
                 }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-150 ${
+                className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-150 cursor-pointer ${
                   isSelected
                     ? 'z-30 w-[6.2%] aspect-square min-w-[28px] min-h-[28px] bg-black/20 scale-110'
                     : 'z-20 w-[5.5%] aspect-square min-w-[24px] min-h-[24px] bg-transparent hover:scale-110'
@@ -904,12 +864,19 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
                     style={{ backgroundColor: tierMeta.color }}
                   />
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold text-[var(--ink)] leading-snug">
+                    <div className="text-sm font-semibold text-[var(--ink)] leading-snug truncate">
                       {pin.nameRu}
                     </div>
-                    <div className="text-xs text-[var(--ink-muted)] mt-0.5">
-                      {pin.district} · {pin.category}
-                      {pin.keys.length > 0 ? ' · Нужен ключ' : ''}
+                    <div className="text-xs text-[var(--ink-muted)] mt-0.5 flex flex-wrap items-center gap-x-1 gap-y-0.5">
+                      <span className="whitespace-nowrap">{pin.district}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="whitespace-nowrap">{pin.category}</span>
+                      {pin.keys.length > 0 && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="whitespace-nowrap">Нужен&nbsp;ключ</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>

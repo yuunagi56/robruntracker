@@ -293,48 +293,67 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
   };
 
   return (
-    <div className="space-y-3.5 pb-floating-safe">
-      {/* Header + Save Loadout & Budget Actions */}
-      <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0">
-            <h1 className="font-display text-lg sm:text-2xl font-semibold tracking-tight text-[var(--ink)] leading-tight">
-              Конструктор закупа
-            </h1>
-            <p className="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">
-              {BUYABLE_WEAPON_GROUPS.length} моделей ({BUYABLE_WEAPONS.length} мод.) · только покупное
-            </p>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              disabled={cartSummary.totalCount === 0}
-              onClick={() => {
-                hapticTap('medium');
-                setPresetName('');
-                setSaveSheetOpen(true);
-              }}
-              className="min-h-[36px] px-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap disabled:opacity-35 transition-opacity"
-            >
-              <BookmarkPlus className="w-3.5 h-3.5 shrink-0" />
-              <span>Сохранить</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                hapticTap('light');
-                setShowBudgetPanel((v) => !v);
-              }}
-              className={`min-h-[36px] px-2.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
-                showBudgetPanel
-                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span>На бюджет</span>
-            </button>
-          </div>
+    <div className={`space-y-3 ${cartSummary.totalCount > 0 ? 'pb-floating-safe' : 'pb-6'}`}>
+      {/* Header + Save, Budget & Bag Quick Controls */}
+      <div className="space-y-2">
+        <div className="min-w-0">
+          <h1 className="font-display text-lg sm:text-2xl font-semibold tracking-tight text-[var(--ink)] leading-tight">
+            Конструктор закупа
+          </h1>
+          <p className="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">
+            {BUYABLE_WEAPON_GROUPS.length} моделей ({BUYABLE_WEAPONS.length} мод.) · только покупное
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            disabled={cartSummary.totalCount === 0}
+            onClick={() => {
+              hapticTap('medium');
+              setPresetName('');
+              setSaveSheetOpen(true);
+            }}
+            className="min-h-[34px] px-2 sm:px-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-35 transition-opacity"
+          >
+            <BookmarkPlus className="w-3.5 h-3.5 shrink-0" />
+            <span>Сохранить</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              hapticTap('light');
+              setShowBudgetPanel((v) => !v);
+            }}
+            className={`min-h-[34px] px-2 sm:px-2.5 rounded-xl border text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
+              showBudgetPanel
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>На бюджет</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              hapticTap('light');
+              setBagSheetOpen(true);
+            }}
+            aria-label="Выбрать сумку"
+            className={`min-h-[34px] px-2 sm:px-2.5 rounded-xl border text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
+              cartSummary.isOverloaded
+                ? 'border-[var(--danger)] bg-[var(--danger)]/10 text-[var(--danger)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]'
+            }`}
+          >
+            <Backpack className="w-3.5 h-3.5 shrink-0" />
+            <span>{formatBagShortName(activeBag)}</span>
+            <span className="font-mono-num text-[11px] opacity-75">
+              · {activeBag.slots}&nbsp;сл.
+            </span>
+            <ChevronDown className="w-3 h-3 shrink-0 opacity-75" />
+          </button>
         </div>
 
         {/* Collapsible Interactive 3D Loadout Showcase (no duplicate price/count badges) */}
@@ -609,7 +628,7 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
               Оружие по выбранным фильтрам не найдено.
             </div>
           ) : (
-            filteredWeaponGroups.map((wg) => {
+            filteredWeaponGroups.map((wg, wgIdx) => {
               const activeMk = selectedMkByBase[wg.baseKey] ?? wg.variants[0].mk;
               const activeVariant =
                 wg.variants.find((v) => v.mk === activeMk) ?? wg.variants[0];
@@ -639,45 +658,51 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
                         className="shrink-0 focus:outline-none"
                         aria-label={`Показать характеристики ${wg.baseName}`}
                       >
-                        <ItemIcon id={w.id} alt={w.nameRu} size="lg" rarity={w.rarity} />
+                        <ItemIcon
+                          id={w.id}
+                          alt={w.nameRu}
+                          size="lg"
+                          rarity={w.rarity}
+                          eager={wgIdx < 6}
+                        />
                       </button>
 
-                      <div className="min-w-0 flex-1">
-                        {/* Header row: Title + Meta + Expand chevron */}
-                        <div className="flex items-start justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => toggleWeaponExpand(wg.baseKey)}
-                            className="min-w-0 flex-1 text-left focus:outline-none"
-                          >
-                            <div className="flex items-center gap-1">
-                              <span className="text-sm sm:text-base font-semibold text-[var(--ink)] leading-snug truncate">
-                                {wg.baseName}
-                              </span>
-                              <ChevronDown
-                                className={`w-4 h-4 text-[var(--ink-muted)] shrink-0 transition-transform ${
-                                  isExpanded ? 'rotate-180' : ''
-                                }`}
-                              />
-                            </div>
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs mt-0.5">
-                              <span className="font-semibold" style={{ color: rarityColor }}>
-                                {w.rarity}
-                              </span>
-                              <span className="text-[var(--ink-muted)] font-mono-num whitespace-nowrap">
-                                DPS {w.dps} · {slots}&nbsp;сл.
-                              </span>
-                            </div>
-                          </button>
-
-                          {/* Price */}
-                          <div className="flex flex-col items-end shrink-0">
-                            <span className="font-mono-num text-sm font-bold text-[var(--ink)] whitespace-nowrap">
-                              {unitPrice > 0 ? formatUsd(unitPrice) : 'Только лут'}
+                      <button
+                        type="button"
+                        onClick={() => toggleWeaponExpand(wg.baseKey)}
+                        className="min-w-0 flex-1 text-left focus:outline-none"
+                      >
+                        {/* Row 1: Title + Chevron + Price */}
+                        <div className="flex items-baseline justify-between gap-2">
+                          <div className="flex items-center gap-1 min-w-0">
+                            <span className="text-sm sm:text-base font-semibold text-[var(--ink)] leading-snug truncate">
+                              {wg.baseName}
                             </span>
+                            <ChevronDown
+                              className={`w-4 h-4 text-[var(--ink-muted)] shrink-0 transition-transform ${
+                                isExpanded ? 'rotate-180' : ''
+                              }`}
+                            />
                           </div>
+                          <span className="font-mono-num text-sm font-bold text-[var(--ink)] whitespace-nowrap shrink-0">
+                            {unitPrice > 0 ? formatUsd(unitPrice) : 'Только лут'}
+                          </span>
                         </div>
-                      </div>
+                        {/* Row 2: Rarity + DPS + Slots (full width) */}
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs mt-0.5">
+                          <span className="font-semibold" style={{ color: rarityColor }}>
+                            {w.rarity}
+                          </span>
+                          <span className="text-[var(--ink-muted)] font-mono-num whitespace-nowrap">
+                            DPS {w.dps} · {slots}&nbsp;сл.
+                          </span>
+                        </div>
+                        {/* Row 3: Tier-varying stats (full width so ADS never truncates on 360px) */}
+                        <div className="text-[11px] font-mono-num text-[var(--ink-secondary)] mt-1 whitespace-nowrap">
+                          Маг.&nbsp;{w.magazine} · {w.rangeM}&nbsp;м
+                          {w.ads ? ` · ${w.ads}` : ''}
+                        </div>
+                      </button>
                     </div>
 
                     {/* Full-Width Bottom Row: [Mk1 | Mk2 | Mk3] + Add/Stepper (zero overflow at 360px) */}
@@ -815,7 +840,7 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
               Предметы по выбранным фильтрам не найдены.
             </div>
           ) : (
-            filteredGear.map((item) => {
+            filteredGear.map((item, itemIdx) => {
               const qty = cart[item.id] ?? 0;
               const unitPrice = getItemBuyPrice(item);
               const rarityColor = getRarityColorVar(item.rarity);
@@ -825,14 +850,20 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
               return (
                 <div
                   key={item.id}
-                  className={`rounded-2xl border p-3 flex items-center justify-between gap-3 transition-colors ${
+                  className={`rounded-2xl border p-3 flex items-center justify-between gap-2.5 transition-colors ${
                     qty > 0
                       ? 'border-[var(--accent)] bg-[var(--surface-elevated)]'
                       : 'border-[var(--border)] bg-[var(--surface)]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <ItemIcon id={item.id} alt={item.nameRu} size="lg" rarity={item.rarity} />
+                    <ItemIcon
+                      id={item.id}
+                      alt={item.nameRu}
+                      size="lg"
+                      rarity={item.rarity}
+                      eager={itemIdx < 6}
+                    />
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold text-[var(--ink)] leading-snug">
                         {item.nameRu}
@@ -866,25 +897,25 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center justify-end gap-1 shrink-0 w-[92px]">
                     {qty > 0 ? (
                       <>
                         <button
                           type="button"
                           aria-label={`Убрать ${item.nameRu}`}
                           onClick={() => setQty(item.id, -1)}
-                          className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink)]"
+                          className="w-8 h-9 rounded-xl border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink)]"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
-                        <span className="w-6 text-center font-mono-num text-xs font-bold text-[var(--ink)]">
+                        <span className="w-5 text-center font-mono-num text-xs font-bold text-[var(--ink)]">
                           {qty}
                         </span>
                         <button
                           type="button"
                           aria-label={`Добавить ${item.nameRu}`}
                           onClick={() => setQty(item.id, 1)}
-                          className="w-9 h-9 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center"
+                          className="w-8 h-9 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
@@ -892,11 +923,12 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
                     ) : (
                       <button
                         type="button"
-                        aria-label={`Добавить ${item.nameRu}`}
+                        aria-label={`Добавить ${item.nameRu} в закуп`}
                         onClick={() => setQty(item.id, 1)}
-                        className="w-10 h-10 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] flex items-center justify-center text-[var(--ink)]"
+                        className="w-full min-h-[36px] px-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-xs font-semibold text-[var(--ink)] inline-flex items-center justify-center gap-1 whitespace-nowrap"
                       >
-                        <Plus className="w-5 h-5" />
+                        <Plus className="w-3.5 h-3.5 shrink-0" />
+                        <span>В закуп</span>
                       </button>
                     )}
                   </div>
@@ -907,79 +939,81 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
         </div>
       )}
 
-      {/* Floating Cart Bar flush with Bottom Tab Bar — clean 2-line left + shrink-0 total right */}
-      <div
-        className="fixed left-0 right-0 z-30 px-3 pt-3 pb-2.5 pointer-events-none"
-        style={{
-          bottom: 'calc(var(--tabbar-height) + max(0.5rem, env(safe-area-inset-bottom)) - 1px)',
-          background:
-            'linear-gradient(to bottom, transparent 0%, var(--bg) 38%, var(--bg) 100%)',
-        }}
-      >
-        <div className="max-w-xl mx-auto pointer-events-auto">
-          <div
-            data-testid="loadout-floating-capsule"
-            className="w-full rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-2xl border"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-ink)',
-              borderColor: cartSummary.isOverloaded ? 'var(--danger)' : 'transparent',
-            }}
-          >
-            {/* Left two-line stack: Count on top, clickable Bag pill below */}
-            <div className="min-w-0 flex-1 flex flex-col items-start gap-1">
+      {/* Floating Cart Bar — hidden while cart is empty so first screen stays open */}
+      {cartSummary.totalCount > 0 && (
+        <div
+          className="fixed left-0 right-0 z-30 px-3 pt-3 pb-2.5 pointer-events-none"
+          style={{
+            bottom: 'calc(var(--tabbar-height) + max(0.5rem, env(safe-area-inset-bottom)) - 1px)',
+            background:
+              'linear-gradient(to bottom, transparent 0%, var(--bg) 38%, var(--bg) 100%)',
+          }}
+        >
+          <div className="max-w-xl mx-auto pointer-events-auto">
+            <div
+              data-testid="loadout-floating-capsule"
+              className="w-full rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-2xl border"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--accent-ink)',
+                borderColor: cartSummary.isOverloaded ? 'var(--danger)' : 'transparent',
+              }}
+            >
+              {/* Left two-line stack: Count on top, clickable Bag pill below */}
+              <div className="min-w-0 flex-1 flex flex-col items-start gap-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    hapticTap('medium');
+                    setCartSheetOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 max-w-full text-left focus:outline-none"
+                >
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
+                  <span className="text-xs sm:text-sm font-bold leading-tight whitespace-nowrap">
+                    Сборка · {cartSummary.totalCount}&nbsp;шт.
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    hapticTap('light');
+                    setBagSheetOpen(true);
+                  }}
+                  className="min-h-[24px] px-2 py-0.5 rounded-lg text-[11px] font-mono-num font-semibold inline-flex items-center gap-1 max-w-full transition-opacity hover:opacity-90"
+                  style={{
+                    backgroundColor: cartSummary.isOverloaded
+                      ? 'rgba(239, 68, 68, 0.25)'
+                      : 'rgba(128, 128, 128, 0.22)',
+                  }}
+                  aria-label="Сменить сумку"
+                >
+                  {cartSummary.isOverloaded && <AlertTriangle className="w-3 h-3 shrink-0" />}
+                  <span className="whitespace-nowrap">
+                    {cartSummary.totalSlots}/{activeBag.slots}&nbsp;сл. ·{' '}
+                    {formatBagShortName(activeBag)}
+                  </span>
+                  <ChevronDown className="w-3 h-3 shrink-0 opacity-80" />
+                </button>
+              </div>
+
+              {/* Right: shrink-0 total price */}
               <button
                 type="button"
                 onClick={() => {
                   hapticTap('medium');
                   setCartSheetOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 max-w-full text-left focus:outline-none"
+                className="font-display text-lg sm:text-xl font-bold font-mono-num whitespace-nowrap shrink-0 text-right leading-none"
               >
-                <ShoppingBag className="w-4 h-4 shrink-0" />
-                <span className="text-xs sm:text-sm font-bold leading-tight whitespace-nowrap">
-                  Сборка · {cartSummary.totalCount}&nbsp;шт.
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  hapticTap('light');
-                  setBagSheetOpen(true);
-                }}
-                className="min-h-[24px] px-2 py-0.5 rounded-lg text-[11px] font-mono-num font-semibold inline-flex items-center gap-1 max-w-full transition-opacity hover:opacity-90"
-                style={{
-                  backgroundColor: cartSummary.isOverloaded
-                    ? 'rgba(239, 68, 68, 0.25)'
-                    : 'rgba(128, 128, 128, 0.22)',
-                }}
-                aria-label="Сменить сумку"
-              >
-                {cartSummary.isOverloaded && <AlertTriangle className="w-3 h-3 shrink-0" />}
-                <span className="whitespace-nowrap">
-                  {cartSummary.totalSlots}/{activeBag.slots}&nbsp;сл. ·{' '}
-                  {formatBagShortName(activeBag)}
-                </span>
-                <ChevronDown className="w-3 h-3 shrink-0 opacity-80" />
+                {formatUsd(cartSummary.totalBuy)}
               </button>
             </div>
-
-            {/* Right: shrink-0 total price */}
-            <button
-              type="button"
-              onClick={() => {
-                hapticTap('medium');
-                setCartSheetOpen(true);
-              }}
-              className="font-display text-lg sm:text-xl font-bold font-mono-num whitespace-nowrap shrink-0 text-right leading-none"
-            >
-              {formatUsd(cartSummary.totalBuy)}
-            </button>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Quick Bag Tier Switcher BottomSheet */}
       <BottomSheet
