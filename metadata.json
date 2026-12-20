@@ -1,0 +1,8 @@
+{
+  "name": "Remix ROB RUN Tracker",
+  "description": "Telegram Mini App трекер для ROB RUN: счётчик защиты и рейдов, конструктор закупа с реальными ценами и иконками, справочник скупщика и база точек карты.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

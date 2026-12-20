@@ -1,0 +1,3061 @@
+[
+  {
+    "id": "aristocrats-mansion",
+    "nameRu": "Особняк аристократа",
+    "district": "Лорен-Хиллз",
+    "category": "Жильё",
+    "xPct": 25.68,
+    "yPct": 24.83,
+    "descriptionRu": "Шикарный и дорогой особняк в элитном районе.",
+    "totalPoints": 25,
+    "byType": {
+      "LootNodeView": 3,
+      "LootObjectView": 1,
+      "RandomLootView": 15,
+      "ContainerEntityView": 6
+    },
+    "topLoot": [
+      {
+        "name": "Картины · базовая группа",
+        "count": 4
+      },
+      {
+        "name": "Автомобильные запчасти",
+        "count": 3
+      },
+      {
+        "name": "Деньги",
+        "count": 3
+      },
+      {
+        "name": "Свёртки",
+        "count": 3
+      },
+      {
+        "name": "Алкоголь",
+        "count": 2
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 2
+      },
+      {
+        "name": "Комод",
+        "count": 2
+      },
+      {
+        "name": "Картина",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "perfume_2",
+        "nameRu": "Парфюм FLERS",
+        "price": 210,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "baseball_card_5",
+        "nameRu": "Карточка с Брэдли Сандерсоном",
+        "price": 3376,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "comics_3",
+        "nameRu": "Комикс DIGITAL SOUL",
+        "price": 5106,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "journal_5",
+        "nameRu": "Журнал OPALINE",
+        "price": 32226,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от сейфа: Aristocrat's Mansion",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 1
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 6
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "luxury-cottage",
+    "nameRu": "Элитный коттедж",
+    "district": "Лорен-Хиллз",
+    "category": "Жильё",
+    "xPct": 30.2,
+    "yPct": 21.41,
+    "descriptionRu": "Дом, воплощающий высший стандарт роскоши и респектабельности.",
+    "totalPoints": 22,
+    "byType": {
+      "LootNodeView": 2,
+      "LootObjectView": 2,
+      "RandomLootView": 12,
+      "ContainerEntityView": 6
+    },
+    "topLoot": [
+      {
+        "name": "Картины · базовая группа",
+        "count": 5
+      },
+      {
+        "name": "Автомобильные запчасти",
+        "count": 2
+      },
+      {
+        "name": "Картина",
+        "count": 2
+      },
+      {
+        "name": "Оружие в открытом доступе",
+        "count": 2
+      },
+      {
+        "name": "Комод",
+        "count": 2
+      },
+      {
+        "name": "Тостеры",
+        "count": 1
+      },
+      {
+        "name": "Игровые консоли",
+        "count": 1
+      },
+      {
+        "name": "Алкоголь",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "perfume_2",
+        "nameRu": "Парфюм FLERS",
+        "price": 210,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "baseball_card_5",
+        "nameRu": "Карточка с Брэдли Сандерсоном",
+        "price": 3376,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "comics_3",
+        "nameRu": "Комикс DIGITAL SOUL",
+        "price": 5106,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "journal_5",
+        "nameRu": "Журнал OPALINE",
+        "price": 32226,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [],
+    "refills": [
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 1
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 6
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "cottage-no-3",
+    "nameRu": "Коттедж №3",
+    "district": "Лорен-Хиллз",
+    "category": "Жильё",
+    "xPct": 34.49,
+    "yPct": 21.14,
+    "descriptionRu": "Коттедж в элитном районе. По слухам, его владелец очень любил всякие интересные растения.",
+    "totalPoints": 33,
+    "byType": {
+      "LootNodeView": 9,
+      "AccessEntityView": 1,
+      "LootObjectView": 2,
+      "RandomLootView": 9,
+      "ContainerEntityView": 11,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Шкаф / контейнер",
+        "count": 7
+      },
+      {
+        "name": "Брикет",
+        "count": 6
+      },
+      {
+        "name": "Автомобильные запчасти",
+        "count": 2
+      },
+      {
+        "name": "Пудра",
+        "count": 2
+      },
+      {
+        "name": "Алкоголь",
+        "count": 2
+      },
+      {
+        "name": "Картины · базовая группа",
+        "count": 2
+      },
+      {
+        "name": "Телефоны",
+        "count": 2
+      },
+      {
+        "name": "Сейф",
+        "count": 2
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "perfume_2",
+        "nameRu": "Парфюм FLERS",
+        "price": 210,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "comics_2",
+        "nameRu": "Комикс TADASHI",
+        "price": 466,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "drugs_1",
+        "nameRu": "Пудра",
+        "price": 4052,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "journal_4",
+        "nameRu": "Журнал VELVET RIOT",
+        "price": 4766,
+        "rarity": "Эпический",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ-карта: Коттедж № 3",
+        "iconId": "idcard_key_1",
+        "opens": "room",
+        "safes": 2,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 1,
+        "price": 7200,
+        "source": "Выпадает с ботов/сейфов или на чёрном рынке · Скупщик ~7 200 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 19
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "cottage-no-5",
+    "nameRu": "Коттедж №5",
+    "district": "Лорен-Хиллз",
+    "category": "Жильё",
+    "xPct": 29.73,
+    "yPct": 26.64,
+    "descriptionRu": "Коттедж в элитном районе Лути-Бей.",
+    "totalPoints": 31,
+    "byType": {
+      "LootNodeView": 3,
+      "AccessEntityView": 1,
+      "LootObjectView": 2,
+      "RandomLootView": 14,
+      "ContainerEntityView": 10,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Свёртки",
+        "count": 6
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 6
+      },
+      {
+        "name": "Дешевые древности",
+        "count": 3
+      },
+      {
+        "name": "Картины · базовая группа",
+        "count": 3
+      },
+      {
+        "name": "Пудра",
+        "count": 2
+      },
+      {
+        "name": "Комод",
+        "count": 2
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 1
+      },
+      {
+        "name": "Картины",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "perfume_2",
+        "nameRu": "Парфюм FLERS",
+        "price": 210,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "baseball_card_5",
+        "nameRu": "Карточка с Брэдли Сандерсоном",
+        "price": 3376,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "comics_3",
+        "nameRu": "Комикс DIGITAL SOUL",
+        "price": 5106,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "journal_5",
+        "nameRu": "Журнал OPALINE",
+        "price": 32226,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Коттедж № 5",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 1,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 1,
+        "usbCount": 2,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 2
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 1
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 14
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "cottage-no-4",
+    "nameRu": "Коттедж №4",
+    "district": "Лорен-Хиллз",
+    "category": "Жильё",
+    "xPct": 33.85,
+    "yPct": 28.11,
+    "descriptionRu": "Коттедж в элитном районе Лути-Бей.",
+    "totalPoints": 20,
+    "byType": {
+      "LootNodeView": 2,
+      "RandomLootView": 11,
+      "ContainerEntityView": 7
+    },
+    "topLoot": [
+      {
+        "name": "Картины · базовая группа",
+        "count": 3
+      },
+      {
+        "name": "Автомобильные запчасти",
+        "count": 2
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 2
+      },
+      {
+        "name": "Комод",
+        "count": 2
+      },
+      {
+        "name": "Тостеры",
+        "count": 1
+      },
+      {
+        "name": "Телефоны",
+        "count": 1
+      },
+      {
+        "name": "Фен",
+        "count": 1
+      },
+      {
+        "name": "Ноутбуки",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "perfume_2",
+        "nameRu": "Парфюм FLERS",
+        "price": 210,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "baseball_card_5",
+        "nameRu": "Карточка с Брэдли Сандерсоном",
+        "price": 3376,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "comics_3",
+        "nameRu": "Комикс DIGITAL SOUL",
+        "price": 5106,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "journal_5",
+        "nameRu": "Журнал OPALINE",
+        "price": 32226,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от сейфа: Коттедж № 4",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 1
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 7
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "grand-hotel",
+    "nameRu": "Гранд-отель",
+    "district": "Санни-Бич",
+    "category": "Отель",
+    "xPct": 27.47,
+    "yPct": 49.75,
+    "descriptionRu": "Самый престижный отель в Лути-Бей. Здесь размещаются самые влиятельные личности.",
+    "totalPoints": 55,
+    "byType": {
+      "LootNodeView": 29,
+      "AccessEntityView": 1,
+      "LootObjectView": 4,
+      "RandomLootView": 16,
+      "ContainerEntityView": 4,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Бижутерия",
+        "count": 22
+      },
+      {
+        "name": "Картины",
+        "count": 6
+      },
+      {
+        "name": "Ювелирные украшения",
+        "count": 5
+      },
+      {
+        "name": "Алкоголь",
+        "count": 4
+      },
+      {
+        "name": "Наличные",
+        "count": 3
+      },
+      {
+        "name": "Пудра",
+        "count": 3
+      },
+      {
+        "name": "Алкоголь · золотая комната",
+        "count": 3
+      },
+      {
+        "name": "Ювелирные украшения на подставке",
+        "count": 2
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "necklace_6",
+        "nameRu": "Ожерелье PENARAI",
+        "price": 30134,
+        "rarity": "Легендарный",
+        "priceNote": null
+      },
+      {
+        "id": "watch_5",
+        "nameRu": "Часы POLEX",
+        "price": 32842,
+        "rarity": "Легендарный",
+        "priceNote": null
+      },
+      {
+        "id": "ring_6",
+        "nameRu": "Кольцо PRIDE",
+        "price": 34876,
+        "rarity": "Легендарный",
+        "priceNote": null
+      },
+      {
+        "id": "earrings_2",
+        "nameRu": "Серьги AMINA",
+        "price": 33840,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ-карта: Гранд-отель",
+        "iconId": "idcard_key_1",
+        "opens": "room",
+        "safes": 2,
+        "cabinets": 2,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 2,
+        "price": 7200,
+        "source": "Выпадает с ботов/сейфов или на чёрном рынке · Скупщик ~7 200 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 2
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 12
+      }
+    ],
+    "tier": "S"
+  },
+  {
+    "id": "juwelier-sunny-beach",
+    "nameRu": "Ювелирный магазин: Запад",
+    "district": "Санни-Бич",
+    "category": "Магазин",
+    "xPct": 21.12,
+    "yPct": 58.91,
+    "descriptionRu": "Западный филиал ювелирного магазина Brittany с уникальными украшениями.",
+    "totalPoints": 29,
+    "byType": {
+      "LootNodeView": 9,
+      "RandomLootView": 16,
+      "ContainerEntityView": 4
+    },
+    "topLoot": [
+      {
+        "name": "Бижутерия",
+        "count": 8
+      },
+      {
+        "name": "Ювелирные украшения на подставке",
+        "count": 8
+      },
+      {
+        "name": "Ювелирные украшения",
+        "count": 6
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Свёртки",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "necklace_2",
+        "nameRu": "Ожерелье GUDDI",
+        "price": 342,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "watch_4",
+        "nameRu": "Часы NURDAN",
+        "price": 5688,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "ring_5",
+        "nameRu": "Кольцо MAFFI",
+        "price": 5078,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "earrings_2",
+        "nameRu": "Серьги AMINA",
+        "price": 33840,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [],
+    "refills": [
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 4
+      }
+    ],
+    "tier": "A"
+  },
+  {
+    "id": "convenience-store-sunny-beach",
+    "nameRu": "Минимаркет · Санни-Бич",
+    "district": "Санни-Бич",
+    "category": "Магазин",
+    "xPct": 24.62,
+    "yPct": 62.52,
+    "descriptionRu": "Минимаркет в бизнес-районе Лути-Бей, рядом с мостом.",
+    "totalPoints": 21,
+    "byType": {
+      "LootNodeView": 7,
+      "AccessEntityView": 1,
+      "RandomLootView": 4,
+      "ContainerEntityView": 8,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Алкоголь",
+        "count": 9
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 6
+      },
+      {
+        "name": "Сейф",
+        "count": 2
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе · базовая группа",
+        "count": 1
+      },
+      {
+        "name": "Компьютер · взлом USB",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "alcohol_3",
+        "nameRu": "Бутылка Diamond Breeze",
+        "price": 330,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_1",
+        "nameRu": "Бутылка Black Pirate",
+        "price": 306,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_4",
+        "nameRu": "Бутылка Krystal Light",
+        "price": 4590,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_5",
+        "nameRu": "Бутылка Golden Jaguar",
+        "price": 27700,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Магазин у дома (Санни-Бич)",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 1,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 1,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      },
+      {
+        "nameRu": "Ключ от сейфа: Магазин у дома (Санни-Бич)",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 12
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "ausruestung-sunny-beach",
+    "nameRu": "Магазин экипировки: Запад",
+    "district": "Санни-Бич",
+    "category": "Снаряжение",
+    "xPct": 29.57,
+    "yPct": 60.96,
+    "descriptionRu": "Здесь можно приобрести амуницию и защиту.",
+    "totalPoints": 19,
+    "byType": {
+      "LootNodeView": 8,
+      "AccessEntityView": 1,
+      "RandomLootView": 2,
+      "ContainerEntityView": 7,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Набор карабинов",
+        "count": 7
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 3
+      },
+      {
+        "name": "Бронежилеты",
+        "count": 2
+      },
+      {
+        "name": "Сейф",
+        "count": 2
+      },
+      {
+        "name": "Контейнер снаряжения",
+        "count": 2
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 1
+      },
+      {
+        "name": "Компьютер · взлом USB",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "equipment_2",
+        "nameRu": "Бинокль",
+        "price": 470,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "burner_2",
+        "nameRu": "Полевая горелка",
+        "price": 5220,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "equipment_11",
+        "nameRu": "Коллекционный мультитул",
+        "price": 30400,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Магазин снаряжения запад",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 2,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 15
+      }
+    ],
+    "tier": "A"
+  },
+  {
+    "id": "apotheke-sunny-beach",
+    "nameRu": "Аптека · Санни-Бич",
+    "district": "Санни-Бич",
+    "category": "Медицина",
+    "xPct": 32.69,
+    "yPct": 65.06,
+    "descriptionRu": "Филиал главной аптечной сети Лути-Бей в курортном районе.",
+    "totalPoints": 25,
+    "byType": {
+      "LootNodeView": 9,
+      "AccessEntityView": 1,
+      "RandomLootView": 5,
+      "ContainerEntityView": 9,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Медикаменты",
+        "count": 12
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Холодильник",
+        "count": 3
+      },
+      {
+        "name": "Сейф",
+        "count": 2
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе",
+        "count": 1
+      },
+      {
+        "name": "Компьютер · взлом USB",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "painkiller_1",
+        "nameRu": "Обезболивающие",
+        "price": null,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "condoms_3",
+        "nameRu": "Презервативы Zipit",
+        "price": 2860,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "pharma_tools_4",
+        "nameRu": "Тонометр",
+        "price": 5176,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "vial_5",
+        "nameRu": "Косметическая ампула",
+        "price": 25216,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Аптека (Санни-Бич)",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 1,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 1,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      },
+      {
+        "nameRu": "Ключ от сейфа: Аптека (Санни-Бич)",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 13
+      }
+    ],
+    "tier": "B"
+  },
+  {
+    "id": "elektronik-sunny-beach",
+    "nameRu": "Магазин электроники · Санни-Бич",
+    "district": "Санни-Бич",
+    "category": "Электроника",
+    "xPct": 36.21,
+    "yPct": 65.64,
+    "descriptionRu": "Западный филиал магазина Emporium. Здесь продаются смартфоны, ноутбуки и другая электроника и бытовая техника.",
+    "totalPoints": 21,
+    "byType": {
+      "LootNodeView": 5,
+      "RandomLootView": 13,
+      "ContainerEntityView": 3
+    },
+    "topLoot": [
+      {
+        "name": "Телефоны на витрине",
+        "count": 13
+      },
+      {
+        "name": "Электроника",
+        "count": 4
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 2
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Сейф",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "headphones_1",
+        "nameRu": "Наушники AIRHEADS",
+        "price": 230,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "phone_4",
+        "nameRu": "Смартфон Flip Ring",
+        "price": 2696,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "console_4",
+        "nameRu": "Консоль G-Cube",
+        "price": 9956,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "laptop_4",
+        "nameRu": "Ноутбук PD STATION",
+        "price": 29556,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от сейфа: Магазин электроники (Санни-Бич)",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 1
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 3
+      }
+    ],
+    "tier": "B"
+  },
+  {
+    "id": "waffen-sunny-beach",
+    "nameRu": "Оружейный магазин: Запад",
+    "district": "Санни-Бич",
+    "category": "Оружие",
+    "xPct": 27.59,
+    "yPct": 67.59,
+    "descriptionRu": "Западный филиал оружейного магазина Coastal Eagle с большим ассортиментом оружия.",
+    "totalPoints": 28,
+    "byType": {
+      "LootNodeView": 6,
+      "AccessEntityView": 1,
+      "RandomLootView": 12,
+      "ContainerEntityView": 8,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Детали для оружия",
+        "count": 5
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Пистолеты-пулемёты · закрытая комната Epic",
+        "count": 2
+      },
+      {
+        "name": "Винтовки · закрытая комната Green/Epic",
+        "count": 2
+      },
+      {
+        "name": "Винтовки · закрытая комната Green",
+        "count": 2
+      },
+      {
+        "name": "Пистолеты-пулемёты · закрытая комната Green",
+        "count": 2
+      },
+      {
+        "name": "Сейф",
+        "count": 2
+      },
+      {
+        "name": "Контейнер снаряжения",
+        "count": 2
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "rifle_ammo_1",
+        "nameRu": "Патроны для штурмовой винтовки",
+        "price": 2,
+        "rarity": "Обычный",
+        "priceNote": null
+      },
+      {
+        "id": "weapon_cleaning_2",
+        "nameRu": "Профессиональный набор для чистки оружия",
+        "price": 2950,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "rc556_m3",
+        "nameRu": "RC 5.56 Mk3",
+        "price": 12800,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "weapon_trinket_3",
+        "nameRu": "Пульт управления дроном",
+        "price": 24890,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Оружейный магазин запад",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 2,
+        "cabinets": 2,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 16
+      }
+    ],
+    "tier": "A"
+  },
+  {
+    "id": "strip-club",
+    "nameRu": "Стрип-клуб",
+    "district": "Санни-Бич",
+    "category": "Особое",
+    "xPct": 18.4,
+    "yPct": 71.6,
+    "descriptionRu": "Клуб, где можно отдохнуть как душой, так и глазами.",
+    "totalPoints": 48,
+    "byType": {
+      "LootNodeView": 6,
+      "AccessEntityView": 1,
+      "LootObjectView": 11,
+      "RandomLootView": 19,
+      "ContainerEntityView": 10,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Наличные",
+        "count": 7
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 7
+      },
+      {
+        "name": "Алкоголь",
+        "count": 6
+      },
+      {
+        "name": "Пудра",
+        "count": 5
+      },
+      {
+        "name": "Деньги",
+        "count": 4
+      },
+      {
+        "name": "Алкоголь · золотая комната",
+        "count": 4
+      },
+      {
+        "name": "Телефоны",
+        "count": 2
+      },
+      {
+        "name": "Сигары · золотая комната",
+        "count": 2
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "cash_1",
+        "nameRu": "Наличные",
+        "price": null,
+        "rarity": "Необычный",
+        "priceNote": "Пачки по 2 000–25 000 $ (грязные, на отмывку)"
+      },
+      {
+        "id": "poker_cards_2",
+        "nameRu": "Колода карт Mystic Card Chronicles",
+        "price": 2670,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "condoms_4",
+        "nameRu": "Презервативы LUX",
+        "price": 3566,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_5",
+        "nameRu": "Бутылка Golden Jaguar",
+        "price": 27700,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Стриптиз-клуб VIP",
+        "iconId": "vip_key_1",
+        "opens": "room",
+        "safes": 2,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 2,
+        "price": 5620,
+        "source": "Лут в отелях, сейфах и на ресепшене · Скупщик 5 620–8 430 $"
+      },
+      {
+        "nameRu": "Ключ от сейфа: Стриптиз-клуб",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 2
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 3
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 18
+      }
+    ],
+    "tier": "S"
+  },
+  {
+    "id": "reef-hotel",
+    "nameRu": "Отель Reef",
+    "district": "Санни-Бич",
+    "category": "Отель",
+    "xPct": 25.55,
+    "yPct": 72.87,
+    "descriptionRu": "Голубой отель Reef с видом на океан.",
+    "totalPoints": 25,
+    "byType": {
+      "LootNodeView": 2,
+      "AccessEntityView": 1,
+      "RandomLootView": 11,
+      "ContainerEntityView": 10,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Шкаф / контейнер",
+        "count": 7
+      },
+      {
+        "name": "Картины · базовая группа",
+        "count": 4
+      },
+      {
+        "name": "Сейф",
+        "count": 3
+      },
+      {
+        "name": "Телефоны",
+        "count": 2
+      },
+      {
+        "name": "Сигары",
+        "count": 2
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Алкоголь",
+        "count": 1
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "toy_2",
+        "nameRu": "Игрушка CollectiToy #2",
+        "price": 370,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "lighter_3",
+        "nameRu": "Зажигалка RedOlive",
+        "price": 2976,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "poker_cards_3",
+        "nameRu": "Колода карт Ace's Dominion",
+        "price": 236,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "vinyl_1",
+        "nameRu": "Платиновый диск",
+        "price": 36936,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Reef Hotel",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 2,
+        "cabinets": 5,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      },
+      {
+        "nameRu": "Ключ от сейфа: Reef Hotel",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 3
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 18
+      }
+    ],
+    "tier": "A"
+  },
+  {
+    "id": "seasons-hotel",
+    "nameRu": "Отель Seasons",
+    "district": "Санни-Бич",
+    "category": "Отель",
+    "xPct": 31.93,
+    "yPct": 72.65,
+    "descriptionRu": "Желтый отель Seasons с видом на причал.",
+    "totalPoints": 16,
+    "byType": {
+      "LootNodeView": 2,
+      "RandomLootView": 9,
+      "ContainerEntityView": 5
+    },
+    "topLoot": [
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Сигары",
+        "count": 3
+      },
+      {
+        "name": "Картины · базовая группа",
+        "count": 3
+      },
+      {
+        "name": "Свёртки",
+        "count": 2
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Алкоголь",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе",
+        "count": 1
+      },
+      {
+        "name": "Сейф",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "toy_2",
+        "nameRu": "Игрушка CollectiToy #2",
+        "price": 370,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "lighter_3",
+        "nameRu": "Зажигалка RedOlive",
+        "price": 2976,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "poker_cards_3",
+        "nameRu": "Колода карт Ace's Dominion",
+        "price": 236,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "vinyl_1",
+        "nameRu": "Платиновый диск",
+        "price": 36936,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от сейфа: Seasons Hotel",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 1
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 5
+      }
+    ],
+    "tier": "A"
+  },
+  {
+    "id": "ocean-breeze-cafe",
+    "nameRu": "Кафе Ocean Breeze",
+    "district": "Санни-Бич",
+    "category": "Кафе",
+    "xPct": 28.6,
+    "yPct": 91.42,
+    "descriptionRu": "Небольшое уютное кафе на пирсе.",
+    "totalPoints": 19,
+    "byType": {
+      "LootNodeView": 7,
+      "RandomLootView": 9,
+      "ContainerEntityView": 3
+    },
+    "topLoot": [
+      {
+        "name": "Алкоголь",
+        "count": 8
+      },
+      {
+        "name": "Телефоны",
+        "count": 3
+      },
+      {
+        "name": "Наличные",
+        "count": 2
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 2
+      },
+      {
+        "name": "Оружие в открытом доступе · базовая группа",
+        "count": 1
+      },
+      {
+        "name": "Ноутбуки",
+        "count": 1
+      },
+      {
+        "name": "Наушники",
+        "count": 1
+      },
+      {
+        "name": "Сейф",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "alcohol_3",
+        "nameRu": "Бутылка Diamond Breeze",
+        "price": 330,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_1",
+        "nameRu": "Бутылка Black Pirate",
+        "price": 306,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_4",
+        "nameRu": "Бутылка Krystal Light",
+        "price": 4590,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_5",
+        "nameRu": "Бутылка Golden Jaguar",
+        "price": 27700,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от сейфа: Ocean Breeze Café",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 1
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 3
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "polizeiwache",
+    "nameRu": "Полицейский участок",
+    "district": "Парксайд",
+    "category": "Особое",
+    "xPct": 47.86,
+    "yPct": 69.55,
+    "descriptionRu": "Центральный отдел полиции Лути-Бей. Оплот закона, где можно поступить на службу или забрать мощный арсенал из хранилища конфиската.",
+    "totalPoints": 47,
+    "byType": {
+      "LootNodeView": 19,
+      "AccessEntityView": 2,
+      "RandomLootView": 21,
+      "ContainerEntityView": 4,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Брикет",
+        "count": 7
+      },
+      {
+        "name": "Оружие · боковая зона участка",
+        "count": 6
+      },
+      {
+        "name": "Оружие · арсенал Epic",
+        "count": 4
+      },
+      {
+        "name": "Гранаты · арсенал",
+        "count": 4
+      },
+      {
+        "name": "Детали для оружия",
+        "count": 3
+      },
+      {
+        "name": "Сейф",
+        "count": 3
+      },
+      {
+        "name": "Наличные",
+        "count": 2
+      },
+      {
+        "name": "Осколочная граната",
+        "count": 2
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "cash_1",
+        "nameRu": "Наличные",
+        "price": null,
+        "rarity": "Необычный",
+        "priceNote": "Пачки по 2 000–25 000 $ (грязные, на отмывку)"
+      },
+      {
+        "id": "drugs_1",
+        "nameRu": "Пудра",
+        "price": 4052,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "rc556_m3",
+        "nameRu": "RC 5.56 Mk3",
+        "price": 12800,
+        "rarity": "Эпический",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "ID-карта: Полицейский участок",
+        "iconId": "idcard_key_1",
+        "opens": "room",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 7200,
+        "source": "Выпадает с ботов/сейфов или на чёрном рынке · Скупщик ~7 200 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 2
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 3
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 16
+      }
+    ],
+    "tier": "S"
+  },
+  {
+    "id": "kunstgalerie",
+    "nameRu": "Арт-галерея",
+    "district": "Парксайд",
+    "category": "Особое",
+    "xPct": 52.08,
+    "yPct": 79.77,
+    "descriptionRu": "Главная арт-галерея Лути-Бей с бесценными произведениями искусства.",
+    "totalPoints": 91,
+    "byType": {
+      "LootNodeView": 26,
+      "AccessEntityView": 1,
+      "LootObjectView": 4,
+      "RandomLootView": 57,
+      "ContainerEntityView": 2,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Дешевые древности",
+        "count": 23
+      },
+      {
+        "name": "Наркотики",
+        "count": 20
+      },
+      {
+        "name": "Картины",
+        "count": 19
+      },
+      {
+        "name": "Антиквариат",
+        "count": 7
+      },
+      {
+        "name": "Картины · комната",
+        "count": 4
+      },
+      {
+        "name": "Брикет",
+        "count": 3
+      },
+      {
+        "name": "Хрупкая статуэтка",
+        "count": 3
+      },
+      {
+        "name": "Бронежилеты",
+        "count": 2
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "antique_1",
+        "nameRu": "Статуя божества",
+        "price": 4300,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "antique_2",
+        "nameRu": "Золотая статуя кошки",
+        "price": 4666,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "antique_4",
+        "nameRu": "Каменная статуя девы",
+        "price": 27420,
+        "rarity": "Легендарный",
+        "priceNote": null
+      },
+      {
+        "id": "picture_tube_1",
+        "nameRu": "Картина",
+        "price": 21936,
+        "rarity": "Необычный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ-карта: Художественная галерея",
+        "iconId": "idcard_key_1",
+        "opens": "vault",
+        "safes": 2,
+        "cabinets": 0,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 2,
+        "price": 7200,
+        "source": "Выпадает с ботов/сейфов или на чёрном рынке · Скупщик ~7 200 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 2
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 10
+      }
+    ],
+    "tier": "S"
+  },
+  {
+    "id": "looty-bay-bank",
+    "nameRu": "Банк Лути-Бей",
+    "district": "Даунтаун",
+    "category": "Особое",
+    "xPct": 78.06,
+    "yPct": 35.04,
+    "descriptionRu": "Главный банк Лути-Бей. За дверями крупнейшего банка города скрыто массивное хранилище. Там определенно есть чем поживиться.",
+    "totalPoints": 32,
+    "byType": {
+      "LootNodeView": 13,
+      "AccessEntityView": 2,
+      "LootObjectView": 1,
+      "ContainerEntityView": 15,
+      "CashWithdrawalEntityView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Банковская ячейка",
+        "count": 12
+      },
+      {
+        "name": "Золотой слиток",
+        "count": 8
+      },
+      {
+        "name": "Наличные",
+        "count": 6
+      },
+      {
+        "name": "Банковский сейф",
+        "count": 3
+      },
+      {
+        "name": "Дверь хранилища",
+        "count": 1
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 1
+      },
+      {
+        "name": "Банкомат · снятие денег",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "cash_1",
+        "nameRu": "Наличные",
+        "price": null,
+        "rarity": "Необычный",
+        "priceNote": "Пачки по 2 000–25 000 $ (грязные, на отмывку)"
+      },
+      {
+        "id": "gemstone_3",
+        "nameRu": "Рубин в кейсе",
+        "price": 20000,
+        "rarity": "Легендарный",
+        "priceNote": null
+      },
+      {
+        "id": "gold_bar_1",
+        "nameRu": "Золотой слиток",
+        "price": 52000,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Бур",
+        "iconId": "drill_1",
+        "opens": "vault",
+        "safes": 3,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 3,
+        "usbCount": 0,
+        "price": null,
+        "source": "Редкий лут в городе и с NPC"
+      },
+      {
+        "nameRu": "ID-карта: Банк Лути-Бей",
+        "iconId": "idcard_key_1",
+        "opens": "vault",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 7200,
+        "source": "Выпадает с ботов/сейфов или на чёрном рынке · Скупщик ~7 200 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "deposit_box_1_cumulative",
+        "nameRu": "Ключи от банковских ячеек",
+        "points": 12
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 3
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 42
+      }
+    ],
+    "tier": "S"
+  },
+  {
+    "id": "elektronik-downtown",
+    "nameRu": "Магазин электроники · Даунтаун",
+    "district": "Даунтаун",
+    "category": "Электроника",
+    "xPct": 69.12,
+    "yPct": 46.55,
+    "descriptionRu": "Восточный филиал магазина Emporium. Здесь продаются смартфоны, ноутбуки и другая электроника и бытовая техника.",
+    "totalPoints": 15,
+    "byType": {
+      "LootNodeView": 5,
+      "RandomLootView": 6,
+      "ContainerEntityView": 4
+    },
+    "topLoot": [
+      {
+        "name": "Электроника",
+        "count": 4
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Телефоны",
+        "count": 3
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе",
+        "count": 1
+      },
+      {
+        "name": "Ноутбуки",
+        "count": 1
+      },
+      {
+        "name": "Игровые консоли",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "headphones_1",
+        "nameRu": "Наушники AIRHEADS",
+        "price": 230,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "phone_4",
+        "nameRu": "Смартфон Flip Ring",
+        "price": 2696,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "console_4",
+        "nameRu": "Консоль G-Cube",
+        "price": 9956,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "laptop_4",
+        "nameRu": "Ноутбук PD STATION",
+        "price": 29556,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [],
+    "refills": [
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 4
+      }
+    ],
+    "tier": "B"
+  },
+  {
+    "id": "convenience-store-downtown-north",
+    "nameRu": "Минимаркет · Даунтаун · север",
+    "district": "Даунтаун",
+    "category": "Магазин",
+    "xPct": 90.46,
+    "yPct": 45.88,
+    "descriptionRu": "Минимаркет в курортном районе Лути-Бей.",
+    "totalPoints": 21,
+    "byType": {
+      "LootNodeView": 7,
+      "AccessEntityView": 1,
+      "RandomLootView": 4,
+      "ContainerEntityView": 8,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Алкоголь",
+        "count": 9
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 6
+      },
+      {
+        "name": "Сейф",
+        "count": 2
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе · базовая группа",
+        "count": 1
+      },
+      {
+        "name": "Компьютер · взлом USB",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "alcohol_3",
+        "nameRu": "Бутылка Diamond Breeze",
+        "price": 330,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_1",
+        "nameRu": "Бутылка Black Pirate",
+        "price": 306,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_4",
+        "nameRu": "Бутылка Krystal Light",
+        "price": 4590,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_5",
+        "nameRu": "Бутылка Golden Jaguar",
+        "price": 27700,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Магазин у дома (Даунтаун, север)",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 1,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 1,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      },
+      {
+        "nameRu": "Ключ от сейфа: Магазин у дома (Даунтаун, север)",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 12
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "tankstelle-downtown",
+    "nameRu": "Автозаправка",
+    "district": "Даунтаун",
+    "category": "Магазин",
+    "xPct": 70.33,
+    "yPct": 58.8,
+    "descriptionRu": "Автозаправка с автомастерской - любимое место офицера.",
+    "totalPoints": 39,
+    "byType": {
+      "LootNodeView": 18,
+      "AccessEntityView": 2,
+      "RandomLootView": 4,
+      "ContainerEntityView": 13,
+      "CumulativeChargerView": 2
+    },
+    "topLoot": [
+      {
+        "name": "Автомобильные запчасти",
+        "count": 10
+      },
+      {
+        "name": "Алкоголь",
+        "count": 6
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 5
+      },
+      {
+        "name": "Офисный стол",
+        "count": 4
+      },
+      {
+        "name": "Сейф",
+        "count": 4
+      },
+      {
+        "name": "Наличные",
+        "count": 2
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 2
+      },
+      {
+        "name": "Компьютер · взлом USB",
+        "count": 2
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "alcohol_1",
+        "nameRu": "Бутылка Black Pirate",
+        "price": 306,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "car_device_4",
+        "nameRu": "Бюджетная магнитола",
+        "price": 440,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "car_parts_parts_5",
+        "nameRu": "Руль",
+        "price": 5360,
+        "rarity": "Обычный",
+        "priceNote": null
+      },
+      {
+        "id": "car_parts_parts_8",
+        "nameRu": "Премиальный автомобильный компрессор",
+        "price": 29760,
+        "rarity": "Обычный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: АЗС (левая)",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 1,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 1,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      },
+      {
+        "nameRu": "Ключ от комнаты: АЗС (правая)",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 2,
+        "cabinets": 1,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      },
+      {
+        "nameRu": "Ключ от сейфа: АЗС",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 2
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 4
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 25
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "apotheke-downtown",
+    "nameRu": "Аптека · Даунтаун",
+    "district": "Даунтаун",
+    "category": "Медицина",
+    "xPct": 80.42,
+    "yPct": 59.99,
+    "descriptionRu": "Филиал главной аптечной сети Лути-Бей в курортном районе.",
+    "totalPoints": 25,
+    "byType": {
+      "LootNodeView": 9,
+      "AccessEntityView": 1,
+      "RandomLootView": 5,
+      "ContainerEntityView": 9,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Медикаменты",
+        "count": 12
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Холодильник",
+        "count": 3
+      },
+      {
+        "name": "Сейф",
+        "count": 2
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе",
+        "count": 1
+      },
+      {
+        "name": "Компьютер · взлом USB",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "painkiller_1",
+        "nameRu": "Обезболивающие",
+        "price": null,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "condoms_3",
+        "nameRu": "Презервативы Zipit",
+        "price": 2860,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "pharma_tools_4",
+        "nameRu": "Тонометр",
+        "price": 5176,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "vial_5",
+        "nameRu": "Косметическая ампула",
+        "price": 25216,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Аптека (Даунтаун)",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 1,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 1,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      },
+      {
+        "nameRu": "Ключ от сейфа: Аптека (Даунтаун)",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 13
+      }
+    ],
+    "tier": "B"
+  },
+  {
+    "id": "convenience-store-downtown-middle",
+    "nameRu": "Минимаркет · Даунтаун · центр",
+    "district": "Даунтаун",
+    "category": "Магазин",
+    "xPct": 87.29,
+    "yPct": 60.85,
+    "descriptionRu": "Минимаркет в бизнес-районе Лути-Бей.",
+    "totalPoints": 14,
+    "byType": {
+      "LootNodeView": 6,
+      "RandomLootView": 3,
+      "ContainerEntityView": 5
+    },
+    "topLoot": [
+      {
+        "name": "Алкоголь",
+        "count": 7
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе",
+        "count": 1
+      },
+      {
+        "name": "Сейф",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "alcohol_3",
+        "nameRu": "Бутылка Diamond Breeze",
+        "price": 330,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_1",
+        "nameRu": "Бутылка Black Pirate",
+        "price": 306,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_4",
+        "nameRu": "Бутылка Krystal Light",
+        "price": 4590,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_5",
+        "nameRu": "Бутылка Golden Jaguar",
+        "price": 27700,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от сейфа: Магазин у дома (Даунтаун, центр)",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 1
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 5
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "rusty-burgers-cafe",
+    "nameRu": "Кафе Rusty Burgers",
+    "district": "Даунтаун",
+    "category": "Кафе",
+    "xPct": 70.8,
+    "yPct": 66.83,
+    "descriptionRu": "Уютная бургерная в бизнес-районе Лути-Бей.",
+    "totalPoints": 17,
+    "byType": {
+      "LootNodeView": 5,
+      "RandomLootView": 7,
+      "ContainerEntityView": 5
+    },
+    "topLoot": [
+      {
+        "name": "Алкоголь",
+        "count": 4
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Телефоны",
+        "count": 3
+      },
+      {
+        "name": "Наличные",
+        "count": 2
+      },
+      {
+        "name": "Наушники",
+        "count": 1
+      },
+      {
+        "name": "Ноутбуки",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе",
+        "count": 1
+      },
+      {
+        "name": "Сейф",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "alcohol_3",
+        "nameRu": "Бутылка Diamond Breeze",
+        "price": 330,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_1",
+        "nameRu": "Бутылка Black Pirate",
+        "price": 306,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_4",
+        "nameRu": "Бутылка Krystal Light",
+        "price": 4590,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "alcohol_5",
+        "nameRu": "Бутылка Golden Jaguar",
+        "price": 27700,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от сейфа: Rusty Burgers Café",
+        "iconId": "safe_key_1",
+        "opens": "safe",
+        "safes": 0,
+        "cabinets": 0,
+        "computers": 0,
+        "miniDrillCount": 0,
+        "usbCount": 0,
+        "price": 500,
+        "source": "Столы, кассы и шкафы локации · Скупщик 500–750 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 1
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 5
+      }
+    ],
+    "tier": "C"
+  },
+  {
+    "id": "juwelier-downtown",
+    "nameRu": "Ювелирный магазин: Восток",
+    "district": "Даунтаун",
+    "category": "Магазин",
+    "xPct": 80,
+    "yPct": 65.8,
+    "descriptionRu": "Восточный филиал ювелирного магазина Brittany с уникальными украшениями.",
+    "totalPoints": 29,
+    "byType": {
+      "LootNodeView": 9,
+      "RandomLootView": 16,
+      "ContainerEntityView": 4
+    },
+    "topLoot": [
+      {
+        "name": "Бижутерия",
+        "count": 8
+      },
+      {
+        "name": "Ювелирные украшения на подставке",
+        "count": 8
+      },
+      {
+        "name": "Ювелирные украшения",
+        "count": 6
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Свёртки",
+        "count": 1
+      },
+      {
+        "name": "Оружие в открытом доступе",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "necklace_2",
+        "nameRu": "Ожерелье GUDDI",
+        "price": 342,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "watch_4",
+        "nameRu": "Часы NURDAN",
+        "price": 5688,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "ring_5",
+        "nameRu": "Кольцо MAFFI",
+        "price": 5078,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "earrings_2",
+        "nameRu": "Серьги AMINA",
+        "price": 33840,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [],
+    "refills": [
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 4
+      }
+    ],
+    "tier": "A"
+  },
+  {
+    "id": "ausruestung-downtown",
+    "nameRu": "Магазин экипировки: Восток",
+    "district": "Даунтаун",
+    "category": "Снаряжение",
+    "xPct": 76.55,
+    "yPct": 80.69,
+    "descriptionRu": "Здесь можно приобрести амуницию и защиту.",
+    "totalPoints": 19,
+    "byType": {
+      "LootNodeView": 8,
+      "AccessEntityView": 1,
+      "RandomLootView": 2,
+      "ContainerEntityView": 7,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Набор карабинов",
+        "count": 7
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 3
+      },
+      {
+        "name": "Бронежилеты",
+        "count": 2
+      },
+      {
+        "name": "Контейнер снаряжения",
+        "count": 2
+      },
+      {
+        "name": "Сейф",
+        "count": 2
+      },
+      {
+        "name": "Наличные",
+        "count": 1
+      },
+      {
+        "name": "Дверь с ключом",
+        "count": 1
+      },
+      {
+        "name": "Компьютер · взлом USB",
+        "count": 1
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "equipment_2",
+        "nameRu": "Бинокль",
+        "price": 470,
+        "rarity": "Необычный",
+        "priceNote": null
+      },
+      {
+        "id": "burner_2",
+        "nameRu": "Полевая горелка",
+        "price": 5220,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "equipment_11",
+        "nameRu": "Коллекционный мультитул",
+        "price": 30400,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Магазин снаряжения восток",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 2,
+        "cabinets": 3,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 15
+      }
+    ],
+    "tier": "A"
+  },
+  {
+    "id": "waffen-downtown",
+    "nameRu": "Оружейный магазин: Восток",
+    "district": "Даунтаун",
+    "category": "Оружие",
+    "xPct": 84.47,
+    "yPct": 79.23,
+    "descriptionRu": "Восточный филиал оружейного магазина Coastal Eagle с большим ассортиментом оружия.",
+    "totalPoints": 28,
+    "byType": {
+      "LootNodeView": 6,
+      "AccessEntityView": 1,
+      "RandomLootView": 12,
+      "ContainerEntityView": 8,
+      "CumulativeChargerView": 1
+    },
+    "topLoot": [
+      {
+        "name": "Детали для оружия",
+        "count": 5
+      },
+      {
+        "name": "Шкаф / контейнер",
+        "count": 4
+      },
+      {
+        "name": "Пистолеты-пулемёты · закрытая комната Epic",
+        "count": 2
+      },
+      {
+        "name": "Винтовки · закрытая комната Green/Epic",
+        "count": 2
+      },
+      {
+        "name": "Винтовки · закрытая комната Green",
+        "count": 2
+      },
+      {
+        "name": "Пистолеты-пулемёты · закрытая комната Green",
+        "count": 2
+      },
+      {
+        "name": "Сейф",
+        "count": 2
+      },
+      {
+        "name": "Контейнер снаряжения",
+        "count": 2
+      }
+    ],
+    "featuredLoot": [
+      {
+        "id": "rifle_ammo_1",
+        "nameRu": "Патроны для штурмовой винтовки",
+        "price": 2,
+        "rarity": "Обычный",
+        "priceNote": null
+      },
+      {
+        "id": "weapon_cleaning_2",
+        "nameRu": "Профессиональный набор для чистки оружия",
+        "price": 2950,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "rc556_m3",
+        "nameRu": "RC 5.56 Mk3",
+        "price": 12800,
+        "rarity": "Эпический",
+        "priceNote": null
+      },
+      {
+        "id": "weapon_trinket_3",
+        "nameRu": "Пульт управления дроном",
+        "price": 24890,
+        "rarity": "Легендарный",
+        "priceNote": null
+      }
+    ],
+    "keys": [
+      {
+        "nameRu": "Ключ от комнаты: Оружейный магазин восток",
+        "iconId": "room_key_1",
+        "opens": "room",
+        "safes": 2,
+        "cabinets": 2,
+        "computers": 1,
+        "miniDrillCount": 2,
+        "usbCount": 1,
+        "price": 2250,
+        "source": "Шкафы и стойки отелей/домов · Скупщик 2 250–3 375 $"
+      }
+    ],
+    "refills": [
+      {
+        "id": "usb_1_cumulative",
+        "nameRu": "USB-взломщик",
+        "points": 1
+      },
+      {
+        "id": "tablet_1_cumulative",
+        "nameRu": "Кодовый планшет",
+        "points": 2
+      },
+      {
+        "id": "action_camera_1_cumulative",
+        "nameRu": "Экшн-камера",
+        "points": 16
+      }
+    ],
+    "tier": "A"
+  }
+]
