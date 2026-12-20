@@ -218,7 +218,7 @@ export const FUSE_TIERS = [
   },
   {
     id: 'defense_module_3',
-    iconId: 'defense_module_2',
+    iconId: 'defense_module_3',
     nameRu: 'Предохранитель III',
     rarity: 'Легендарный',
     points: 5,
