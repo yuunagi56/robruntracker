@@ -1147,7 +1147,7 @@ export function Loadout3DShowcase({
     let frameId = 0;
     let renderBusy = false;
     let renderDirty = false;
-    const clock = new THREE.Clock();
+    let lastFrameTime = performance.now();
 
     function afterDraw(cb: () => void) {
       const gl = renderer.getContext() as WebGL2RenderingContext;
@@ -1280,7 +1280,9 @@ export function Loadout3DShowcase({
     }
 
     function stepFrame() {
-      const dt = Math.min(0.05, clock.getDelta());
+      const now = performance.now();
+      const dt = Math.min(0.05, Math.max(0, (now - lastFrameTime) / 1000));
+      lastFrameTime = now;
       let stillAnimating = false;
 
       if (flyingPreset) {

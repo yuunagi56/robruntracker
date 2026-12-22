@@ -24,7 +24,7 @@ import {
   ITEMS_BY_ID,
   LOADOUT_ITEM_IDS,
   WEAPONS_BY_ID,
-  buildLoadoutForBudget,
+  buildLoadoutForBudgetFiltered,
   formatUsd,
   formatUsdRange,
   getItemBuyPrice,
@@ -33,15 +33,16 @@ import {
   getRarityOrder,
   type LoadoutGroupKey,
 } from '../data/catalog';
+import { SUPPLY_BY_ITEM_ID } from '../data/supplyCatalog';
 import type { SavedLoadoutPreset } from '../types';
 import { formatBagShortName } from '../utils/raidMath';
+import { isLoadoutItemUnlocked } from '../utils/supplyTree';
 import { copyToClipboard, hapticNotify, hapticTap } from '../utils/telegram';
 import { BottomSheet } from './BottomSheet';
 import { ItemIcon } from './ItemIcon';
 import { Loadout3DShowcase } from './Loadout3DShowcase';
 
-const STORAGE_PRESETS_KEY = 'robrun_loadout_presets_v1';
-const STORAGE_BAG_KEY = 'robrun_loadout_bag_v1';
+const STORAGE_ONLY_UNLOCKED_KEY = 'robrun_loadout_only_unlocked_v1';
 
 const GROUP_TABS: { key: LoadoutGroupKey; label: string }[] = [
   { key: 'weapons', label: 'Оружие' },
@@ -56,33 +57,35 @@ const GROUP_TABS: { key: LoadoutGroupKey; label: string }[] = [
 interface LoadoutBuilderProps {
   cart: Record<string, number>;
   setCart: React.Dispatch<React.SetStateAction<Record<string, number>>>;
+  bagId: string;
+  setBagId: React.Dispatch<React.SetStateAction<string>>;
+  savedPresets: SavedLoadoutPreset[];
+  setSavedPresets: React.Dispatch<React.SetStateAction<SavedLoadoutPreset[]>>;
+  unlockedSupplyIds: ReadonlySet<string>;
 }
 
-export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
+export function LoadoutBuilder({
+  cart,
+  setCart,
+  bagId,
+  setBagId,
+  savedPresets,
+  setSavedPresets,
+  unlockedSupplyIds,
+}: LoadoutBuilderProps) {
   const [group, setGroup] = useState<LoadoutGroupKey>('weapons');
   const [search, setSearch] = useState('');
   const [rarityFilter, setRarityFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'dps' | 'price-asc' | 'price-desc' | 'damage'>('dps');
+  const [onlyUnlocked, setOnlyUnlocked] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(STORAGE_ONLY_UNLOCKED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [selectedMkByBase, setSelectedMkByBase] = useState<Record<string, string>>({});
   const [expandedWeapons, setExpandedWeapons] = useState<Record<string, boolean>>({});
-  const [bagId, setBagId] = useState<string>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_BAG_KEY);
-      if (saved && BAG_OPTIONS.some((b) => b.id === saved)) return saved;
-    } catch {
-      // ignore
-    }
-    return 'backpack_3';
-  });
-
-  const [savedPresets, setSavedPresets] = useState<SavedLoadoutPreset[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_PRESETS_KEY);
-      return saved ? (JSON.parse(saved) as SavedLoadoutPreset[]) : [];
-    } catch {
-      return [];
-    }
-  });
 
   const [budgetInput, setBudgetInput] = useState<string>('');
   const [showBudgetPanel, setShowBudgetPanel] = useState(false);
@@ -96,23 +99,20 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_PRESETS_KEY, JSON.stringify(savedPresets));
+      localStorage.setItem(STORAGE_ONLY_UNLOCKED_KEY, onlyUnlocked ? '1' : '0');
     } catch {
       // ignore
     }
-  }, [savedPresets]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_BAG_KEY, bagId);
-    } catch {
-      // ignore
-    }
-  }, [bagId]);
+  }, [onlyUnlocked]);
 
   const activeBag = useMemo(
     () => BAG_OPTIONS.find((b) => b.id === bagId) ?? BAG_OPTIONS[2],
     [bagId]
+  );
+
+  const checkUnlocked = useMemo(
+    () => (itemId: string) => isLoadoutItemUnlocked(itemId, unlockedSupplyIds, SUPPLY_BY_ITEM_ID),
+    [unlockedSupplyIds]
   );
 
   const toggleWeaponExpand = (baseKey: string) => {
@@ -142,7 +142,9 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
   const applyBudgetBuild = (budget: number) => {
     if (!budget || budget <= 0) return;
     hapticNotify('success');
-    setCart(buildLoadoutForBudget(budget));
+    setCart(
+      buildLoadoutForBudgetFiltered(budget, onlyUnlocked ? checkUnlocked : undefined)
+    );
     setShowBudgetPanel(false);
     setCartSheetOpen(true);
   };
@@ -169,9 +171,10 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
     if (inspectPreset?.id === id) setInspectPreset(null);
   };
 
-  const filteredWeaponGroups = useMemo(() => {
+  const { filteredWeaponGroups, hiddenWeaponsCount } = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return BUYABLE_WEAPON_GROUPS.filter((g) => {
+    let hidden = 0;
+    const baseFiltered = BUYABLE_WEAPON_GROUPS.filter((g) => {
       if (rarityFilter !== 'all' && g.rarity !== rarityFilter) return false;
       if (
         q &&
@@ -185,17 +188,36 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
         return false;
       }
       return true;
-    }).sort((a, b) => {
-      if (sortBy === 'dps') return b.maxDps - a.maxDps;
-      if (sortBy === 'damage') return b.maxDamage - a.maxDamage;
-      return sortBy === 'price-asc' ? a.minPrice - b.minPrice : b.minPrice - a.minPrice;
     });
-  }, [search, rarityFilter, sortBy]);
 
-  const filteredGear = useMemo(() => {
-    if (group === 'weapons') return [];
+    const mapped = baseFiltered
+      .map((g) => {
+        if (!onlyUnlocked) return g;
+        const unlockedVariants = g.variants.filter((v) => checkUnlocked(v.weapon.id));
+        hidden += g.variants.length - unlockedVariants.length;
+        if (unlockedVariants.length === 0) return null;
+        return {
+          ...g,
+          variants: unlockedVariants,
+          maxDps: Math.max(...unlockedVariants.map((v) => v.weapon.dps)),
+          maxDamage: Math.max(...unlockedVariants.map((v) => v.weapon.damage)),
+          minPrice: Math.min(...unlockedVariants.map((v) => getItemBuyPrice(v.weapon))),
+        };
+      })
+      .filter((g): g is NonNullable<typeof g> => g !== null)
+      .sort((a, b) => {
+        if (sortBy === 'dps') return b.maxDps - a.maxDps;
+        if (sortBy === 'damage') return b.maxDamage - a.maxDamage;
+        return sortBy === 'price-asc' ? a.minPrice - b.minPrice : b.minPrice - a.minPrice;
+      });
+
+    return { filteredWeaponGroups: mapped, hiddenWeaponsCount: hidden };
+  }, [search, rarityFilter, sortBy, onlyUnlocked, checkUnlocked]);
+
+  const { filteredGear, hiddenGearCount } = useMemo(() => {
+    if (group === 'weapons') return { filteredGear: [], hiddenGearCount: 0 };
     const q = search.trim().toLowerCase();
-    return LOADOUT_ITEM_IDS[group]
+    const base = LOADOUT_ITEM_IDS[group]
       .map((id) => ITEMS_BY_ID[id])
       .filter((item): item is NonNullable<typeof item> =>
         Boolean(item && item.buyPrice !== null && item.buyPrice > 0)
@@ -206,14 +228,20 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
           return false;
         }
         return true;
-      })
-      .sort((a, b) => {
-        const ra = getRarityOrder(a.rarity);
-        const rb = getRarityOrder(b.rarity);
-        if (ra !== rb) return ra - rb;
-        return getItemBuyPrice(a) - getItemBuyPrice(b);
       });
-  }, [group, search, rarityFilter]);
+
+    const visible = onlyUnlocked ? base.filter((item) => checkUnlocked(item.id)) : base;
+    const hidden = base.length - visible.length;
+    visible.sort((a, b) => {
+      const ra = getRarityOrder(a.rarity);
+      const rb = getRarityOrder(b.rarity);
+      if (ra !== rb) return ra - rb;
+      return getItemBuyPrice(a) - getItemBuyPrice(b);
+    });
+    return { filteredGear: visible, hiddenGearCount: hidden };
+  }, [group, search, rarityFilter, onlyUnlocked, checkUnlocked]);
+
+  const hiddenCount = group === 'weapons' ? hiddenWeaponsCount : hiddenGearCount;
 
   const cartSummary = useMemo(() => {
     const entries: {
@@ -618,6 +646,41 @@ export function LoadoutBuilder({ cart, setCart }: LoadoutBuilderProps) {
             <option value="Экзотический">Экзотический</option>
           </select>
         </div>
+
+        {/* Toggle: Only Unlocked from Supply Tree */}
+        <button
+          type="button"
+          role="switch"
+          aria-checked={onlyUnlocked}
+          onClick={() => {
+            hapticTap('light');
+            setOnlyUnlocked((v) => !v);
+          }}
+          className={`w-full min-h-[40px] px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-xs transition-colors ${
+            onlyUnlocked
+              ? 'border-[var(--success)]/70 bg-[var(--success)]/10 text-[var(--ink)]'
+              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+          }`}
+        >
+          <span className="flex items-center gap-2 min-w-0">
+            <span
+              aria-hidden="true"
+              className={`w-8 h-4.5 rounded-full p-0.5 flex items-center transition-colors shrink-0 ${
+                onlyUnlocked ? 'bg-[var(--success)] justify-end' : 'bg-[var(--border-strong)] justify-start'
+              }`}
+            >
+              <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm block" />
+            </span>
+            <span className="font-semibold truncate">Только изученное мной</span>
+          </span>
+          <span className="font-mono-num text-[11px] text-[var(--ink-muted)] whitespace-nowrap shrink-0">
+            {onlyUnlocked
+              ? hiddenCount > 0
+                ? `скрыто ${hiddenCount}`
+                : 'всё доступно'
+              : `поставок: ${unlockedSupplyIds.size}`}
+          </span>
+        </button>
       </div>
 
       {/* Items List */}

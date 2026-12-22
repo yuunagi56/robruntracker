@@ -12,49 +12,49 @@ export const SUPPLY_BRANCHES: SupplyBranchMeta[] = [
     id: 'weapons',
     label: 'Оружие',
     shortLabel: 'Оружие',
-    description: 'Пистолеты, дробовики, ПП, винтовки и модификации Mk2–Mk3',
+    description: 'Пистолеты, дробовики, ПП, винтовки и Mk2–Mk3',
   },
   {
     id: 'gear',
     label: 'Снаряжение',
     shortLabel: 'Снаряжение',
-    description: 'Бронежилеты, пластины, рюкзаки, пояса, гранаты и медицина',
+    description: 'Броня, пластины, рюкзаки, пояса, гранаты и мед',
   },
   {
     id: 'gadgets',
     label: 'Взлом и гаджеты',
     shortLabel: 'Взлом',
-    description: 'Отмычки, мини-бур, планшет, USB-взломщик и камеры',
+    description: 'Отмычки, бур, планшет, USB-взломщик и камеры',
   },
   {
     id: 'vehicles',
     label: 'Транспорт',
     shortLabel: 'Транспорт',
-    description: 'Автомобили, ECU, турбо, подвеска, рулевые рейки и багажники',
+    description: 'Автомобили, ECU, турбо, подвеска и багажники',
   },
   {
     id: 'buildings',
     label: 'Постройки и защита',
     shortLabel: 'Постройки',
-    description: 'Жильё, гаражи, заборы, предохранители и сигнализации',
+    description: 'Жильё, гаражи, заборы, предохранители и охрана',
   },
   {
     id: 'furniture',
     label: 'Мебель и верстаки',
     shortLabel: 'Верстаки',
-    description: 'Сейфы, стеллажи, счётчик банкнот, вскрытие грузов и контрабанда',
+    description: 'Сейфы, стеллажи, счётчик банкнот и верстаки',
   },
   {
     id: 'production',
     label: 'Производство',
     shortLabel: 'Производство',
-    description: 'Плантация, хим. лаборатория, верстаки I–III и апгрейды',
+    description: 'Плантация, хим. лаборатория и верстаки I–III',
   },
   {
     id: 'documents',
     label: 'Документы',
     shortLabel: 'Документы',
-    description: 'Документы на участки, поселения и жетоны сержанта',
+    description: 'Участки, поселения и жетоны сержанта',
   },
 ];
 
@@ -231,6 +231,108 @@ export function formatTraderTier(tier: number): string {
   if (tier === 1) return 'Тир I';
   if (tier === 2) return 'Тир II';
   return 'Тир III';
+}
+
+/**
+ * Compact price formatting strictly for narrow graph node cards (e.g. 1.6M $, 400k $, 15k $).
+ */
+export function formatUsdCompact(value: number | null | undefined): string {
+  if (value === null || value === undefined || Number.isNaN(value) || value <= 0) {
+    return 'Старт';
+  }
+  if (value >= 1_000_000) {
+    const num = Number((value / 1_000_000).toFixed(2));
+    return `${num}M\u00A0$`;
+  }
+  if (value >= 1_000) {
+    const num = Number((value / 1_000).toFixed(1));
+    return `${num}k\u00A0$`;
+  }
+  return `${Math.round(value)}\u00A0$`;
+}
+
+export interface MultiGoalSummary {
+  activeGoalIds: string[];
+  missingNodeIds: string[];
+  totalRequiredUsd: number;
+  savedUsd: number;
+  remainingUsd: number;
+  progressPct: number;
+}
+
+/**
+ * Computes deduplicated remaining research cost across 1–3 wipe goals,
+ * ensuring shared prerequisites are never double-counted.
+ */
+export function calculateMultiGoalCost(
+  goalNodeIds: string[],
+  byId: Record<string, SupplyNode>,
+  unlockedIds: ReadonlySet<string>,
+  savedUsd: number
+): MultiGoalSummary {
+  const validGoals = goalNodeIds.filter((id) => Boolean(byId[id]) && !unlockedIds.has(id));
+  const missingSet = new Set<string>();
+
+  for (const goalId of validGoals) {
+    const path = calculateUnlockPath(goalId, byId, unlockedIds);
+    for (const id of path.missingNodeIds) {
+      missingSet.add(id);
+    }
+  }
+
+  let totalRequiredUsd = 0;
+  for (const id of missingSet) {
+    totalRequiredUsd += byId[id]?.researchCost ?? 0;
+  }
+
+  const safeSaved = Math.max(0, Math.round(savedUsd));
+  const remainingUsd = Math.max(0, totalRequiredUsd - safeSaved);
+  const progressPct =
+    totalRequiredUsd <= 0
+      ? validGoals.length === 0
+        ? 0
+        : 100
+      : Math.min(100, Math.round((safeSaved / totalRequiredUsd) * 100));
+
+  return {
+    activeGoalIds: validGoals,
+    missingNodeIds: [...missingSet],
+    totalRequiredUsd,
+    savedUsd: safeSaved,
+    remainingUsd,
+    progressPct,
+  };
+}
+
+/**
+ * Builds a reverse lookup from catalog/weapon itemId -> SupplyNode so Loadout Builder
+ * can accurately determine whether any shop item requires research in the Supply Tree.
+ */
+export function buildSupplyLookupByItemId(
+  nodes: SupplyNode[]
+): Record<string, SupplyNode> {
+  const map: Record<string, SupplyNode> = {};
+  for (const node of nodes) {
+    map[node.id] = node;
+    if (node.weaponId) map[node.weaponId] = node;
+    if (node.catalogItemId) map[node.catalogItemId] = node;
+  }
+  return map;
+}
+
+/**
+ * Returns true if a loadout item is available to the player given their unlocked supply nodes.
+ * Items with no Supply Tree requirement or starter nodes (Tier 0, cost 0) are always available.
+ */
+export function isLoadoutItemUnlocked(
+  itemId: string,
+  unlockedIds: ReadonlySet<string>,
+  supplyByItemId: Record<string, SupplyNode>
+): boolean {
+  const node = supplyByItemId[itemId];
+  if (!node) return true;
+  if (node.requiredTier === 0 && node.researchCost === 0) return true;
+  return unlockedIds.has(node.id);
 }
 
 /**

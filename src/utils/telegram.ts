@@ -15,6 +15,14 @@ interface TelegramWebApp {
     notificationOccurred: (type: 'error' | 'success' | 'warning') => void;
     selectionChanged: () => void;
   };
+  CloudStorage?: {
+    setItem: (key: string, value: string, cb?: (err: string | null, stored?: boolean) => void) => void;
+    getItem: (key: string, cb: (err: string | null, value?: string) => void) => void;
+    getItems: (keys: string[], cb: (err: string | null, values?: Record<string, string>) => void) => void;
+    removeItem: (key: string, cb?: (err: string | null, removed?: boolean) => void) => void;
+    removeItems: (keys: string[], cb?: (err: string | null, removed?: boolean) => void) => void;
+    getKeys: (cb: (err: string | null, keys?: string[]) => void) => void;
+  };
   initDataUnsafe?: {
     user?: {
       first_name?: string;
@@ -57,6 +65,11 @@ function supportsWebAppVersion(tg: TelegramWebApp | undefined, minVersion: strin
     // ignore
   }
   return false;
+}
+
+export function supportsTelegramCloudStorage(): boolean {
+  const tg = window.Telegram?.WebApp;
+  return Boolean(tg?.CloudStorage && supportsWebAppVersion(tg, '6.9'));
 }
 
 export function resolveTheme(theme: ThemeId): ResolvedThemeId {

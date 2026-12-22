@@ -360,6 +360,93 @@ export function buildLoadoutForBudget(budget: number): Record<string, number> {
   };
 }
 
+function getWeaponAmmoId(weaponId: string): string {
+  const id = weaponId.toLowerCase();
+  if (id.includes('dp9') || id.includes('lbr44') || id.includes('vulture') || id.includes('cb45')) {
+    return 'pistol_ammo_1';
+  }
+  if (id.includes('harris') || id.includes('ordr') || id.includes('tag12')) {
+    return 'shotgun_ammo_1';
+  }
+  if (id.includes('mc10') || id.includes('jp7') || id.includes('apscalar')) {
+    return 'mp_ammo_1';
+  }
+  return 'rifle_ammo_1';
+}
+
+/**
+ * Builds a balanced raid loadout within budget using ONLY items passing `isAllowed(itemId)`.
+ * Guarantees zero locked items are ever added when the player enables "Только изученное мной".
+ */
+export function buildLoadoutForBudgetFiltered(
+  budget: number,
+  isAllowed?: (itemId: string) => boolean
+): Record<string, number> {
+  if (!isAllowed) {
+    return buildLoadoutForBudget(budget);
+  }
+
+  const out: Record<string, number> = {};
+  let remaining = Math.max(0, Math.round(budget));
+
+  const tryAdd = (id: string, qty: number): boolean => {
+    if (qty <= 0 || !isAllowed(id)) return false;
+    const src = WEAPONS_BY_ID[id] ?? ITEMS_BY_ID[id];
+    if (!src || src.buyPrice === null || src.buyPrice <= 0) return false;
+    const cost = src.buyPrice * qty;
+    if (cost > remaining) return false;
+    out[id] = (out[id] ?? 0) + qty;
+    remaining -= cost;
+    return true;
+  };
+
+  // 1. Best affordable unlocked buyable weapon (up to ~65% of budget, fallback to cheapest unlocked)
+  const unlockedWeapons = BUYABLE_WEAPONS.filter(
+    (w) => w.buyPrice !== null && w.buyPrice > 0 && isAllowed(w.id)
+  );
+  if (unlockedWeapons.length > 0) {
+    const weaponCap = Math.max(remaining * 0.65, Math.min(...unlockedWeapons.map((w) => w.buyPrice!)));
+    const affordable = unlockedWeapons
+      .filter((w) => (w.buyPrice ?? Infinity) <= weaponCap)
+      .sort((a, b) => b.dps - a.dps || (b.buyPrice ?? 0) - (a.buyPrice ?? 0));
+    const chosen =
+      affordable[0] ??
+      [...unlockedWeapons].sort((a, b) => (a.buyPrice ?? 0) - (b.buyPrice ?? 0))[0];
+    if (chosen && tryAdd(chosen.id, 1)) {
+      const ammoId = getWeaponAmmoId(chosen.id);
+      if (!tryAdd(ammoId, 4)) {
+        if (!tryAdd(ammoId, 3)) {
+          tryAdd(ammoId, 2);
+        }
+      }
+    }
+  }
+
+  // 2. Best affordable unlocked vest
+  const vestOrder = ['vest4_m1', 'vest3_m1', 'vest2_m1', 'vest1_m1'];
+  for (const vid of vestOrder) {
+    const vest = ITEMS_BY_ID[vid];
+    if (vest?.buyPrice && vest.buyPrice <= remaining * 0.55 && tryAdd(vid, 1)) {
+      break;
+    }
+  }
+  // If no vest fit 55%, try cheapest unlocked vest that fits remaining
+  if (!vestOrder.some((v) => out[v])) {
+    for (const vid of [...vestOrder].reverse()) {
+      if (tryAdd(vid, 1)) break;
+    }
+  }
+
+  // 3. Plates, meds, breach, and grenades from unlocked items
+  tryAdd('armor_plate_1', remaining > 40000 ? 3 : 2) || tryAdd('armor_plate_1', 1);
+  tryAdd('afak_1', remaining > 30000 ? 3 : 2) || tryAdd('afak_1', 1);
+  tryAdd('injector_1', 2) || tryAdd('painkiller_1', 2) || tryAdd('painkiller_1', 1);
+  tryAdd('frag_grenade_1', 1) || tryAdd('flash_grenade_1', 1);
+  tryAdd('mini_drill_1', 1) || tryAdd('lockpick_1', 3) || tryAdd('lockpick_1', 1);
+
+  return out;
+}
+
 export function formatUsd(value: number | null | undefined): string {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
   return `${Math.round(value).toLocaleString('ru-RU')}\u00A0$`;
@@ -562,6 +649,3 @@ export function getIconSrc(id: string): string | null {
   return null;
 }
 
-export function getWikiIconFallback(id: string): string {
-  return `https://robrunwiki.com/icons/${id}.png`;
-}

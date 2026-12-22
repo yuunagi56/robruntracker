@@ -856,18 +856,18 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
                 key={pin.id}
                 type="button"
                 onClick={() => handleOpenPin(pin.id)}
-                className="w-full min-h-[58px] rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] px-3.5 py-2.5 text-left flex items-center justify-between gap-3 transition-colors"
+                className="w-full min-h-[58px] rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] px-3 py-2.5 text-left flex items-center justify-between gap-2 transition-colors"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex items-start gap-2 min-w-0 flex-1">
                   <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    className="w-2.5 h-2.5 rounded-full shrink-0 mt-1"
                     style={{ backgroundColor: tierMeta.color }}
                   />
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold text-[var(--ink)] leading-snug truncate">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[13px] sm:text-sm font-semibold text-[var(--ink)] leading-tight whitespace-normal break-words">
                       {pin.nameRu}
                     </div>
-                    <div className="text-xs text-[var(--ink-muted)] mt-0.5 flex flex-wrap items-center gap-x-1 gap-y-0.5">
+                    <div className="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5 flex flex-wrap items-center gap-x-1 gap-y-0.5">
                       <span className="whitespace-nowrap">{pin.district}</span>
                       <span aria-hidden="true">·</span>
                       <span className="whitespace-nowrap">{pin.category}</span>
@@ -880,7 +880,7 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 font-mono-num text-xs font-semibold text-[var(--ink)] whitespace-nowrap shrink-0">
+                <div className="flex items-center gap-1 font-mono-num text-[11px] sm:text-xs font-semibold text-[var(--ink)] whitespace-nowrap shrink-0">
                   <MapPinIcon className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
                   <span>{pin.totalPoints}&nbsp;т.&nbsp;лута</span>
                 </div>

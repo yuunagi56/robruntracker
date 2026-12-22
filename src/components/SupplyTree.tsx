@@ -1,14 +1,19 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
+  ChevronDown,
+  ChevronUp,
   GitBranch,
   Layers,
   List,
   Lock,
+  Pencil,
   RotateCcw,
   Search,
   ShoppingBag,
+  Target,
+  X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -25,12 +30,14 @@ import {
   SUPPLY_NODES_BY_BRANCH,
   SUPPLY_NODES_BY_ID,
 } from '../data/supplyCatalog';
-import type { ResolvedThemeId, SupplyBranchId, SupplyNode } from '../types';
+import type { ResolvedThemeId, SupplyBranchId, SupplyNode, WipeGoalState } from '../types';
 import {
   SUPPLY_BRANCHES,
   buildBranchGraphLayout,
+  calculateMultiGoalCost,
   calculateUnlockPath,
   formatTraderTier,
+  formatUsdCompact,
 } from '../utils/supplyTree';
 import { hapticTap } from '../utils/telegram';
 import { BottomSheet } from './BottomSheet';
@@ -39,45 +46,46 @@ import { SupplyNode3DViewer } from './SupplyNode3DViewer';
 
 interface SupplyTreeProps {
   theme: ResolvedThemeId;
+  unlockedIds: ReadonlySet<string>;
+  setUnlockedIds: React.Dispatch<React.SetStateAction<Set<string>>>;
+  wipeGoal: WipeGoalState;
+  setWipeGoal: React.Dispatch<React.SetStateAction<WipeGoalState>>;
   onAddToLoadout?: (itemId: string, qty?: number) => void;
 }
-
-const STORAGE_UNLOCKED_KEY = 'robrun_supply_unlocked_v1';
 
 type ViewMode = 'graph' | 'list';
 type TierFilter = 'all' | 0 | 1 | 2 | 3;
 
-function loadUnlockedIds(): Set<string> {
-  try {
-    const raw = localStorage.getItem(STORAGE_UNLOCKED_KEY);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      return new Set(parsed.filter((id): id is string => typeof id === 'string' && Boolean(SUPPLY_NODES_BY_ID[id])));
-    }
-    return new Set();
-  } catch {
-    return new Set();
-  }
-}
+const TIER_OPTIONS: { value: TierFilter; label: string }[] = [
+  { value: 'all', label: 'Все' },
+  { value: 0, label: 'Старт' },
+  { value: 1, label: 'Тир I' },
+  { value: 2, label: 'Тир II' },
+  { value: 3, label: 'Тир III' },
+];
 
-export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
+export function SupplyTree({
+  theme,
+  unlockedIds,
+  setUnlockedIds,
+  wipeGoal,
+  setWipeGoal,
+  onAddToLoadout,
+}: SupplyTreeProps) {
   const [branchId, setBranchId] = useState<SupplyBranchId>('weapons');
   const [viewMode, setViewMode] = useState<ViewMode>('graph');
   const [tierFilter, setTierFilter] = useState<TierFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [zoom, setZoom] = useState(0.92);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-  const [unlockedIds, setUnlockedIds] = useState<Set<string>>(() => loadUnlockedIds());
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_UNLOCKED_KEY, JSON.stringify([...unlockedIds]));
-    } catch {
-      // ignore storage quota errors
-    }
-  }, [unlockedIds]);
+  // Wipe Goal banner UI state
+  const [goalExpanded, setGoalExpanded] = useState<boolean>(true);
+  const [editingSavings, setEditingSavings] = useState<boolean>(false);
+  const [savingsInput, setSavingsInput] = useState<string>('');
+
+  const graphScrollRef = useRef<HTMLDivElement | null>(null);
 
   const currentBranchMeta = useMemo(
     () => SUPPLY_BRANCHES.find((b) => b.id === branchId) ?? SUPPLY_BRANCHES[0],
@@ -93,6 +101,33 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
     () => buildBranchGraphLayout(branchNodes),
     [branchNodes]
   );
+
+  const effectiveViewMode: ViewMode = isGlobalSearch ? 'list' : viewMode;
+
+  // Tier match nodes inside current graph branch
+  const tierMatchedGraphNodes = useMemo(() => {
+    if (tierFilter === 'all') return graphLayout.nodes;
+    return graphLayout.nodes
+      .filter((item) => item.node.requiredTier === tierFilter)
+      .sort((a, b) => a.x - b.x || a.y - b.y);
+  }, [graphLayout.nodes, tierFilter]);
+
+  // Smoothly scroll graph canvas to the selected tier's first matching node
+  useEffect(() => {
+    if (effectiveViewMode !== 'graph' || tierFilter === 'all') return;
+    const scroller = graphScrollRef.current;
+    if (!scroller || tierMatchedGraphNodes.length === 0) return;
+
+    const target = tierMatchedGraphNodes[0];
+    const centerX = (target.x + target.width / 2) * zoom;
+    const centerY = (target.y + target.height / 2) * zoom;
+    const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    const maxTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    const nextLeft = Math.max(0, Math.min(maxLeft, centerX - scroller.clientWidth / 2));
+    const nextTop = Math.max(0, Math.min(maxTop, centerY - scroller.clientHeight / 2));
+
+    scroller.scrollTo({ left: nextLeft, top: nextTop, behavior: 'smooth' });
+  }, [tierFilter, branchId, effectiveViewMode, zoom, tierMatchedGraphNodes]);
 
   // Compute global stats
   const progressStats = useMemo(() => {
@@ -113,7 +148,10 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
       spentResearch += node.researchCost;
       perBranch[node.branchId]++;
     }
-    const pct = SUPPLY_NODES.length > 0 ? Math.round((unlockedIds.size / SUPPLY_NODES.length) * 100) : 0;
+    const pct =
+      SUPPLY_NODES.length > 0
+        ? Math.round((unlockedIds.size / SUPPLY_NODES.length) * 100)
+        : 0;
     return {
       unlockedCount: unlockedIds.size,
       totalCount: SUPPLY_NODES.length,
@@ -122,6 +160,22 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
       perBranch,
     };
   }, [unlockedIds]);
+
+  // Wipe Goal calculation
+  const goalSummary = useMemo(
+    () =>
+      calculateMultiGoalCost(
+        wipeGoal.nodeIds,
+        SUPPLY_NODES_BY_ID,
+        unlockedIds,
+        wipeGoal.savedUsd
+      ),
+    [wipeGoal.nodeIds, wipeGoal.savedUsd, unlockedIds]
+  );
+
+  const goalIdSet = useMemo(() => new Set(wipeGoal.nodeIds), [wipeGoal.nodeIds]);
+
+  const showGoalBanner = wipeGoal.nodeIds.length > 0 || wipeGoal.savedUsd > 0;
 
   const selectedNode: SupplyNode | null = selectedNodeId
     ? SUPPLY_NODES_BY_ID[selectedNodeId] ?? null
@@ -175,7 +229,10 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
         label: formatTraderTier(tier),
         items: listNodes
           .filter((n) => n.requiredTier === tier)
-          .sort((a, b) => a.researchCost - b.researchCost || a.nameRu.localeCompare(b.nameRu, 'ru')),
+          .sort(
+            (a, b) =>
+              a.researchCost - b.researchCost || a.nameRu.localeCompare(b.nameRu, 'ru')
+          ),
       }))
       .filter((g) => g.items.length > 0);
   }, [listNodes]);
@@ -206,6 +263,19 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
     });
   };
 
+  const toggleNodeGoal = (id: string) => {
+    hapticTap('medium');
+    setWipeGoal((prev) => {
+      const exists = prev.nodeIds.includes(id);
+      if (exists) {
+        return { ...prev, nodeIds: prev.nodeIds.filter((n) => n !== id) };
+      }
+      if (prev.nodeIds.length >= 3) return prev;
+      return { ...prev, nodeIds: [...prev.nodeIds, id] };
+    });
+    setGoalExpanded(true);
+  };
+
   const handleOpenNode = (node: SupplyNode) => {
     hapticTap('light');
     if (node.branchId !== branchId) {
@@ -226,13 +296,25 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
     }, 1500);
   };
 
+  const handleApplySavings = () => {
+    const digits = savingsInput.replace(/[^\d]/g, '');
+    const parsed = digits ? Math.min(999_999_999, parseInt(digits, 10)) : 0;
+    hapticTap('medium');
+    setWipeGoal((prev) => ({ ...prev, savedUsd: parsed }));
+    setEditingSavings(false);
+    setSavingsInput('');
+  };
+
   const selectedWeaponStats = selectedNode?.weaponId
     ? WEAPONS_BY_ID[selectedNode.weaponId] ?? null
     : null;
 
   const isSelectedUnlocked = selectedNode ? unlockedIds.has(selectedNode.id) : false;
-
-  const effectiveViewMode: ViewMode = isGlobalSearch ? 'list' : viewMode;
+  const isSelectedGoal = selectedNode ? goalIdSet.has(selectedNode.id) : false;
+  const canAddSelectedGoal =
+    selectedNode !== null &&
+    !isSelectedUnlocked &&
+    (isSelectedGoal || wipeGoal.nodeIds.length < 3);
 
   return (
     <div className="space-y-3">
@@ -247,7 +329,9 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
               </h2>
             </div>
             <p className="text-[11px] text-[var(--ink-muted)] mt-0.5">
-              {SUPPLY_META.totalNodes} узлов · 8 веток · v{SUPPLY_META.gameVersion}
+              {SUPPLY_META.totalNodes}{' '}
+              {pluralizeRu(SUPPLY_META.totalNodes, 'узел', 'узла', 'узлов')} · 8 веток · v
+              {SUPPLY_META.gameVersion}
             </p>
           </div>
 
@@ -325,11 +409,196 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
           <div className="h-1.5 rounded-full bg-[var(--surface-elevated)] overflow-hidden">
             <div
               className="h-full rounded-full bg-[var(--success)] transition-all duration-300"
-              style={{ width: `${Math.max(progressStats.pct, progressStats.unlockedCount > 0 ? 2 : 0)}%` }}
+              style={{
+                width: `${Math.max(progressStats.pct, progressStats.unlockedCount > 0 ? 2 : 0)}%`,
+              }}
             />
           </div>
         </div>
       </section>
+
+      {/* Collapsible Wipe Goal («Цель на вайп») Banner */}
+      {showGoalBanner && (
+        <section
+          data-testid="wipe-goal-banner"
+          className="rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] overflow-hidden"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              hapticTap('light');
+              setGoalExpanded((v) => !v);
+            }}
+            className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <Target className="w-4 h-4 text-[var(--warning)] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-[var(--ink)] flex items-center gap-1.5">
+                  <span>Цель на вайп</span>
+                  <span className="font-mono-num text-[10px] text-[var(--ink-muted)]">
+                    {wipeGoal.nodeIds.length}/3
+                  </span>
+                </div>
+                <div className="font-mono-num text-[11px] text-[var(--ink-secondary)] whitespace-nowrap">
+                  {goalSummary.activeGoalIds.length === 0 && wipeGoal.nodeIds.length > 0
+                    ? 'Все цели изучены ✓'
+                    : goalSummary.activeGoalIds.length === 0
+                    ? `Копилка: ${formatUsd(goalSummary.savedUsd)} · выберите цель`
+                    : goalSummary.remainingUsd === 0
+                    ? `Хватает на изучение! (${formatUsd(goalSummary.savedUsd)})`
+                    : `Осталось нафармить: ${formatUsd(goalSummary.remainingUsd)}`}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {goalSummary.activeGoalIds.length > 0 && (
+                <span className="font-mono-num text-[11px] font-bold text-[var(--warning)]">
+                  {goalSummary.progressPct}%
+                </span>
+              )}
+              {goalExpanded ? (
+                <ChevronUp className="w-4 h-4 text-[var(--ink-muted)]" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-[var(--ink-muted)]" />
+              )}
+            </div>
+          </button>
+
+          {goalExpanded && (
+            <div className="px-3.5 pb-3 pt-1 border-t border-[var(--border)] space-y-2.5">
+              {/* Target chips */}
+              {wipeGoal.nodeIds.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {wipeGoal.nodeIds.map((gid) => {
+                    const node = SUPPLY_NODES_BY_ID[gid];
+                    if (!node) return null;
+                    const done = unlockedIds.has(gid);
+                    return (
+                      <div
+                        key={gid}
+                        className={`inline-flex items-center gap-1 pl-2 pr-1 py-1 rounded-xl border text-[11px] ${
+                          done
+                            ? 'border-[var(--success)]/50 bg-[var(--success)]/10 text-[var(--success)]'
+                            : 'border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink)]'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => handleOpenNode(node)}
+                          className="font-medium truncate max-w-[165px]"
+                        >
+                          {node.nameRu}
+                        </button>
+                        {done && <Check className="w-3 h-3 shrink-0" />}
+                        <button
+                          type="button"
+                          aria-label={`Убрать цель ${node.nameRu}`}
+                          onClick={() => toggleNodeGoal(gid)}
+                          className="w-5 h-5 rounded-lg flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--danger)]"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Progress bar + numbers */}
+              <div className="space-y-1.5">
+                <div className="h-2 rounded-full bg-[var(--surface-elevated)] overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${goalSummary.progressPct}%`,
+                      backgroundColor:
+                        goalSummary.remainingUsd === 0 && goalSummary.activeGoalIds.length > 0
+                          ? 'var(--success)'
+                          : 'var(--warning)',
+                    }}
+                  />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] font-mono-num">
+                  <span className="text-[var(--ink-secondary)]">
+                    Накоплено:{' '}
+                    <strong className="text-[var(--ink)]">{formatUsd(goalSummary.savedUsd)}</strong>
+                  </span>
+                  {goalSummary.activeGoalIds.length > 0 && (
+                    <span className="text-[var(--ink-secondary)]">
+                      Нужно ({goalSummary.missingNodeIds.length}{' '}
+                      {pluralizeRu(goalSummary.missingNodeIds.length, 'узел', 'узла', 'узлов')}):{' '}
+                      <strong className="text-[var(--ink)]">
+                        {formatUsd(goalSummary.totalRequiredUsd)}
+                      </strong>
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Savings editor controls */}
+              {editingSavings ? (
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={savingsInput}
+                    onChange={(e) => setSavingsInput(e.target.value)}
+                    placeholder={String(goalSummary.savedUsd)}
+                    aria-label="Сумма в копилке в долларах"
+                    className="flex-1 min-w-0 h-9 px-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] font-mono-num text-xs text-[var(--ink)]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleApplySavings}
+                    className="h-9 px-3 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-semibold shrink-0"
+                  >
+                    Задать
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingSavings(false);
+                      setSavingsInput('');
+                    }}
+                    aria-label="Отмена"
+                    className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink-muted)] shrink-0"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      hapticTap('light');
+                      setSavingsInput(String(goalSummary.savedUsd));
+                      setEditingSavings(true);
+                    }}
+                    className="h-8 px-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] inline-flex items-center gap-1.5"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    Изменить копилку
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      hapticTap('medium');
+                      setWipeGoal({ nodeIds: [], savedUsd: 0 });
+                    }}
+                    className="h-8 px-2.5 rounded-xl text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--danger)] inline-flex items-center gap-1"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    Сбросить цель
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Branch Selector Chips */}
       <div className="-mx-3 px-3 overflow-x-auto no-scrollbar">
@@ -356,7 +625,11 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                 <span>{branch.shortLabel}</span>
                 <span
                   className={`font-mono-num text-[10px] ${
-                    active ? 'opacity-80' : unlockedInBranch > 0 ? 'text-[var(--success)]' : 'text-[var(--ink-muted)]'
+                    active
+                      ? 'opacity-80'
+                      : unlockedInBranch > 0
+                      ? 'text-[var(--success)]'
+                      : 'text-[var(--ink-muted)]'
                   }`}
                 >
                   {unlockedInBranch > 0 ? `${unlockedInBranch}/${totalInBranch}` : totalInBranch}
@@ -367,7 +640,7 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
         </div>
       </div>
 
-      {/* Search & Tier Filter */}
+      {/* Search & Full-Width Tier Filter Row (Zoom controls moved into Canvas Header) */}
       <div className="flex flex-col gap-2">
         <div className="relative">
           <Search className="w-4 h-4 text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -381,88 +654,100 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
           />
         </div>
 
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            {(
-              [
-                { value: 'all', label: 'Все тиры' },
-                { value: 0, label: 'Старт' },
-                { value: 1, label: 'Тир I' },
-                { value: 2, label: 'Тир II' },
-                { value: 3, label: 'Тир III' },
-              ] as const
-            ).map((opt) => {
-              const active = tierFilter === opt.value;
-              return (
-                <button
-                  key={String(opt.value)}
-                  type="button"
-                  onClick={() => {
-                    hapticTap('light');
-                    setTierFilter(opt.value);
-                  }}
-                  className={`h-7 px-2.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-colors ${
-                    active
-                      ? 'bg-[var(--surface-elevated)] border-[var(--accent)] text-[var(--ink)]'
-                      : 'bg-transparent border-[var(--border)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {effectiveViewMode === 'graph' && (
-            <div className="flex items-center gap-1 shrink-0">
+        {/* 5 equal-width tier chips across full 360px — zero overlap, zero clipping */}
+        <div
+          data-testid="supply-tier-row"
+          className="grid grid-cols-5 gap-1"
+        >
+          {TIER_OPTIONS.map((opt) => {
+            const active = tierFilter === opt.value;
+            return (
               <button
+                key={String(opt.value)}
                 type="button"
                 onClick={() => {
                   hapticTap('light');
-                  setZoom((z) => Math.max(0.65, Math.round((z - 0.12) * 100) / 100));
+                  setTierFilter(opt.value);
                 }}
-                aria-label="Уменьшить масштаб дерева"
-                className="w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                className={`h-8 px-1 rounded-lg border text-[11px] font-medium whitespace-nowrap text-center transition-colors ${
+                  active
+                    ? 'bg-[var(--surface-elevated)] border-[var(--accent)] text-[var(--ink)]'
+                    : 'bg-transparent border-[var(--border)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                }`}
               >
-                <ZoomOut className="w-3.5 h-3.5" />
+                {opt.label}
               </button>
-              <span className="font-mono-num text-[10px] text-[var(--ink-muted)] w-8 text-center">
-                {Math.round(zoom * 100)}%
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  hapticTap('light');
-                  setZoom((z) => Math.min(1.2, Math.round((z + 0.12) * 100) / 100));
-                }}
-                aria-label="Увеличить масштаб дерева"
-                className="w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
-              >
-                <ZoomIn className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
+            );
+          })}
         </div>
       </div>
 
       {/* Main Content: Interactive DAG Graph or Compact List */}
       {effectiveViewMode === 'graph' ? (
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
-          <div className="px-3.5 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <div className="text-xs font-semibold text-[var(--ink)] truncate">
-                {currentBranchMeta.label}
+          {/* Canvas Header: Branch title + full wrapped subtitle + zoom controls in top-right */}
+          <div className="px-3.5 py-2.5 border-b border-[var(--border)] space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0 flex items-center flex-wrap gap-1.5">
+                <div className="text-xs font-semibold text-[var(--ink)]">
+                  {currentBranchMeta.label}
+                </div>
+                {tierFilter !== 'all' && (
+                  <span
+                    data-testid="supply-tier-count-badge"
+                    className="px-1.5 py-0.5 rounded-md border border-[var(--accent)]/50 bg-[var(--surface-elevated)] font-mono-num text-[10px] font-semibold text-[var(--ink)] whitespace-nowrap"
+                  >
+                    {formatTraderTier(tierFilter)} · {tierMatchedGraphNodes.length}{' '}
+                    {pluralizeRu(tierMatchedGraphNodes.length, 'узел', 'узла', 'узлов')}
+                  </span>
+                )}
               </div>
-              <div className="text-[11px] text-[var(--ink-muted)] truncate">
-                {currentBranchMeta.description}
+
+              <div
+                data-testid="supply-zoom-controls"
+                className="flex items-center gap-1 shrink-0"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    hapticTap('light');
+                    setZoom((z) => Math.max(0.65, Math.round((z - 0.12) * 100) / 100));
+                  }}
+                  aria-label="Уменьшить масштаб дерева"
+                  className="w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                >
+                  <ZoomOut className="w-3.5 h-3.5" />
+                </button>
+                <span className="font-mono-num text-[10px] text-[var(--ink-muted)] w-8 text-center">
+                  {Math.round(zoom * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    hapticTap('light');
+                    setZoom((z) => Math.min(1.2, Math.round((z + 0.12) * 100) / 100));
+                  }}
+                  aria-label="Увеличить масштаб дерева"
+                  className="w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                >
+                  <ZoomIn className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
-            <span className="text-[10px] text-[var(--ink-muted)] whitespace-nowrap shrink-0">
-              Тапните узел → 3D
-            </span>
+
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-[11px] text-[var(--ink-muted)] leading-snug whitespace-normal">
+                {currentBranchMeta.description}
+              </p>
+              <span className="text-[10px] text-[var(--ink-muted)] whitespace-nowrap shrink-0 pt-0.5">
+                Тап → 3D
+              </span>
+            </div>
           </div>
 
           <div
+            ref={graphScrollRef}
+            data-testid="supply-graph-scroller"
             className="overflow-auto max-h-[58vh] min-h-[340px] relative"
             style={{
               backgroundImage:
@@ -539,6 +824,7 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                 {/* Interactive Supply Node Cards */}
                 {graphLayout.nodes.map(({ node, x, y, width, height, col }, idx) => {
                   const unlocked = unlockedIds.has(node.id);
+                  const isGoal = goalIdSet.has(node.id);
                   const isSelected = selectedNodeId === node.id;
                   const inHighlightedPath = highlightedNodeIds.has(node.id);
                   const matchesTier =
@@ -552,6 +838,7 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                     <button
                       key={node.id}
                       type="button"
+                      data-supply-node={node.id}
                       onClick={() => handleOpenNode(node)}
                       style={{
                         left: `${x}px`,
@@ -565,6 +852,8 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                           ? 'bg-[var(--surface-hover)] border-[var(--accent)] ring-1 ring-[var(--accent)] z-20 shadow-lg'
                           : unlocked
                           ? 'bg-[var(--surface-elevated)] border-[var(--success)]/65 z-10'
+                          : isGoal
+                          ? 'bg-[var(--surface-elevated)] border-[var(--warning)]/80 z-10'
                           : inHighlightedPath
                           ? 'bg-[var(--surface-hover)] border-[var(--ink-secondary)] z-10'
                           : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border-strong)] z-10'
@@ -573,18 +862,34 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                       {/* Rarity accent stripe on left edge */}
                       <span
                         className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full"
-                        style={{ backgroundColor: unlocked ? 'var(--success)' : rarityColor }}
+                        style={{
+                          backgroundColor: unlocked
+                            ? 'var(--success)'
+                            : isGoal
+                            ? 'var(--warning)'
+                            : rarityColor,
+                        }}
                         aria-hidden="true"
                       />
 
                       <div className="relative shrink-0 ml-0.5">
-                        <ItemIcon id={node.iconId} alt={node.nameRu} size="sm" />
+                        <ItemIcon
+                          id={node.iconId}
+                          alt={node.nameRu}
+                          size="sm"
+                          rarity={node.rarity}
+                        />
                         {unlocked && (
                           <span className="absolute -right-1 -bottom-1 w-4 h-4 rounded-full bg-[var(--success)] text-black flex items-center justify-center shadow">
                             <Check className="w-2.5 h-2.5 stroke-[3]" />
                           </span>
                         )}
-                        {!unlocked && !canUnlockNow && col > 0 && (
+                        {!unlocked && isGoal && (
+                          <span className="absolute -right-1 -bottom-1 w-4 h-4 rounded-full bg-[var(--warning)] text-black flex items-center justify-center shadow">
+                            <Target className="w-2.5 h-2.5 stroke-[2.5]" />
+                          </span>
+                        )}
+                        {!unlocked && !isGoal && !canUnlockNow && col > 0 && (
                           <span className="absolute -right-1 -bottom-1 w-4 h-4 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-[var(--ink-muted)] flex items-center justify-center">
                             <Lock className="w-2.5 h-2.5" />
                           </span>
@@ -596,8 +901,8 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                           {node.nameRu}
                         </div>
                         <div className="flex items-center justify-between gap-1 mt-0.5">
-                          <span className="font-mono-num text-[10px] text-[var(--ink-secondary)] whitespace-nowrap truncate">
-                            {node.researchCost > 0 ? formatUsd(node.researchCost) : 'Старт'}
+                          <span className="font-mono-num text-[10px] text-[var(--ink-secondary)] whitespace-nowrap">
+                            {formatUsdCompact(node.researchCost)}
                           </span>
                           <span
                             className="text-[9px] font-semibold uppercase tracking-wide shrink-0"
@@ -615,7 +920,7 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
           </div>
         </section>
       ) : (
-        /* Fast Scan List View */
+        /* Fast Scan List View (exact full prices preserved here) */
         <div className="space-y-3">
           {groupedListByTier.length === 0 ? (
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--ink-muted)]">
@@ -635,6 +940,7 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                 <div className="space-y-1.5">
                   {group.items.map((node) => {
                     const unlocked = unlockedIds.has(node.id);
+                    const isGoal = goalIdSet.has(node.id);
                     const rarityColor = getRarityColorVar(node.rarity);
                     const reqNames = node.requires
                       .map((r) => SUPPLY_NODES_BY_ID[r]?.nameRu)
@@ -645,6 +951,8 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                         className={`rounded-2xl border p-2.5 flex items-center justify-between gap-2.5 transition-colors ${
                           unlocked
                             ? 'bg-[var(--surface-elevated)] border-[var(--success)]/50'
+                            : isGoal
+                            ? 'bg-[var(--surface-elevated)] border-[var(--warning)]/60'
                             : 'bg-[var(--surface)] border-[var(--border)]'
                         }`}
                       >
@@ -653,13 +961,23 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                           onClick={() => handleOpenNode(node)}
                           className="min-w-0 flex-1 flex items-center gap-2.5 text-left"
                         >
-                          <ItemIcon id={node.iconId} alt={node.nameRu} size="sm" />
+                          <ItemIcon
+                            id={node.iconId}
+                            alt={node.nameRu}
+                            size="sm"
+                            rarity={node.rarity}
+                          />
                           <div className="min-w-0 flex-1">
-                            <div
-                              className="text-sm font-semibold leading-snug truncate"
-                              style={{ color: rarityColor }}
-                            >
-                              {node.nameRu}
+                            <div className="flex items-center gap-1.5">
+                              <div
+                                className="text-sm font-semibold leading-snug truncate"
+                                style={{ color: rarityColor }}
+                              >
+                                {node.nameRu}
+                              </div>
+                              {isGoal && !unlocked && (
+                                <Target className="w-3.5 h-3.5 text-[var(--warning)] shrink-0" />
+                              )}
                             </div>
                             <div className="text-[11px] text-[var(--ink-muted)] truncate mt-0.5">
                               {reqNames.length > 0
@@ -682,7 +1000,9 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                         <button
                           type="button"
                           onClick={() => toggleNodeUnlock(node.id)}
-                          aria-label={unlocked ? 'Снять отметку изучения' : 'Отметить изученным'}
+                          aria-label={
+                            unlocked ? 'Снять отметку изучения' : 'Отметить изученным'
+                          }
                           className={`w-9 h-9 rounded-xl border shrink-0 flex items-center justify-center transition-colors ${
                             unlocked
                               ? 'bg-[var(--success)] border-[var(--success)] text-black'
@@ -709,7 +1029,8 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
         subtitle={
           selectedNode
             ? `${selectedNode.rarity} · ${formatTraderTier(selectedNode.requiredTier)} · ${
-                SUPPLY_BRANCHES.find((b) => b.id === selectedNode.branchId)?.label ?? selectedNode.wikiCategory
+                SUPPLY_BRANCHES.find((b) => b.id === selectedNode.branchId)?.label ??
+                selectedNode.wikiCategory
               }`
             : undefined
         }
@@ -725,7 +1046,12 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
 
             {/* Identity + Description */}
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 flex items-start gap-3">
-              <ItemIcon id={selectedNode.iconId} alt={selectedNode.nameRu} size="md" />
+              <ItemIcon
+                id={selectedNode.iconId}
+                alt={selectedNode.nameRu}
+                size="md"
+                rarity={selectedNode.rarity}
+              />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center flex-wrap gap-1.5">
                   <span
@@ -758,7 +1084,7 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
               </div>
             </div>
 
-            {/* Economy Metrics Grid */}
+            {/* Economy Metrics Grid (Exact full prices) */}
             <div className="grid grid-cols-3 gap-2">
               <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5">
                 <div className="text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
@@ -866,7 +1192,7 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
               </p>
             </div>
 
-            {/* Prerequisites & Downstream Unlocks (clickable navigation inside tree) */}
+            {/* Prerequisites & Downstream Unlocks */}
             {(selectedNode.requires.length > 0 || selectedNode.children.length > 0) && (
               <div className="space-y-2.5">
                 {selectedNode.requires.length > 0 && (
@@ -890,9 +1216,19 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                                 : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]'
                             }`}
                           >
-                            <ItemIcon id={reqNode.iconId} alt={reqNode.nameRu} size="xs" className="!w-6 !h-6 !rounded-lg !p-0.5" />
-                            <span className="truncate max-w-[170px] font-medium">{reqNode.nameRu}</span>
-                            {done && <Check className="w-3.5 h-3.5 text-[var(--success)] shrink-0" />}
+                            <ItemIcon
+                              id={reqNode.iconId}
+                              alt={reqNode.nameRu}
+                              size="xs"
+                              rarity={reqNode.rarity}
+                              className="!w-6 !h-6 !rounded-lg !p-0.5"
+                            />
+                            <span className="truncate max-w-[170px] font-medium">
+                              {reqNode.nameRu}
+                            </span>
+                            {done && (
+                              <Check className="w-3.5 h-3.5 text-[var(--success)] shrink-0" />
+                            )}
                           </button>
                         );
                       })}
@@ -921,8 +1257,16 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                                 : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]'
                             }`}
                           >
-                            <ItemIcon id={childNode.iconId} alt={childNode.nameRu} size="xs" className="!w-6 !h-6 !rounded-lg !p-0.5" />
-                            <span className="truncate max-w-[170px] font-medium">{childNode.nameRu}</span>
+                            <ItemIcon
+                              id={childNode.iconId}
+                              alt={childNode.nameRu}
+                              size="xs"
+                              rarity={childNode.rarity}
+                              className="!w-6 !h-6 !rounded-lg !p-0.5"
+                            />
+                            <span className="truncate max-w-[170px] font-medium">
+                              {childNode.nameRu}
+                            </span>
                             <ArrowRight className="w-3 h-3 text-[var(--ink-muted)] shrink-0" />
                           </button>
                         );
@@ -945,9 +1289,36 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                       : 'bg-[var(--accent)] text-[var(--accent-ink)]'
                   }`}
                 >
-                  <Check className="w-4 h-4" />
-                  {isSelectedUnlocked ? 'Изучено (снять)' : 'Отметить изученным'}
+                  <Check className="w-4 h-4 shrink-0" />
+                  <span className="truncate">
+                    {isSelectedUnlocked ? 'Изучено (снять)' : 'Изучено'}
+                  </span>
                 </button>
+
+                {!isSelectedUnlocked && (
+                  <button
+                    type="button"
+                    data-testid="supply-goal-toggle-btn"
+                    disabled={!canAddSelectedGoal}
+                    onClick={() => toggleNodeGoal(selectedNode.id)}
+                    className={`h-11 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors ${
+                      isSelectedGoal
+                        ? 'border-[var(--warning)] bg-[var(--warning)]/15 text-[var(--warning)]'
+                        : canAddSelectedGoal
+                        ? 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--warning)]'
+                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] opacity-50 cursor-not-allowed'
+                    }`}
+                  >
+                    <Target className="w-4 h-4 shrink-0" />
+                    <span className="whitespace-nowrap">
+                      {isSelectedGoal
+                        ? 'В цели ✓'
+                        : canAddSelectedGoal
+                        ? 'В цель'
+                        : 'Макс. 3'}
+                    </span>
+                  </button>
+                )}
 
                 {onAddToLoadout &&
                   selectedNode.buyPrice !== null &&
@@ -956,10 +1327,12 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                     <button
                       type="button"
                       onClick={() => handleAddNodeToLoadout(selectedNode)}
-                      className="h-11 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm font-semibold text-[var(--ink)] hover:border-[var(--accent)] flex items-center gap-1.5 shrink-0 transition-colors"
+                      className="h-11 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] flex items-center gap-1.5 shrink-0 transition-colors"
                     >
-                      <ShoppingBag className="w-4 h-4" />
-                      {justAddedId === selectedNode.id ? 'Добавлено' : 'В закуп'}
+                      <ShoppingBag className="w-4 h-4 shrink-0" />
+                      <span className="whitespace-nowrap">
+                        {justAddedId === selectedNode.id ? 'Добавлено' : 'В закуп'}
+                      </span>
                     </button>
                   )}
               </div>
@@ -970,7 +1343,7 @@ export function SupplyTree({ theme, onAddToLoadout }: SupplyTreeProps) {
                   onClick={() => unlockPathToNode(selectedNode.id)}
                   className="w-full h-10 px-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] transition-colors"
                 >
-                  Изучить всю цепочку до сюда ({selectedPath.missingNodeIds.length}{' '}
+                  Изучить всю цепочку ({selectedPath.missingNodeIds.length}{' '}
                   {pluralizeRu(selectedPath.missingNodeIds.length, 'узел', 'узла', 'узлов')} ·{' '}
                   {formatUsd(selectedPath.totalResearchCost)})
                 </button>

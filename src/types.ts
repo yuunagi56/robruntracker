@@ -229,3 +229,24 @@ export interface SupplyNode {
   iconId: string;
 }
 
+export interface WipeGoalState {
+  nodeIds: string[];
+  savedUsd: number;
+}
+
+export interface BarterIngredient {
+  itemId: string;
+  qty: number;
+}
+
+export interface BarterRecipe {
+  id: string;
+  name: string;
+  targetItemId: string;
+  cashCost: number;
+  ingredients: BarterIngredient[];
+  verified?: boolean;
+  createdAt?: number;
+}
+
+
