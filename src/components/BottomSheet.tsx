@@ -37,7 +37,7 @@ export function BottomSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end justify-center"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end justify-center animate-backdrop-in"
       onClick={() => {
         hapticTap('light');
         onClose();
@@ -47,7 +47,7 @@ export function BottomSheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="w-full max-w-xl max-h-[88vh] flex flex-col rounded-t-3xl border-t border-x border-[var(--border)] bg-[var(--bg)] shadow-2xl"
+        className="w-full max-w-xl max-h-[88vh] flex flex-col rounded-t-3xl border-t border-x border-[var(--border)] bg-[var(--bg)] shadow-2xl animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="pt-2.5 pb-2 px-4 shrink-0 border-b border-[var(--border)]">

@@ -3,6 +3,7 @@ import {
   Check,
   Crosshair,
   ExternalLink,
+  GitBranch,
   Map as MapIcon,
   Settings,
   Shield,
@@ -14,6 +15,7 @@ import { LoadoutBuilder } from './components/LoadoutBuilder';
 import { MapModule } from './components/MapModule';
 import { PricesCatalog } from './components/PricesCatalog';
 import { RaidCounter } from './components/RaidCounter';
+import { SupplyTree } from './components/SupplyTree';
 import {
   APP_META,
   ITEMS_BY_ID,
@@ -21,7 +23,7 @@ import {
   WEAPONS_BY_ID,
   getItemBuyPrice,
 } from './data/catalog';
-import type { ActiveTab, ThemeId } from './types';
+import type { ActiveTab, ResolvedThemeId, ThemeId } from './types';
 import {
   hapticNotify,
   hapticTap,
@@ -37,6 +39,7 @@ const STORAGE_LOOT_KEY = 'robrun_loot_bag_v1';
 const NAV_ITEMS: { key: ActiveTab; label: string; icon: typeof Shield }[] = [
   { key: 'raid', label: 'Рейд', icon: Shield },
   { key: 'loadout', label: 'Закуп', icon: Crosshair },
+  { key: 'supplies', label: 'Поставки', icon: GitBranch },
   { key: 'prices', label: 'Цены', icon: Tag },
   { key: 'map', label: 'Карта', icon: MapIcon },
 ];
@@ -53,6 +56,7 @@ export default function App() {
     return 'auto';
   });
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedThemeId>(() => resolveTheme(theme));
 
   // Shared cross-tab state: Loadout Cart + Raid Loot Bag + Burned Decoders Cost
   const [loadoutCart, setLoadoutCart] = useState<Record<string, number>>(() => {
@@ -87,6 +91,7 @@ export default function App() {
   useEffect(() => {
     const applyResolved = () => {
       const resolved = resolveTheme(theme);
+      setResolvedTheme(resolved);
       document.documentElement.setAttribute('data-theme', resolved);
       syncTelegramTheme(theme);
     };
@@ -216,6 +221,15 @@ export default function App() {
         {activeTab === 'loadout' && (
           <LoadoutBuilder cart={loadoutCart} setCart={setLoadoutCart} />
         )}
+        {activeTab === 'supplies' && (
+          <SupplyTree
+            theme={resolvedTheme}
+            onAddToLoadout={(itemId, qty = 1) => {
+              const src = WEAPONS_BY_ID[itemId] ?? ITEMS_BY_ID[itemId];
+              handleAddToLoadout({ [itemId]: qty }, src?.nameRu ?? itemId);
+            }}
+          />
+        )}
         {activeTab === 'prices' && (
           <PricesCatalog
             lootBag={lootBag}
@@ -256,7 +270,7 @@ export default function App() {
         aria-label="Основная навигация"
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md pb-safe"
       >
-        <div className="max-w-xl mx-auto grid grid-cols-4 h-16 items-center gap-1 px-2">
+        <div className="max-w-xl mx-auto grid grid-cols-5 h-16 items-center gap-0.5 px-1.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.key;
@@ -272,21 +286,21 @@ export default function App() {
                 key={item.key}
                 type="button"
                 onClick={() => handleSelectTab(item.key)}
-                className={`relative my-1.5 min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] ${
+                className={`relative my-1.5 min-h-[48px] px-0.5 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] ${
                   active
                     ? 'bg-[var(--accent-soft)] text-[var(--ink)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 }`}
               >
                 <div className="relative">
-                  <Icon className="w-5 h-5" strokeWidth={active ? 2.2 : 1.75} />
+                  <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.2 : 1.75} />
                   {badge !== null && (
-                    <span className="absolute -top-1.5 -right-3 min-w-[16px] h-4 px-1 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] font-mono-num text-[10px] font-bold flex items-center justify-center leading-none">
+                    <span className="absolute -top-1.5 -right-2.5 min-w-[15px] h-3.5 px-1 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] font-mono-num text-[9px] font-bold flex items-center justify-center leading-none">
                       {badge > 99 ? '99+' : badge}
                     </span>
                   )}
                 </div>
-                <span className="text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                <span className="text-[10px] font-semibold tracking-tight whitespace-nowrap leading-none">
                   {item.label}
                 </span>
               </button>

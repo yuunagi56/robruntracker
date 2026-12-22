@@ -1,0 +1,4178 @@
+{
+  "meta": {
+    "gameVersion": "0.7.0",
+    "source": "ROB RUN Wiki",
+    "totalNodes": 173
+  },
+  "nodes": [
+    {
+      "id": "fukurou_tensa",
+      "nameRu": "Fukurou Tensa",
+      "nameEn": "Fukurou Tensa",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 1,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 200000,
+      "fenceMin": 80000,
+      "fenceMax": 120000,
+      "descriptionRu": "Недорогой автомобиль для повседневного использования.",
+      "requires": [],
+      "children": [
+        "car_steering_rack_1",
+        "car_ecu_1",
+        "royal_e",
+        "car_engine_cooling_1"
+      ],
+      "catalogItemId": "fukurou_tensa",
+      "weaponId": null,
+      "iconId": "fukurou_tensa"
+    },
+    {
+      "id": "car_suspension_2",
+      "nameRu": "Гоночный диск",
+      "nameEn": "Racing Rotor",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 2,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 75,
+      "rarity": "Эпический",
+      "buyPrice": 61500,
+      "fenceMin": 24600,
+      "fenceMax": 36900,
+      "descriptionRu": "Значительно улучшает устойчивость и сцепление с дорогой. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "car_steering_rack_1"
+      ],
+      "children": [],
+      "catalogItemId": "car_suspension_2",
+      "weaponId": null,
+      "iconId": "car_suspension_2"
+    },
+    {
+      "id": "car_steering_rack_1",
+      "nameRu": "Рулевая рейка",
+      "nameEn": "Steering Rack",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 2,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 68000,
+      "fenceMin": 27200,
+      "fenceMax": 40800,
+      "descriptionRu": "Повышает управляемость и контроль. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "fukurou_tensa"
+      ],
+      "children": [
+        "car_suspension_2",
+        "car_steering_rack_2"
+      ],
+      "catalogItemId": "car_steering_rack_1",
+      "weaponId": null,
+      "iconId": "car_steering_rack_1"
+    },
+    {
+      "id": "car_steering_rack_2",
+      "nameRu": "Усиленная рулевая рейка",
+      "nameEn": "Reinforced Steering Rack",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 220000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 270000,
+      "fenceMin": 108000,
+      "fenceMax": 162000,
+      "descriptionRu": "Значительно повышает управляемость и контроль. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "car_steering_rack_1"
+      ],
+      "children": [],
+      "catalogItemId": "car_steering_rack_2",
+      "weaponId": null,
+      "iconId": "car_steering_rack_2"
+    },
+    {
+      "id": "car_ecu_1",
+      "nameRu": "ECU",
+      "nameEn": "ECU",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 1,
+      "researchCost": 30000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 14000,
+      "fenceMin": 5600,
+      "fenceMax": 8400,
+      "descriptionRu": "Обеспечивает более высокую производительность. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "fukurou_tensa"
+      ],
+      "children": [
+        "car_ecu_2"
+      ],
+      "catalogItemId": "car_ecu_1",
+      "weaponId": null,
+      "iconId": "car_ecu_1"
+    },
+    {
+      "id": "car_ecu_2",
+      "nameRu": "Улучшенный ECU",
+      "nameEn": "Improved ECU",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 2,
+      "researchCost": 160000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 75000,
+      "fenceMin": 30000,
+      "fenceMax": 45000,
+      "descriptionRu": "Значительно повышает производительность двигателя. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "car_ecu_1"
+      ],
+      "children": [
+        "car_ecu_3"
+      ],
+      "catalogItemId": "car_ecu_2",
+      "weaponId": null,
+      "iconId": "car_ecu_2"
+    },
+    {
+      "id": "car_ecu_3",
+      "nameRu": "Высокопроизводительный ECU",
+      "nameEn": "High-performance ECU",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 260000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 330000,
+      "fenceMin": 132000,
+      "fenceMax": 198000,
+      "descriptionRu": "Максимально раскрывает производительность двигателя. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "car_ecu_2"
+      ],
+      "children": [],
+      "catalogItemId": "car_ecu_3",
+      "weaponId": null,
+      "iconId": "car_ecu_3"
+    },
+    {
+      "id": "royal_e",
+      "nameRu": "Royal E",
+      "nameEn": "Royal E",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 2,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 1000000,
+      "fenceMin": 400000,
+      "fenceMax": 600000,
+      "descriptionRu": "Комфортный седан с увеличенным багажником.",
+      "requires": [
+        "fukurou_tensa"
+      ],
+      "children": [
+        "longhorn_wild",
+        "car_turbocharger_1"
+      ],
+      "catalogItemId": "royal_e",
+      "weaponId": null,
+      "iconId": "royal_e"
+    },
+    {
+      "id": "longhorn_wild",
+      "nameRu": "Longhorn Wild",
+      "nameEn": "Longhorn Wild",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 500000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 4500000,
+      "fenceMin": 1800000,
+      "fenceMax": 2700000,
+      "descriptionRu": "Мощный автомобиль с быстрым разгоном.",
+      "requires": [
+        "royal_e"
+      ],
+      "children": [
+        "buletti_soltempra"
+      ],
+      "catalogItemId": "longhorn_wild",
+      "weaponId": null,
+      "iconId": "longhorn_wild"
+    },
+    {
+      "id": "buletti_soltempra",
+      "nameRu": "Buletti Soltempra",
+      "nameEn": "Buletti Soltempra",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 2000000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Экзотический",
+      "buyPrice": 10000000,
+      "fenceMin": 4000000,
+      "fenceMax": 6000000,
+      "descriptionRu": "Максимальная скорость. Максимальный престиж.",
+      "requires": [
+        "longhorn_wild"
+      ],
+      "children": [],
+      "catalogItemId": "buletti_soltempra",
+      "weaponId": null,
+      "iconId": "buletti_soltempra"
+    },
+    {
+      "id": "car_turbocharger_1",
+      "nameRu": "Турбокомплект",
+      "nameEn": "Turbo Kit",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 2,
+      "researchCost": 110000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 79500,
+      "fenceMin": 31800,
+      "fenceMax": 47700,
+      "descriptionRu": "Позволяет увеличить мощность двигателя. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "royal_e"
+      ],
+      "children": [
+        "car_turbocharger_2"
+      ],
+      "catalogItemId": "car_turbocharger_1",
+      "weaponId": null,
+      "iconId": "car_turbocharger_1"
+    },
+    {
+      "id": "car_turbocharger_2",
+      "nameRu": "Улучшенный турбокомплект",
+      "nameEn": "Improved Turbo Kit",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 210000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 238000,
+      "fenceMin": 95200,
+      "fenceMax": 142800,
+      "descriptionRu": "Значительно увеличивает мощность двигателя. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "car_turbocharger_1"
+      ],
+      "children": [],
+      "catalogItemId": "car_turbocharger_2",
+      "weaponId": null,
+      "iconId": "car_turbocharger_2"
+    },
+    {
+      "id": "car_engine_cooling_1",
+      "nameRu": "Интеркулер",
+      "nameEn": "Intercooler",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 2,
+      "researchCost": 120000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 72000,
+      "fenceMin": 28800,
+      "fenceMax": 43200,
+      "descriptionRu": "Обеспечивает лучшую работу двигателя в условиях повышенной нагрузки. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "fukurou_tensa"
+      ],
+      "children": [
+        "car_engine_cooling_2"
+      ],
+      "catalogItemId": "car_engine_cooling_1",
+      "weaponId": null,
+      "iconId": "car_engine_cooling_1"
+    },
+    {
+      "id": "car_engine_cooling_2",
+      "nameRu": "Улучшенный интеркулер",
+      "nameEn": "Improved Intercooler",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 270000,
+      "fenceMin": 108000,
+      "fenceMax": 162000,
+      "descriptionRu": "Значительно повышает стабильность работы двигателя при высоких нагрузках. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "car_engine_cooling_1"
+      ],
+      "children": [],
+      "catalogItemId": "car_engine_cooling_2",
+      "weaponId": null,
+      "iconId": "car_engine_cooling_2"
+    },
+    {
+      "id": "longhorn_van",
+      "nameRu": "Longhorn Van",
+      "nameEn": "Longhorn Van",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 1,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 180000,
+      "fenceMin": 72000,
+      "fenceMax": 108000,
+      "descriptionRu": "Вместительный фургон для перевозки добычи.",
+      "requires": [],
+      "children": [
+        "longhorn_titan",
+        "car_inventory_1"
+      ],
+      "catalogItemId": "longhorn_van",
+      "weaponId": null,
+      "iconId": "longhorn_van"
+    },
+    {
+      "id": "longhorn_titan",
+      "nameRu": "Longhorn Titan",
+      "nameEn": "Longhorn Titan",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 2,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 900000,
+      "fenceMin": 360000,
+      "fenceMax": 540000,
+      "descriptionRu": "Мощный и вместительный внедорожник.",
+      "requires": [
+        "longhorn_van"
+      ],
+      "children": [
+        "royal_j",
+        "car_police_radio_1",
+        "car_cargo_1"
+      ],
+      "catalogItemId": "longhorn_titan",
+      "weaponId": null,
+      "iconId": "longhorn_titan"
+    },
+    {
+      "id": "royal_j",
+      "nameRu": "Royal J",
+      "nameEn": "Royal J",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 500000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 4000000,
+      "fenceMin": 1600000,
+      "fenceMax": 2400000,
+      "descriptionRu": "Универсальный кроссовер для комфортного передвижения по городу и за его пределами.",
+      "requires": [
+        "longhorn_titan"
+      ],
+      "children": [],
+      "catalogItemId": "royal_j",
+      "weaponId": null,
+      "iconId": "royal_j"
+    },
+    {
+      "id": "car_police_radio_1",
+      "nameRu": "Полицейское радио",
+      "nameEn": "Police Radio",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 275,
+      "rarity": "Легендарный",
+      "buyPrice": 300000,
+      "fenceMin": 120000,
+      "fenceMax": 180000,
+      "descriptionRu": "Помогает отслеживать патрульные машины поблизости и ленту столкновений в Лути-Бей. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "longhorn_titan"
+      ],
+      "children": [],
+      "catalogItemId": "car_police_radio_1",
+      "weaponId": null,
+      "iconId": "car_police_radio_1"
+    },
+    {
+      "id": "car_inventory_1",
+      "nameRu": "Багажные сумки",
+      "nameEn": "Trunk Bags",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 1,
+      "researchCost": 20000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 1200,
+      "fenceMin": 480,
+      "fenceMax": 720,
+      "descriptionRu": "Позволяет увеличить вместимость багажника. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "longhorn_van"
+      ],
+      "children": [
+        "car_inventory_2"
+      ],
+      "catalogItemId": "car_inventory_1",
+      "weaponId": null,
+      "iconId": "car_inventory_1"
+    },
+    {
+      "id": "car_inventory_2",
+      "nameRu": "Увеличенные багажные сумки",
+      "nameEn": "Large Trunk Bags",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 2,
+      "researchCost": 130000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 70500,
+      "fenceMin": 28200,
+      "fenceMax": 42300,
+      "descriptionRu": "Позволяет значительно увеличить вместимость багажника. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "car_inventory_1"
+      ],
+      "children": [
+        "car_inventory_3"
+      ],
+      "catalogItemId": "car_inventory_2",
+      "weaponId": null,
+      "iconId": "car_inventory_2"
+    },
+    {
+      "id": "car_inventory_3",
+      "nameRu": "Вместительные багажные сумки",
+      "nameEn": "Spacious Trunk Bags",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 220000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 270000,
+      "fenceMin": 108000,
+      "fenceMax": 162000,
+      "descriptionRu": "Позволяет максимально увеличить вместимость багажника. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "car_inventory_2"
+      ],
+      "children": [],
+      "catalogItemId": "car_inventory_3",
+      "weaponId": null,
+      "iconId": "car_inventory_3"
+    },
+    {
+      "id": "car_cargo_1",
+      "nameRu": "Багажный каркас",
+      "nameEn": "Cargo Rack",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 2,
+      "researchCost": 150000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 86500,
+      "fenceMin": 34600,
+      "fenceMax": 51900,
+      "descriptionRu": "Позволяет расширить вместимость грузов. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "longhorn_titan"
+      ],
+      "children": [
+        "car_cargo_2"
+      ],
+      "catalogItemId": "car_cargo_1",
+      "weaponId": null,
+      "iconId": "car_cargo_1"
+    },
+    {
+      "id": "car_cargo_2",
+      "nameRu": "Усиленный багажный каркас",
+      "nameEn": "Reinforced Cargo Rack",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 250000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 350000,
+      "fenceMin": 140000,
+      "fenceMax": 210000,
+      "descriptionRu": "Позволяет значительно расширить вместимость грузов. Установленная модификация не выпадает при смерти.",
+      "requires": [
+        "car_cargo_1"
+      ],
+      "children": [],
+      "catalogItemId": "car_cargo_2",
+      "weaponId": null,
+      "iconId": "car_cargo_2"
+    },
+    {
+      "id": "romanov_r8",
+      "nameRu": "Romanov R8",
+      "nameEn": "Romanov R8",
+      "branchId": "vehicles",
+      "wikiCategory": "Транспорт",
+      "requiredTier": 3,
+      "researchCost": 2000000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Экзотический",
+      "buyPrice": 10000000,
+      "fenceMin": 4000000,
+      "fenceMax": 6000000,
+      "descriptionRu": "Универсальный вертолет для частных и деловых полетов. Размещается на вертолетной площадке.",
+      "requires": [],
+      "children": [],
+      "catalogItemId": "romanov_r8",
+      "weaponId": null,
+      "iconId": "romanov_r8"
+    },
+    {
+      "id": "action_camera_1_cumulative",
+      "nameRu": "Экшн-камера",
+      "nameEn": "Action Camera",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 0,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 15000,
+      "fenceMin": 1500,
+      "fenceMax": 2250,
+      "descriptionRu": "При нужном уровне известности заполняется за некоторые криминальные действия. При максимальном заполнении можно выгодно продать.",
+      "requires": [],
+      "children": [
+        "tablet_1_cumulative",
+        "cargo_manifest_2_cumulative",
+        "action_camera_2_cumulative"
+      ],
+      "catalogItemId": "action_camera_1_cumulative",
+      "weaponId": null,
+      "iconId": "action_camera_1_cumulative"
+    },
+    {
+      "id": "tablet_1_cumulative",
+      "nameRu": "Кодовый планшет",
+      "nameEn": "Code Tablet",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 20000,
+      "fenceMin": 2000,
+      "fenceMax": 3000,
+      "descriptionRu": "Заполняется после вскрытия сейфов в Лути-Бей. При максимальном заполнении можно обменять в бартере или выгодно продать.",
+      "requires": [
+        "action_camera_1_cumulative"
+      ],
+      "children": [
+        "usb_1_cumulative"
+      ],
+      "catalogItemId": "tablet_1_cumulative",
+      "weaponId": null,
+      "iconId": "tablet_1_cumulative"
+    },
+    {
+      "id": "usb_1_cumulative",
+      "nameRu": "USB-взломщик",
+      "nameEn": "USB Hacking Tool",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 50000,
+      "fenceMin": 5000,
+      "fenceMax": 7500,
+      "descriptionRu": "Заполняется при взломе компьютеров в запертых комнатах. При максимальном заполнении можно обменять в бартере или выгодно продать.",
+      "requires": [
+        "tablet_1_cumulative"
+      ],
+      "children": [
+        "deposit_box_1_cumulative"
+      ],
+      "catalogItemId": "usb_1_cumulative",
+      "weaponId": null,
+      "iconId": "usb_1_cumulative"
+    },
+    {
+      "id": "lockpick_1",
+      "nameRu": "Отмычка",
+      "nameEn": "Lockpick",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 0,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 99,
+      "fenceMin": 40,
+      "fenceMax": 60,
+      "descriptionRu": "Позволяет вскрывать двери и контейнеры без срабатывания сигнализации или взламывать багажник чужого транспорта.",
+      "requires": [],
+      "children": [
+        "storage_lockpick_1",
+        "mini_drill_1"
+      ],
+      "catalogItemId": "lockpick_1",
+      "weaponId": null,
+      "iconId": "lockpick_1"
+    },
+    {
+      "id": "storage_lockpick_1",
+      "nameRu": "Мастер-ключ",
+      "nameEn": "Master Key",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 55000,
+      "fenceMin": 22000,
+      "fenceMax": 33000,
+      "descriptionRu": "Ключ для доступа к защищенным хранилищам других игроков.",
+      "requires": [
+        "lockpick_1"
+      ],
+      "children": [],
+      "catalogItemId": "storage_lockpick_1",
+      "weaponId": null,
+      "iconId": "storage_lockpick_1"
+    },
+    {
+      "id": "mini_drill_1",
+      "nameRu": "Мини-бур",
+      "nameEn": "Mini Drill",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 18000,
+      "fenceMin": 7200,
+      "fenceMax": 10800,
+      "descriptionRu": "Компактный и точный. Быстро вскрывает замки сейфов.",
+      "requires": [
+        "lockpick_1"
+      ],
+      "children": [],
+      "catalogItemId": "mini_drill_1",
+      "weaponId": null,
+      "iconId": "mini_drill_1"
+    },
+    {
+      "id": "deposit_box_1_cumulative",
+      "nameRu": "Ключи от банковских ячеек",
+      "nameEn": "Deposit Box Keys",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 100000,
+      "fenceMin": 10000,
+      "fenceMax": 15000,
+      "descriptionRu": "Заполняется при взломе банковских ячеек. При максимальном заполнении можно обменять в бартере или выгодно продать.",
+      "requires": [
+        "usb_1_cumulative"
+      ],
+      "children": [],
+      "catalogItemId": "deposit_box_1_cumulative",
+      "weaponId": null,
+      "iconId": "deposit_box_1_cumulative"
+    },
+    {
+      "id": "plot_sale_1",
+      "nameRu": "Документ на участок I",
+      "nameEn": "Land Plot Title",
+      "branchId": "documents",
+      "wikiCategory": "Документы",
+      "requiredTier": 0,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 100000,
+      "fenceMin": 40000,
+      "fenceMax": 60000,
+      "descriptionRu": "Позволяет арендовать земельный участок в поселении района 1-го уровня и получить доступ к новым товарам. Арендовать участок можно только в поселении, у которого есть владелец.",
+      "requires": [],
+      "children": [
+        "plot_sale_2"
+      ],
+      "catalogItemId": "plot_sale_1",
+      "weaponId": null,
+      "iconId": "plot_sale_1"
+    },
+    {
+      "id": "plot_sale_2",
+      "nameRu": "Документ на участок II",
+      "nameEn": "Land Plot Title",
+      "branchId": "documents",
+      "wikiCategory": "Документы",
+      "requiredTier": 1,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 800000,
+      "fenceMin": 320000,
+      "fenceMax": 480000,
+      "descriptionRu": "Позволяет арендовать земельный участок в поселении района 2-го уровня и получить доступ к новым товарам. Арендовать участок можно только в поселении, у которого есть владелец.",
+      "requires": [
+        "plot_sale_1"
+      ],
+      "children": [
+        "plot_sale_3"
+      ],
+      "catalogItemId": "plot_sale_2",
+      "weaponId": null,
+      "iconId": "plot_sale_2"
+    },
+    {
+      "id": "plot_sale_3",
+      "nameRu": "Документ на участок III",
+      "nameEn": "Land Plot Title",
+      "branchId": "documents",
+      "wikiCategory": "Документы",
+      "requiredTier": 2,
+      "researchCost": 1000000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 2000000,
+      "fenceMin": 800000,
+      "fenceMax": 1200000,
+      "descriptionRu": "Позволяет арендовать земельный участок в поселении района 3-го уровня и получить доступ к новым товарам. Арендовать участок можно только в поселении, у которого есть владелец.",
+      "requires": [
+        "plot_sale_2"
+      ],
+      "children": [],
+      "catalogItemId": "plot_sale_3",
+      "weaponId": null,
+      "iconId": "plot_sale_3"
+    },
+    {
+      "id": "settlement_sale_1",
+      "nameRu": "Документ на поселение I",
+      "nameEn": "Settlement Title",
+      "branchId": "documents",
+      "wikiCategory": "Документы",
+      "requiredTier": 0,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 200000,
+      "fenceMin": 80000,
+      "fenceMax": 120000,
+      "descriptionRu": "Позволяет купить поселение в районе 1-го уровня. Владелец может бесплатно заселиться в нем, сдавать участки другим игрокам и получать налоги с их финансовых операций.",
+      "requires": [],
+      "children": [
+        "settlement_sale_2"
+      ],
+      "catalogItemId": "settlement_sale_1",
+      "weaponId": null,
+      "iconId": "settlement_sale_1"
+    },
+    {
+      "id": "settlement_sale_2",
+      "nameRu": "Документ на поселение II",
+      "nameEn": "Settlement Title",
+      "branchId": "documents",
+      "wikiCategory": "Документы",
+      "requiredTier": 1,
+      "researchCost": 500000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 2000000,
+      "fenceMin": 800000,
+      "fenceMax": 1200000,
+      "descriptionRu": "Позволяет купить поселение в районе 2-го уровня. Владелец может бесплатно заселиться в нем, сдавать участки другим игрокам и получать налоги с их финансовых операций.",
+      "requires": [
+        "settlement_sale_1"
+      ],
+      "children": [
+        "settlement_sale_3"
+      ],
+      "catalogItemId": "settlement_sale_2",
+      "weaponId": null,
+      "iconId": "settlement_sale_2"
+    },
+    {
+      "id": "settlement_sale_3",
+      "nameRu": "Документ на поселение III",
+      "nameEn": "Settlement Title",
+      "branchId": "documents",
+      "wikiCategory": "Документы",
+      "requiredTier": 2,
+      "researchCost": 2000000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 6000000,
+      "fenceMin": 2400000,
+      "fenceMax": 3600000,
+      "descriptionRu": "Позволяет купить поселение в районе 3-го уровня. Владелец может бесплатно заселиться в нем, сдавать участки другим игрокам и получать налоги с их финансовых операций.",
+      "requires": [
+        "settlement_sale_2"
+      ],
+      "children": [],
+      "catalogItemId": "settlement_sale_3",
+      "weaponId": null,
+      "iconId": "settlement_sale_3"
+    },
+    {
+      "id": "dp9_m1",
+      "nameRu": "DP-9 Mk1",
+      "nameEn": "DP-9 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 0,
+      "researchCost": 0,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 300,
+      "fenceMin": 120,
+      "fenceMax": 180,
+      "descriptionRu": "Универсальный самозарядный пистолет.",
+      "requires": [],
+      "children": [
+        "dp9_m2",
+        "lbr44_m1"
+      ],
+      "catalogItemId": "dp9_m1",
+      "weaponId": "dp9_m1",
+      "iconId": "dp9_m1"
+    },
+    {
+      "id": "dp9_m2",
+      "nameRu": "DP-9 Mk2",
+      "nameEn": "Dp9M2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 1,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "dp9_m1"
+      ],
+      "children": [],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "dp9_m1"
+    },
+    {
+      "id": "lbr44_m1",
+      "nameRu": "LBR-44 Mk1",
+      "nameEn": "LBR-44 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 2,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 20000,
+      "fenceMin": 8000,
+      "fenceMax": 12000,
+      "descriptionRu": "Мощный шестизарядный револьвер.",
+      "requires": [
+        "dp9_m1"
+      ],
+      "children": [
+        "lbr44_m2",
+        "vulture50_m1"
+      ],
+      "catalogItemId": "lbr44_m1",
+      "weaponId": "lbr44_m1",
+      "iconId": "lbr44_m1"
+    },
+    {
+      "id": "lbr44_m2",
+      "nameRu": "LBR-44 Mk2",
+      "nameEn": "Lbr44M2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "lbr44_m1"
+      ],
+      "children": [],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "lbr44_m1"
+    },
+    {
+      "id": "vulture50_m1",
+      "nameRu": "Vulture 50 Mk1",
+      "nameEn": "Vulture 50 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 3,
+      "researchCost": 300000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 20000,
+      "fenceMax": 30000,
+      "descriptionRu": "",
+      "requires": [
+        "lbr44_m1"
+      ],
+      "children": [
+        "vulture50_m2"
+      ],
+      "catalogItemId": "vulture_m1",
+      "weaponId": "vulture_m1",
+      "iconId": "vulture_m1"
+    },
+    {
+      "id": "vulture50_m2",
+      "nameRu": "Vulture 50 Mk2",
+      "nameEn": "Vulture 50 Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 600000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 20000,
+      "fenceMax": 30000,
+      "descriptionRu": "",
+      "requires": [
+        "vulture50_m1"
+      ],
+      "children": [],
+      "catalogItemId": "vulture_m2",
+      "weaponId": "vulture_m2",
+      "iconId": "vulture_m2"
+    },
+    {
+      "id": "harris500_m1",
+      "nameRu": "Harris 500 Mk1",
+      "nameEn": "Harris 500 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 0,
+      "researchCost": 15000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 3500,
+      "fenceMin": 1400,
+      "fenceMax": 2100,
+      "descriptionRu": "Надежный классический дробовик.",
+      "requires": [],
+      "children": [
+        "harris500_m2",
+        "ordr12_m1"
+      ],
+      "catalogItemId": "harris500_m1",
+      "weaponId": "harris500_m1",
+      "iconId": "harris500_m1"
+    },
+    {
+      "id": "harris500_m2",
+      "nameRu": "Harris 500 Mk2",
+      "nameEn": "Harris 500 Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 1,
+      "researchCost": 30000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 3500,
+      "fenceMin": 1400,
+      "fenceMax": 2100,
+      "descriptionRu": "",
+      "requires": [
+        "harris500_m1"
+      ],
+      "children": [
+        "harris500_m3"
+      ],
+      "catalogItemId": "harris500_m2",
+      "weaponId": "harris500_m2",
+      "iconId": "harris500_m2"
+    },
+    {
+      "id": "harris500_m3",
+      "nameRu": "Harris 500 Mk3",
+      "nameEn": "Harris 500 Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 60000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 3500,
+      "fenceMin": 1400,
+      "fenceMax": 2100,
+      "descriptionRu": "",
+      "requires": [
+        "harris500_m2"
+      ],
+      "children": [],
+      "catalogItemId": "harris500_m3",
+      "weaponId": "harris500_m3",
+      "iconId": "harris500_m3"
+    },
+    {
+      "id": "ordr12_m1",
+      "nameRu": "ORDR-12 Mk1",
+      "nameEn": "ORDR-12 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 2,
+      "researchCost": 160000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 28000,
+      "fenceMin": 11200,
+      "fenceMax": 16800,
+      "descriptionRu": "Скорострельный дробовик.",
+      "requires": [
+        "harris500_m1"
+      ],
+      "children": [
+        "ordr12_m2",
+        "tag12k_m1"
+      ],
+      "catalogItemId": "ordr12_m1",
+      "weaponId": "ordr12_m1",
+      "iconId": "ordr12_m1"
+    },
+    {
+      "id": "ordr12_m2",
+      "nameRu": "ORDR-12 Mk2",
+      "nameEn": "ORDR-12 Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 320000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 28000,
+      "fenceMin": 11200,
+      "fenceMax": 16800,
+      "descriptionRu": "",
+      "requires": [
+        "ordr12_m1"
+      ],
+      "children": [
+        "ordr12_m3"
+      ],
+      "catalogItemId": "ordr12_m2",
+      "weaponId": "ordr12_m2",
+      "iconId": "ordr12_m2"
+    },
+    {
+      "id": "ordr12_m3",
+      "nameRu": "ORDR-12 Mk3",
+      "nameEn": "ORDR-12 Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 640000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 28000,
+      "fenceMin": 11200,
+      "fenceMax": 16800,
+      "descriptionRu": "",
+      "requires": [
+        "ordr12_m2"
+      ],
+      "children": [],
+      "catalogItemId": "ordr12_m3",
+      "weaponId": "ordr12_m3",
+      "iconId": "ordr12_m3"
+    },
+    {
+      "id": "tag12k_m1",
+      "nameRu": "TAG-12K Mk1",
+      "nameEn": "TAG-12K Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 3,
+      "researchCost": 400000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 44000,
+      "fenceMax": 66000,
+      "descriptionRu": "",
+      "requires": [
+        "ordr12_m1"
+      ],
+      "children": [
+        "tag12k_m2"
+      ],
+      "catalogItemId": "tag12_m1",
+      "weaponId": "tag12_m1",
+      "iconId": "tag12_m1"
+    },
+    {
+      "id": "tag12k_m2",
+      "nameRu": "TAG-12K Mk2",
+      "nameEn": "TAG-12K Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 800000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 44000,
+      "fenceMax": 66000,
+      "descriptionRu": "",
+      "requires": [
+        "tag12k_m1"
+      ],
+      "children": [
+        "tag12k_m3"
+      ],
+      "catalogItemId": "weapon_tag12_mk2",
+      "weaponId": "weapon_tag12_mk2",
+      "iconId": "weapon_tag12_mk2"
+    },
+    {
+      "id": "tag12k_m3",
+      "nameRu": "TAG-12K Mk3",
+      "nameEn": "TAG-12K Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 1600000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 44000,
+      "fenceMax": 66000,
+      "descriptionRu": "",
+      "requires": [
+        "tag12k_m2"
+      ],
+      "children": [],
+      "catalogItemId": "weapon_tag12_mk3",
+      "weaponId": "weapon_tag12_mk3",
+      "iconId": "weapon_tag12_mk3"
+    },
+    {
+      "id": "mc10_m1",
+      "nameRu": "MC-10 Mk1",
+      "nameEn": "MC-10 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 0,
+      "researchCost": 15000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 3500,
+      "fenceMin": 1400,
+      "fenceMax": 2100,
+      "descriptionRu": "Пистолет-пулемет для ближней дистанции.",
+      "requires": [],
+      "children": [
+        "mc10_m2",
+        "jp7_m1",
+        "cb45_m1"
+      ],
+      "catalogItemId": "mc10_m1",
+      "weaponId": "mc10_m1",
+      "iconId": "mc10_m1"
+    },
+    {
+      "id": "mc10_m2",
+      "nameRu": "MC-10 Mk2",
+      "nameEn": "MC-10 Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 1,
+      "researchCost": 30000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 3500,
+      "fenceMin": 1400,
+      "fenceMax": 2100,
+      "descriptionRu": "",
+      "requires": [
+        "mc10_m1"
+      ],
+      "children": [
+        "mc10_m3"
+      ],
+      "catalogItemId": "mc10_m2",
+      "weaponId": "mc10_m2",
+      "iconId": "mc10_m2"
+    },
+    {
+      "id": "mc10_m3",
+      "nameRu": "MC-10 Mk3",
+      "nameEn": "MC-10 Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 60000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 3500,
+      "fenceMin": 1400,
+      "fenceMax": 2100,
+      "descriptionRu": "",
+      "requires": [
+        "mc10_m2"
+      ],
+      "children": [],
+      "catalogItemId": "mc10_m3",
+      "weaponId": "mc10_m3",
+      "iconId": "mc10_m3"
+    },
+    {
+      "id": "jp7_m1",
+      "nameRu": "JP-7 Mk1",
+      "nameEn": "JP-7 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 2,
+      "researchCost": 160000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 29000,
+      "fenceMin": 11600,
+      "fenceMax": 17400,
+      "descriptionRu": "Легендарный пистолет-пулемет.",
+      "requires": [
+        "mc10_m1"
+      ],
+      "children": [
+        "jp7_m2",
+        "apscalar_m1"
+      ],
+      "catalogItemId": "jp7_m1",
+      "weaponId": "jp7_m1",
+      "iconId": "jp7_m1"
+    },
+    {
+      "id": "jp7_m2",
+      "nameRu": "JP-7 Mk2",
+      "nameEn": "JP-7 Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 320000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 29000,
+      "fenceMin": 11600,
+      "fenceMax": 17400,
+      "descriptionRu": "",
+      "requires": [
+        "jp7_m1"
+      ],
+      "children": [
+        "jp7_m3"
+      ],
+      "catalogItemId": "jp7_m2",
+      "weaponId": "jp7_m2",
+      "iconId": "jp7_m2"
+    },
+    {
+      "id": "jp7_m3",
+      "nameRu": "JP-7 Mk3",
+      "nameEn": "JP-7 Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 640000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 29000,
+      "fenceMin": 11600,
+      "fenceMax": 17400,
+      "descriptionRu": "",
+      "requires": [
+        "jp7_m2"
+      ],
+      "children": [],
+      "catalogItemId": "jp7_m3",
+      "weaponId": "jp7_m3",
+      "iconId": "jp7_m3"
+    },
+    {
+      "id": "apscalar_m1",
+      "nameRu": "AP Scalar Mk1",
+      "nameEn": "AP Scalar Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 3,
+      "researchCost": 400000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 115000,
+      "fenceMin": 46000,
+      "fenceMax": 69000,
+      "descriptionRu": "Современный пистолет-пулемет с улучшенными характеристиками.",
+      "requires": [
+        "jp7_m1"
+      ],
+      "children": [
+        "apscalar_m2"
+      ],
+      "catalogItemId": "apscalar_m1",
+      "weaponId": "apscalar_m1",
+      "iconId": "apscalar_m1"
+    },
+    {
+      "id": "apscalar_m2",
+      "nameRu": "AP Scalar Mk2",
+      "nameEn": "AP Scalar Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 800000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 115000,
+      "fenceMin": 46000,
+      "fenceMax": 69000,
+      "descriptionRu": "",
+      "requires": [
+        "apscalar_m1"
+      ],
+      "children": [
+        "apscalar_m3"
+      ],
+      "catalogItemId": "apscalar_m2",
+      "weaponId": "apscalar_m2",
+      "iconId": "apscalar_m2"
+    },
+    {
+      "id": "apscalar_m3",
+      "nameRu": "AP Scalar Mk3",
+      "nameEn": "AP Scalar Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 1600000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 115000,
+      "fenceMin": 46000,
+      "fenceMax": 69000,
+      "descriptionRu": "",
+      "requires": [
+        "apscalar_m2"
+      ],
+      "children": [],
+      "catalogItemId": "apscalar_m3",
+      "weaponId": "apscalar_m3",
+      "iconId": "apscalar_m3"
+    },
+    {
+      "id": "kl545_m1",
+      "nameRu": "KL-545 Mk1",
+      "nameEn": "KL-545 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 1,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 6000,
+      "fenceMin": 2400,
+      "fenceMax": 3600,
+      "descriptionRu": "Надежная штурмовая винтовка.",
+      "requires": [],
+      "children": [
+        "kl545_m2",
+        "rc556_m1",
+        "starh_m1"
+      ],
+      "catalogItemId": "kl545_m1",
+      "weaponId": "kl545_m1",
+      "iconId": "kl545_m1"
+    },
+    {
+      "id": "kl545_m2",
+      "nameRu": "KL-545 Mk2",
+      "nameEn": "KL-545 Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 1,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 6000,
+      "fenceMin": 2400,
+      "fenceMax": 3600,
+      "descriptionRu": "",
+      "requires": [
+        "kl545_m1"
+      ],
+      "children": [
+        "kl545_m3"
+      ],
+      "catalogItemId": "kl545_m2",
+      "weaponId": "kl545_m2",
+      "iconId": "kl545_m2"
+    },
+    {
+      "id": "kl545_m3",
+      "nameRu": "KL-545 Mk3",
+      "nameEn": "KL-545 Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 6000,
+      "fenceMin": 2400,
+      "fenceMax": 3600,
+      "descriptionRu": "",
+      "requires": [
+        "kl545_m2"
+      ],
+      "children": [],
+      "catalogItemId": "kl545_m3",
+      "weaponId": "kl545_m3",
+      "iconId": "kl545_m3"
+    },
+    {
+      "id": "rc556_m1",
+      "nameRu": "RC 5.56 Mk1",
+      "nameEn": "RC 5.56 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 2,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 32000,
+      "fenceMin": 12800,
+      "fenceMax": 19200,
+      "descriptionRu": "Классическая штурмовая винтовка.",
+      "requires": [
+        "kl545_m1"
+      ],
+      "children": [
+        "rc556_m2",
+        "srreaper_m1",
+        "drm14_m1"
+      ],
+      "catalogItemId": "rc556_m1",
+      "weaponId": "rc556_m1",
+      "iconId": "rc556_m1"
+    },
+    {
+      "id": "rc556_m2",
+      "nameRu": "RC 5.56 Mk2",
+      "nameEn": "RC 5.56 Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 400000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 32000,
+      "fenceMin": 12800,
+      "fenceMax": 19200,
+      "descriptionRu": "",
+      "requires": [
+        "rc556_m1"
+      ],
+      "children": [
+        "rc556_m3"
+      ],
+      "catalogItemId": "rc556_m2",
+      "weaponId": "rc556_m2",
+      "iconId": "rc556_m2"
+    },
+    {
+      "id": "rc556_m3",
+      "nameRu": "RC 5.56 Mk3",
+      "nameEn": "RC 5.56 Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 800000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 32000,
+      "fenceMin": 12800,
+      "fenceMax": 19200,
+      "descriptionRu": "",
+      "requires": [
+        "rc556_m2"
+      ],
+      "children": [],
+      "catalogItemId": "rc556_m3",
+      "weaponId": "rc556_m3",
+      "iconId": "rc556_m3"
+    },
+    {
+      "id": "srreaper_m1",
+      "nameRu": "SR Reaper Mk1",
+      "nameEn": "SR Reaper Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 3,
+      "researchCost": 400000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 120000,
+      "fenceMin": 48000,
+      "fenceMax": 72000,
+      "descriptionRu": "Экзотическая военная винтовка.",
+      "requires": [
+        "rc556_m1"
+      ],
+      "children": [
+        "srreaper_m2"
+      ],
+      "catalogItemId": "srreaper_m1",
+      "weaponId": "srreaper_m1",
+      "iconId": "srreaper_m1"
+    },
+    {
+      "id": "srreaper_m2",
+      "nameRu": "SR Reaper Mk2",
+      "nameEn": "SR Reaper Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 800000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 120000,
+      "fenceMin": 48000,
+      "fenceMax": 72000,
+      "descriptionRu": "",
+      "requires": [
+        "srreaper_m1"
+      ],
+      "children": [
+        "srreaper_m3"
+      ],
+      "catalogItemId": "srreaper_m2",
+      "weaponId": "srreaper_m2",
+      "iconId": "srreaper_m2"
+    },
+    {
+      "id": "srreaper_m3",
+      "nameRu": "SR Reaper Mk3",
+      "nameEn": "SR Reaper Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 1600000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 120000,
+      "fenceMin": 48000,
+      "fenceMax": 72000,
+      "descriptionRu": "",
+      "requires": [
+        "srreaper_m2"
+      ],
+      "children": [],
+      "catalogItemId": "srreaper_m3",
+      "weaponId": "srreaper_m3",
+      "iconId": "srreaper_m3"
+    },
+    {
+      "id": "backpack_2",
+      "nameRu": "Рюкзак II",
+      "nameEn": "Sports Bag",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 0,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 5000,
+      "fenceMin": 2000,
+      "fenceMax": 3000,
+      "descriptionRu": "Сюда поместится много полезных вещей.",
+      "requires": [],
+      "children": [
+        "backpack_3"
+      ],
+      "catalogItemId": "backpack_2",
+      "weaponId": null,
+      "iconId": "backpack_2"
+    },
+    {
+      "id": "backpack_3",
+      "nameRu": "Рюкзак III",
+      "nameEn": "Sports Bag",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 2,
+      "researchCost": 35000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 15000,
+      "fenceMin": 6000,
+      "fenceMax": 9000,
+      "descriptionRu": "Сюда поместится много полезных вещей.",
+      "requires": [
+        "backpack_2"
+      ],
+      "children": [
+        "backpack_4"
+      ],
+      "catalogItemId": "backpack_3",
+      "weaponId": null,
+      "iconId": "backpack_3"
+    },
+    {
+      "id": "backpack_4",
+      "nameRu": "Рюкзак IV",
+      "nameEn": "Sports Bag",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 3,
+      "researchCost": 150000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 40000,
+      "fenceMin": 16000,
+      "fenceMax": 24000,
+      "descriptionRu": "Сюда поместится много полезных вещей.",
+      "requires": [
+        "backpack_3"
+      ],
+      "children": [],
+      "catalogItemId": "backpack_4",
+      "weaponId": null,
+      "iconId": "backpack_4"
+    },
+    {
+      "id": "flash_grenade_1",
+      "nameRu": "Светошумовая граната",
+      "nameEn": "Flash Grenade",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 1,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 4000,
+      "fenceMin": 1600,
+      "fenceMax": 2400,
+      "descriptionRu": "Граната, временно ослепляющая противников.",
+      "requires": [
+        "belt_2"
+      ],
+      "children": [
+        "frag_grenade_1"
+      ],
+      "catalogItemId": "flash_grenade_1",
+      "weaponId": null,
+      "iconId": "flash_grenade_1"
+    },
+    {
+      "id": "vest1_m1",
+      "nameRu": "Лёгкий бронежилет",
+      "nameEn": "Light Body Armor",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 0,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Обычный",
+      "buyPrice": 4000,
+      "fenceMin": 1600,
+      "fenceMax": 2400,
+      "descriptionRu": "Стандартный легкий бронежилет.",
+      "requires": [],
+      "children": [
+        "vest2_m1",
+        "armor_plate_1"
+      ],
+      "catalogItemId": "vest1_m1",
+      "weaponId": null,
+      "iconId": "vest1_m1"
+    },
+    {
+      "id": "vest2_m1",
+      "nameRu": "Средний бронежилет",
+      "nameEn": "Medium Body Armor",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 1,
+      "researchCost": 15000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 15000,
+      "fenceMin": 6000,
+      "fenceMax": 9000,
+      "descriptionRu": "Стандартный средний бронежилет.",
+      "requires": [
+        "vest1_m1"
+      ],
+      "children": [
+        "vest3_m1"
+      ],
+      "catalogItemId": "vest2_m1",
+      "weaponId": null,
+      "iconId": "vest2_m1"
+    },
+    {
+      "id": "vest3_m1",
+      "nameRu": "Штурмовой бронежилет",
+      "nameEn": "Assault Body Armor",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 2,
+      "researchCost": 250000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 70000,
+      "fenceMin": 28000,
+      "fenceMax": 42000,
+      "descriptionRu": "Стандартный штурмовой бронежилет.",
+      "requires": [
+        "vest2_m1"
+      ],
+      "children": [
+        "vest4_m1"
+      ],
+      "catalogItemId": "vest3_m1",
+      "weaponId": null,
+      "iconId": "vest3_m1"
+    },
+    {
+      "id": "vest4_m1",
+      "nameRu": "Тяжёлый бронежилет",
+      "nameEn": "Heavy Body Armor",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 3,
+      "researchCost": 500000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 140000,
+      "fenceMin": 56000,
+      "fenceMax": 84000,
+      "descriptionRu": "Стандартный тяжелый бронежилет.",
+      "requires": [
+        "vest3_m1"
+      ],
+      "children": [],
+      "catalogItemId": "vest4_m1",
+      "weaponId": null,
+      "iconId": "vest4_m1"
+    },
+    {
+      "id": "armor_plate_1",
+      "nameRu": "Стальная пластина",
+      "nameEn": "Steel Plate",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 0,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 1000,
+      "fenceMin": 400,
+      "fenceMax": 600,
+      "descriptionRu": "Позволяет восстановить целостность бронежилета.",
+      "requires": [
+        "vest1_m1"
+      ],
+      "children": [
+        "armor_plate_2"
+      ],
+      "catalogItemId": "armor_plate_1",
+      "weaponId": null,
+      "iconId": "armor_plate_1"
+    },
+    {
+      "id": "armor_plate_2",
+      "nameRu": "Бронепластина II",
+      "nameEn": "Steel Plate",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 3,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 225,
+      "rarity": "Легендарный",
+      "buyPrice": 5000,
+      "fenceMin": 2000,
+      "fenceMax": 3000,
+      "descriptionRu": "Позволяет восстановить целостность бронежилета.",
+      "requires": [
+        "armor_plate_1"
+      ],
+      "children": [],
+      "catalogItemId": "armor_plate_2",
+      "weaponId": null,
+      "iconId": "armor_plate_2"
+    },
+    {
+      "id": "belt_1",
+      "nameRu": "Разгрузочный пояс I",
+      "nameEn": "Versatile Pouch",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 0,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Обычный",
+      "buyPrice": 250,
+      "fenceMin": 100,
+      "fenceMax": 150,
+      "descriptionRu": "Для быстрого доступа к предметам.",
+      "requires": [],
+      "children": [
+        "belt_2",
+        "painkiller_1"
+      ],
+      "catalogItemId": "belt_1",
+      "weaponId": null,
+      "iconId": "belt_1"
+    },
+    {
+      "id": "belt_2",
+      "nameRu": "Разгрузочный пояс II",
+      "nameEn": "Versatile Pouch",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 1,
+      "researchCost": 10000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 1200,
+      "fenceMin": 480,
+      "fenceMax": 720,
+      "descriptionRu": "Для быстрого доступа к предметам.",
+      "requires": [
+        "belt_1"
+      ],
+      "children": [
+        "flash_grenade_1",
+        "belt_3"
+      ],
+      "catalogItemId": "belt_2",
+      "weaponId": null,
+      "iconId": "belt_2"
+    },
+    {
+      "id": "belt_3",
+      "nameRu": "Разгрузочный пояс III",
+      "nameEn": "Versatile Pouch",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 2,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 2700,
+      "fenceMin": 1080,
+      "fenceMax": 1620,
+      "descriptionRu": "Для быстрого доступа к предметам.",
+      "requires": [
+        "belt_2"
+      ],
+      "children": [
+        "belt_4"
+      ],
+      "catalogItemId": "belt_3",
+      "weaponId": null,
+      "iconId": "belt_3"
+    },
+    {
+      "id": "belt_4",
+      "nameRu": "Разгрузочный пояс IV",
+      "nameEn": "Versatile Pouch",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 3,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 12000,
+      "fenceMin": 4800,
+      "fenceMax": 7200,
+      "descriptionRu": "Для быстрого доступа к предметам.",
+      "requires": [
+        "belt_3"
+      ],
+      "children": [],
+      "catalogItemId": "belt_4",
+      "weaponId": null,
+      "iconId": "belt_4"
+    },
+    {
+      "id": "afak_1",
+      "nameRu": "AFAK",
+      "nameEn": "AFAK",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 1,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 5,
+      "rarity": "Необычный",
+      "buyPrice": 500,
+      "fenceMin": 200,
+      "fenceMax": 300,
+      "descriptionRu": "Индивидуальная тактическая аптечка.",
+      "requires": [
+        "painkiller_1"
+      ],
+      "children": [],
+      "catalogItemId": "afak_1",
+      "weaponId": null,
+      "iconId": "afak_1"
+    },
+    {
+      "id": "painkiller_1",
+      "nameRu": "Обезболивающие",
+      "nameEn": "Painkillers",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 0,
+      "researchCost": 10000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 500,
+      "fenceMin": 200,
+      "fenceMax": 300,
+      "descriptionRu": "Мощный медицинский препарат с моментальным действием.",
+      "requires": [
+        "belt_1"
+      ],
+      "children": [
+        "afak_1",
+        "painkiller_2"
+      ],
+      "catalogItemId": "painkiller_1",
+      "weaponId": null,
+      "iconId": "painkiller_1"
+    },
+    {
+      "id": "painkiller_2",
+      "nameRu": "Обезболивающее II",
+      "nameEn": "Epic Painkillers",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 2,
+      "researchCost": 20000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 1600,
+      "fenceMin": 640,
+      "fenceMax": 960,
+      "descriptionRu": "Мощный медицинский препарат с моментальным действием.",
+      "requires": [
+        "painkiller_1"
+      ],
+      "children": [
+        "injector_1"
+      ],
+      "catalogItemId": "painkiller_2",
+      "weaponId": null,
+      "iconId": "painkiller_1"
+    },
+    {
+      "id": "injector_1",
+      "nameRu": "Инъектор I",
+      "nameEn": "Injector",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 2,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 2000,
+      "fenceMin": 800,
+      "fenceMax": 1200,
+      "descriptionRu": "Комбинированный препарат для быстрого восстановления здоровья.",
+      "requires": [
+        "painkiller_2"
+      ],
+      "children": [
+        "injector_2"
+      ],
+      "catalogItemId": "injector_1",
+      "weaponId": null,
+      "iconId": "injector_1"
+    },
+    {
+      "id": "injector_2",
+      "nameRu": "Инъектор II",
+      "nameEn": "Legendary Injector",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 3,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 6000,
+      "fenceMin": 2400,
+      "fenceMax": 3600,
+      "descriptionRu": "Комбинированный препарат для быстрого восстановления здоровья.",
+      "requires": [
+        "injector_1"
+      ],
+      "children": [],
+      "catalogItemId": "injector_2",
+      "weaponId": null,
+      "iconId": "injector_1"
+    },
+    {
+      "id": "home_1",
+      "nameRu": "Трейлер",
+      "nameEn": "Trailer",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 1,
+      "researchCost": 0,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 10000,
+      "fenceMin": 4000,
+      "fenceMax": 6000,
+      "descriptionRu": "Базовый трейлер для временного проживания.",
+      "requires": [],
+      "children": [
+        "home_2"
+      ],
+      "catalogItemId": "home_1",
+      "weaponId": null,
+      "iconId": "home_1"
+    },
+    {
+      "id": "home_2",
+      "nameRu": "Небольшой дом",
+      "nameEn": "Small House",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 2,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 600000,
+      "fenceMin": 240000,
+      "fenceMax": 360000,
+      "descriptionRu": "Обычный компактный дом с базовой защитой.",
+      "requires": [
+        "home_1"
+      ],
+      "children": [],
+      "catalogItemId": "home_2",
+      "weaponId": null,
+      "iconId": "home_2"
+    },
+    {
+      "id": "wall_2",
+      "nameRu": "Сетчатый забор",
+      "nameEn": "Mesh Fence",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 1,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 15000,
+      "fenceMin": 6000,
+      "fenceMax": 9000,
+      "descriptionRu": "Дешевый забор из строительной сетки.",
+      "requires": [],
+      "children": [
+        "wall_3"
+      ],
+      "catalogItemId": "wall_2",
+      "weaponId": null,
+      "iconId": "wall_2"
+    },
+    {
+      "id": "wall_3",
+      "nameRu": "Металлический забор",
+      "nameEn": "Metal Fence",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 2,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 50000,
+      "fenceMin": 20000,
+      "fenceMax": 30000,
+      "descriptionRu": "Стандартный забор из металлических листов.",
+      "requires": [
+        "wall_2"
+      ],
+      "children": [
+        "wall_4"
+      ],
+      "catalogItemId": "wall_3",
+      "weaponId": null,
+      "iconId": "wall_3"
+    },
+    {
+      "id": "wall_4",
+      "nameRu": "Бетонный забор",
+      "nameEn": "Concrete Fence",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 3,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 500000,
+      "fenceMin": 200000,
+      "fenceMax": 300000,
+      "descriptionRu": "Хороший забор из бетона и камня.",
+      "requires": [
+        "wall_3"
+      ],
+      "children": [],
+      "catalogItemId": "wall_4",
+      "weaponId": null,
+      "iconId": "wall_4"
+    },
+    {
+      "id": "defense_module_1",
+      "nameRu": "Предохранитель I",
+      "nameEn": "Electronic Fuse",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 1,
+      "researchCost": 10000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 20000,
+      "fenceMin": 8000,
+      "fenceMax": 12000,
+      "descriptionRu": "Увеличивает уровень защиты постройки при установке в слот системы безопасности.",
+      "requires": [],
+      "children": [
+        "defense_module_2",
+        "location_alarm_1",
+        "personal_alarm_1"
+      ],
+      "catalogItemId": "defense_module_1",
+      "weaponId": null,
+      "iconId": "defense_module_1"
+    },
+    {
+      "id": "defense_module_2",
+      "nameRu": "Предохранитель II",
+      "nameEn": "Electronic Fuse",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 2,
+      "researchCost": 150000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 100000,
+      "fenceMin": 40000,
+      "fenceMax": 60000,
+      "descriptionRu": "Увеличивает уровень защиты постройки при установке в слот системы безопасности. Можно обменять в бартере.",
+      "requires": [
+        "defense_module_1"
+      ],
+      "children": [
+        "defense_module_3"
+      ],
+      "catalogItemId": "defense_module_2",
+      "weaponId": null,
+      "iconId": "defense_module_2"
+    },
+    {
+      "id": "defense_module_3",
+      "nameRu": "Предохранитель III",
+      "nameEn": "Electronic Fuse",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 3,
+      "researchCost": 500000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 250000,
+      "fenceMin": 100000,
+      "fenceMax": 150000,
+      "descriptionRu": "Увеличивает уровень защиты постройки при установке в слот системы безопасности.",
+      "requires": [
+        "defense_module_2"
+      ],
+      "children": [],
+      "catalogItemId": "defense_module_3",
+      "weaponId": null,
+      "iconId": "defense_module_3"
+    },
+    {
+      "id": "clan_alarm_1",
+      "nameRu": "Клановая охрана",
+      "nameEn": "Alarm System",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 2,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 200000,
+      "fenceMin": 80000,
+      "fenceMax": 120000,
+      "descriptionRu": "Устанавливается в слот системы безопасности постройки и оповещает владельца и весь клан о начале взлома.",
+      "requires": [
+        "personal_alarm_1"
+      ],
+      "children": [],
+      "catalogItemId": "clan_alarm_1",
+      "weaponId": null,
+      "iconId": "clan_alarm_1"
+    },
+    {
+      "id": "location_alarm_1",
+      "nameRu": "Охрана локации",
+      "nameEn": "Alarm System",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 1,
+      "researchCost": 15000,
+      "coinsCost": 0,
+      "imprisonmentYears": 105,
+      "rarity": "Необычный",
+      "buyPrice": 30000,
+      "fenceMin": 12000,
+      "fenceMax": 18000,
+      "descriptionRu": "Устанавливается в слот системы безопасности постройки и оповещает всех игроков на локации о начале взлома.",
+      "requires": [
+        "defense_module_1"
+      ],
+      "children": [],
+      "catalogItemId": "location_alarm_1",
+      "weaponId": null,
+      "iconId": "location_alarm_1"
+    },
+    {
+      "id": "personal_alarm_1",
+      "nameRu": "Личная охрана",
+      "nameEn": "Alarm System",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 2,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 60000,
+      "fenceMin": 24000,
+      "fenceMax": 36000,
+      "descriptionRu": "Устанавливается в слот системы безопасности постройки и оповещает владельца о начале взлома.",
+      "requires": [
+        "defense_module_1"
+      ],
+      "children": [
+        "clan_alarm_1"
+      ],
+      "catalogItemId": "personal_alarm_1",
+      "weaponId": null,
+      "iconId": "personal_alarm_1"
+    },
+    {
+      "id": "money_workbench_speedup_1",
+      "nameRu": "Счетчик банкнот",
+      "nameEn": "Banknote Counter",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 10000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 30000,
+      "fenceMin": 12000,
+      "fenceMax": 18000,
+      "descriptionRu": "Машинка для подсчета купюр. Можно поместить на стол для отмывки.",
+      "requires": [],
+      "children": [
+        "money_workbench_speedup_2"
+      ],
+      "catalogItemId": "money_workbench_speedup_1",
+      "weaponId": null,
+      "iconId": "money_workbench_speedup_1"
+    },
+    {
+      "id": "money_workbench_speedup_2",
+      "nameRu": "Ускорение счётчика банкнот II",
+      "nameEn": "Banknote Counter",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 2,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 65000,
+      "fenceMin": 26000,
+      "fenceMax": 39000,
+      "descriptionRu": "Машинка для подсчета купюр. Можно поместить на стол для отмывки.",
+      "requires": [
+        "money_workbench_speedup_1"
+      ],
+      "children": [
+        "money_workbench_speedup_3"
+      ],
+      "catalogItemId": "money_workbench_speedup_2",
+      "weaponId": null,
+      "iconId": "money_workbench_speedup_2"
+    },
+    {
+      "id": "money_workbench_speedup_3",
+      "nameRu": "Ускорение счётчика банкнот III",
+      "nameEn": "Banknote Counter",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 3,
+      "researchCost": 150000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 150000,
+      "fenceMin": 60000,
+      "fenceMax": 90000,
+      "descriptionRu": "Машинка для подсчета купюр. Можно поместить на стол для отмывки.",
+      "requires": [
+        "money_workbench_speedup_2"
+      ],
+      "children": [],
+      "catalogItemId": "money_workbench_speedup_3",
+      "weaponId": null,
+      "iconId": "money_workbench_speedup_3"
+    },
+    {
+      "id": "collection_upgrade_1",
+      "nameRu": "Дополнительная коллекция",
+      "nameEn": "Additional Collection",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 34000,
+      "fenceMin": 13600,
+      "fenceMax": 20400,
+      "descriptionRu": "Документ с перечнем дополнительных предметов стола для коллекций.",
+      "requires": [
+        "collection_table"
+      ],
+      "children": [
+        "collection_upgrade_2"
+      ],
+      "catalogItemId": "collection_upgrade_1",
+      "weaponId": null,
+      "iconId": "collection_upgrade_1"
+    },
+    {
+      "id": "collection_upgrade_2",
+      "nameRu": "Особая коллекция",
+      "nameEn": "Special Collection",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 2,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 100000,
+      "fenceMin": 40000,
+      "fenceMax": 60000,
+      "descriptionRu": "Документ с перечнем особых предметов стола для коллекций.",
+      "requires": [
+        "collection_upgrade_1"
+      ],
+      "children": [
+        "collection_upgrade_3"
+      ],
+      "catalogItemId": "collection_upgrade_2",
+      "weaponId": null,
+      "iconId": "collection_upgrade_2"
+    },
+    {
+      "id": "collection_upgrade_3",
+      "nameRu": "Уникальная коллекция",
+      "nameEn": "Unique Collection",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 3,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 250000,
+      "fenceMin": 100000,
+      "fenceMax": 150000,
+      "descriptionRu": "Папка с перечнем уникальных предметов стола для коллекций.",
+      "requires": [
+        "collection_upgrade_2"
+      ],
+      "children": [],
+      "catalogItemId": "collection_upgrade_3",
+      "weaponId": null,
+      "iconId": "collection_upgrade_3"
+    },
+    {
+      "id": "cargo_workbench_1",
+      "nameRu": "Верстак для вскрытия грузов",
+      "nameEn": "Cargo Workbench",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [],
+      "children": [
+        "cargo_workbench_toolbox_1"
+      ],
+      "catalogItemId": "cargo_open_workbench_1",
+      "weaponId": null,
+      "iconId": "cargo_open_workbench_1"
+    },
+    {
+      "id": "cargo_workbench_slot_1",
+      "nameRu": "Стационарные тиски",
+      "nameEn": "Bench Vise",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 3,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 100000,
+      "fenceMax": 150000,
+      "descriptionRu": "Стационарные механические тиски для расширения места на верстаке для вскрытия грузов.",
+      "requires": [
+        "cargo_workbench_circular_saw_1"
+      ],
+      "children": [],
+      "catalogItemId": "cargo_open_workbench_slot_1",
+      "weaponId": null,
+      "iconId": "cargo_open_workbench_slot_1"
+    },
+    {
+      "id": "cargo_workbench_toolbox_1",
+      "nameRu": "Слесарные инструменты",
+      "nameEn": "Locksmith Tools",
+      "branchId": "furniture",
+      "wikiCategory": "Основная ветка",
+      "requiredTier": 1,
+      "researchCost": 20000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": null,
+      "fenceMin": 6000,
+      "fenceMax": 9000,
+      "descriptionRu": "Набор, включающий в себя всё необходимое для вскрытия грузов. Немного ускорит работу. Этим набором можно улучшить верстак для вскрытия грузов.",
+      "requires": [
+        "cargo_workbench_1"
+      ],
+      "children": [
+        "cargo_workbench_circular_saw_1"
+      ],
+      "catalogItemId": "cargo_open_workbench_toolbox_1",
+      "weaponId": null,
+      "iconId": "cargo_open_workbench_toolbox_1"
+    },
+    {
+      "id": "cargo_workbench_circular_saw_1",
+      "nameRu": "Пила для вскрытия грузов",
+      "nameEn": "Cargo Saw",
+      "branchId": "furniture",
+      "wikiCategory": "Основная ветка",
+      "requiredTier": 2,
+      "researchCost": 45000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": null,
+      "fenceMin": 16400,
+      "fenceMax": 24600,
+      "descriptionRu": "Электрическая пила для ускорения вскрытия грузов. Этим инструментом можно улучшить верстак для вскрытия грузов.",
+      "requires": [
+        "cargo_workbench_toolbox_1"
+      ],
+      "children": [
+        "cargo_workbench_slot_1"
+      ],
+      "catalogItemId": "cargo_open_workbench_circular_saw_1",
+      "weaponId": null,
+      "iconId": "cargo_open_workbench_circular_saw_1"
+    },
+    {
+      "id": "cargo_exchange_workbench_1",
+      "nameRu": "Верстак для контрабанды",
+      "nameEn": "Contraband Workbench",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 20000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 20000,
+      "fenceMin": 8000,
+      "fenceMax": 12000,
+      "descriptionRu": "Позволяет переупаковать контрабандный груз из Лути-Бей, мотеля Ленни или центра сбыта в более дорогой груз для продажи.",
+      "requires": [],
+      "children": [
+        "cargo_exchange_workbench_additional_slot_upgrade",
+        "cargo_exchange_workbench_speedup_upgrade_1"
+      ],
+      "catalogItemId": "cargo_exchange_workbench_1",
+      "weaponId": null,
+      "iconId": "cargo_exchange_workbench_1"
+    },
+    {
+      "id": "cargo_exchange_workbench_additional_slot_upgrade",
+      "nameRu": "Ящик с инструментами",
+      "nameEn": "Tool Box",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 2,
+      "researchCost": 150000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 160000,
+      "fenceMax": 240000,
+      "descriptionRu": "Ящик с инструментами для расширения места на верстаке для контрабанды.",
+      "requires": [
+        "cargo_exchange_workbench_1"
+      ],
+      "children": [
+        "cargo_exchange_workbench_additional_double_slot_upgrade"
+      ],
+      "catalogItemId": "cargo_exchange_workbench_additional_slot",
+      "weaponId": null,
+      "iconId": "cargo_exchange_workbench_additional_slot"
+    },
+    {
+      "id": "cargo_exchange_workbench_additional_double_slot_upgrade",
+      "nameRu": "Ящик с инструментами (два слота)",
+      "nameEn": "Tool Box (double slot)",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 3,
+      "researchCost": 300000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Обычный",
+      "buyPrice": 400000,
+      "fenceMin": 160000,
+      "fenceMax": 240000,
+      "descriptionRu": "Ящик с инструментами для расширения места на верстаке для контрабанды.",
+      "requires": [
+        "cargo_exchange_workbench_additional_slot_upgrade"
+      ],
+      "children": [],
+      "catalogItemId": "cargo_exchange_workbench_additional_double_slot_upgrade",
+      "weaponId": null,
+      "iconId": "cargo_exchange_workbench_additional_double_slot_upgrade"
+    },
+    {
+      "id": "cargo_exchange_workbench_speedup_upgrade_1",
+      "nameRu": "Печатная машинка",
+      "nameEn": "Label Printer",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 15000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 30000,
+      "fenceMin": 12000,
+      "fenceMax": 18000,
+      "descriptionRu": "Можно поместить на верстаке для контрабанды.",
+      "requires": [
+        "cargo_exchange_workbench_1"
+      ],
+      "children": [
+        "cargo_exchange_workbench_speedup_upgrade_2"
+      ],
+      "catalogItemId": "cargo_exchange_workbench_speedup_upgrade_1",
+      "weaponId": null,
+      "iconId": "cargo_exchange_workbench_speedup_upgrade_1"
+    },
+    {
+      "id": "cargo_exchange_workbench_speedup_upgrade_2",
+      "nameRu": "Ускорение контрабандного верстака II",
+      "nameEn": "Label Printer",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 3,
+      "researchCost": 75000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Обычный",
+      "buyPrice": 150000,
+      "fenceMin": 60000,
+      "fenceMax": 90000,
+      "descriptionRu": "Можно поместить на верстаке для контрабанды.",
+      "requires": [
+        "cargo_exchange_workbench_speedup_upgrade_1"
+      ],
+      "children": [],
+      "catalogItemId": "cargo_exchange_workbench_speedup_upgrade_2",
+      "weaponId": null,
+      "iconId": "cargo_exchange_workbench_speedup_upgrade_2"
+    },
+    {
+      "id": "first_aid_cabinet_1",
+      "nameRu": "Аптечка первой помощи",
+      "nameEn": "First Aid Cabinet",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 15000,
+      "fenceMin": 6000,
+      "fenceMax": 9000,
+      "descriptionRu": "Настенная аптечка, которая позволяет вылечиться и возродиться рядом с ней.",
+      "requires": [],
+      "children": [],
+      "catalogItemId": "first_aid_cabinet_1",
+      "weaponId": null,
+      "iconId": "first_aid_cabinet_1"
+    },
+    {
+      "id": "storage_4",
+      "nameRu": "Малая тумба",
+      "nameEn": "Small Nightstand",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 15000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Обычный",
+      "buyPrice": 4000,
+      "fenceMin": 1600,
+      "fenceMax": 2400,
+      "descriptionRu": "Небольшая тумба для хранения предметов.",
+      "requires": [],
+      "children": [
+        "storage_1",
+        "storage_5"
+      ],
+      "catalogItemId": "storage_4",
+      "weaponId": null,
+      "iconId": "storage_4"
+    },
+    {
+      "id": "storage_1",
+      "nameRu": "Малый сейф",
+      "nameEn": "Small Safe",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 32000,
+      "fenceMin": 12800,
+      "fenceMax": 19200,
+      "descriptionRu": "Небольшой сейф для хранения предметов. Для взлома необходим мастер-ключ.",
+      "requires": [
+        "storage_4"
+      ],
+      "children": [
+        "storage_2"
+      ],
+      "catalogItemId": "storage_1",
+      "weaponId": null,
+      "iconId": "storage_1"
+    },
+    {
+      "id": "storage_2",
+      "nameRu": "Средний сейф",
+      "nameEn": "Medium Safe",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 2,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 68000,
+      "fenceMin": 27200,
+      "fenceMax": 40800,
+      "descriptionRu": "Средний сейф для хранения предметов. Для взлома необходим мастер-ключ.",
+      "requires": [
+        "storage_1"
+      ],
+      "children": [
+        "storage_3"
+      ],
+      "catalogItemId": "storage_2",
+      "weaponId": null,
+      "iconId": "storage_2"
+    },
+    {
+      "id": "storage_3",
+      "nameRu": "Большой сейф",
+      "nameEn": "Large Safe",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 3,
+      "researchCost": 150000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 127000,
+      "fenceMin": 50800,
+      "fenceMax": 76200,
+      "descriptionRu": "Большой сейф для хранения предметов. Для взлома необходим мастер-ключ.",
+      "requires": [
+        "storage_2"
+      ],
+      "children": [],
+      "catalogItemId": "storage_3",
+      "weaponId": null,
+      "iconId": "storage_3"
+    },
+    {
+      "id": "storage_5",
+      "nameRu": "Средняя тумба",
+      "nameEn": "Medium Nightstand",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 2,
+      "researchCost": 30000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 29200,
+      "fenceMin": 11680,
+      "fenceMax": 17520,
+      "descriptionRu": "Средняя тумба для хранения предметов.",
+      "requires": [
+        "storage_4"
+      ],
+      "children": [
+        "storage_6"
+      ],
+      "catalogItemId": "storage_5",
+      "weaponId": null,
+      "iconId": "storage_5"
+    },
+    {
+      "id": "storage_6",
+      "nameRu": "Большая тумба",
+      "nameEn": "Large Nightstand",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 3,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 45400,
+      "fenceMin": 18160,
+      "fenceMax": 27240,
+      "descriptionRu": "Большая тумба для хранения предметов.",
+      "requires": [
+        "storage_5"
+      ],
+      "children": [],
+      "catalogItemId": "storage_6",
+      "weaponId": null,
+      "iconId": "storage_6"
+    },
+    {
+      "id": "shelving_1",
+      "nameRu": "Малый стеллаж",
+      "nameEn": "Small Rack",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 12000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Обычный",
+      "buyPrice": 3500,
+      "fenceMin": 1400,
+      "fenceMax": 2100,
+      "descriptionRu": "Небольшой стеллаж для хранения грузов.",
+      "requires": [],
+      "children": [
+        "shelving_2",
+        "shelving_4"
+      ],
+      "catalogItemId": "shelving_1",
+      "weaponId": null,
+      "iconId": "shelving_1"
+    },
+    {
+      "id": "shelving_2",
+      "nameRu": "Средний стеллаж",
+      "nameEn": "Medium Rack",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 2,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 26500,
+      "fenceMin": 10600,
+      "fenceMax": 15900,
+      "descriptionRu": "Средний стеллаж для хранения грузов.",
+      "requires": [
+        "shelving_1"
+      ],
+      "children": [
+        "shelving_3"
+      ],
+      "catalogItemId": "shelving_2",
+      "weaponId": null,
+      "iconId": "shelving_2"
+    },
+    {
+      "id": "shelving_3",
+      "nameRu": "Большой стеллаж",
+      "nameEn": "Large Rack",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 3,
+      "researchCost": 45000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 46500,
+      "fenceMin": 18600,
+      "fenceMax": 27900,
+      "descriptionRu": "Большой стеллаж для хранения грузов.",
+      "requires": [
+        "shelving_2"
+      ],
+      "children": [],
+      "catalogItemId": "shelving_3",
+      "weaponId": null,
+      "iconId": "shelving_3"
+    },
+    {
+      "id": "shelving_4",
+      "nameRu": "Малый стеллаж-клетка",
+      "nameEn": "Small Security Cabinet",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 40000,
+      "coinsCost": 0,
+      "imprisonmentYears": 30,
+      "rarity": "Необычный",
+      "buyPrice": 30300,
+      "fenceMin": 12120,
+      "fenceMax": 18180,
+      "descriptionRu": "Небольшой стеллаж для хранения грузов. Для взлома необходим мастер-ключ.",
+      "requires": [
+        "shelving_1"
+      ],
+      "children": [
+        "shelving_5"
+      ],
+      "catalogItemId": "shelving_4",
+      "weaponId": null,
+      "iconId": "shelving_4"
+    },
+    {
+      "id": "shelving_5",
+      "nameRu": "Средний стеллаж-клетка",
+      "nameEn": "Medium Security Cabinet",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 2,
+      "researchCost": 90000,
+      "coinsCost": 0,
+      "imprisonmentYears": 140,
+      "rarity": "Эпический",
+      "buyPrice": 70000,
+      "fenceMin": 28000,
+      "fenceMax": 42000,
+      "descriptionRu": "Средний стеллаж для хранения грузов. Для взлома необходим мастер-ключ.",
+      "requires": [
+        "shelving_4"
+      ],
+      "children": [
+        "shelving_6"
+      ],
+      "catalogItemId": "shelving_5",
+      "weaponId": null,
+      "iconId": "shelving_5"
+    },
+    {
+      "id": "shelving_6",
+      "nameRu": "Большой стеллаж-клетка",
+      "nameEn": "Large Security Cabinet",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 3,
+      "researchCost": 130000,
+      "coinsCost": 0,
+      "imprisonmentYears": 500,
+      "rarity": "Легендарный",
+      "buyPrice": 132000,
+      "fenceMin": 52800,
+      "fenceMax": 79200,
+      "descriptionRu": "Большой стеллаж для хранения грузов. Для взлома необходим мастер-ключ.",
+      "requires": [
+        "shelving_5"
+      ],
+      "children": [],
+      "catalogItemId": "shelving_6",
+      "weaponId": null,
+      "iconId": "shelving_6"
+    },
+    {
+      "id": "car_lift_1",
+      "nameRu": "Автоподъёмник",
+      "nameEn": "CarLift1",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 1,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [],
+      "children": [
+        "car_garage_1",
+        "workshop_building_1"
+      ],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "car_garage_1"
+    },
+    {
+      "id": "car_garage_1",
+      "nameRu": "Автогараж",
+      "nameEn": "Car Garage",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 1,
+      "researchCost": 10000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 25000,
+      "fenceMin": 10000,
+      "fenceMax": 15000,
+      "descriptionRu": "Небольшой гараж с парковочным местом. Здесь можно разместить дополнительные объекты хранения.",
+      "requires": [
+        "car_lift_1"
+      ],
+      "children": [
+        "car_garage_2"
+      ],
+      "catalogItemId": "car_garage_1",
+      "weaponId": null,
+      "iconId": "car_garage_1"
+    },
+    {
+      "id": "car_garage_2",
+      "nameRu": "Большой автогараж",
+      "nameEn": "Large Car Garage",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 2,
+      "researchCost": 40000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 70000,
+      "fenceMin": 28000,
+      "fenceMax": 42000,
+      "descriptionRu": "Большой гараж с двумя парковочными местами. Здесь можно разместить дополнительные объекты хранения.",
+      "requires": [
+        "car_garage_1"
+      ],
+      "children": [
+        "helicopter_garage_1"
+      ],
+      "catalogItemId": "car_garage_2",
+      "weaponId": null,
+      "iconId": "car_garage_2"
+    },
+    {
+      "id": "helicopter_garage_1",
+      "nameRu": "Вертолетная площадка",
+      "nameEn": "Helipad",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 2,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 500000,
+      "fenceMin": 200000,
+      "fenceMax": 300000,
+      "descriptionRu": "Площадка для размещения вертолета.",
+      "requires": [
+        "car_garage_2"
+      ],
+      "children": [],
+      "catalogItemId": "helicopter_garage_1",
+      "weaponId": null,
+      "iconId": "helicopter_garage_1"
+    },
+    {
+      "id": "workshop_building_1",
+      "nameRu": "Мастерская",
+      "nameEn": "Workshop",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 1,
+      "researchCost": 125000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 75000,
+      "fenceMin": 30000,
+      "fenceMax": 45000,
+      "descriptionRu": "Хозяйственная постройка для размещения большого количества дополнительных верстаков.",
+      "requires": [
+        "car_lift_1"
+      ],
+      "children": [
+        "storage_building_1"
+      ],
+      "catalogItemId": "workshop_building_1",
+      "weaponId": null,
+      "iconId": "workshop_building_1"
+    },
+    {
+      "id": "storage_building_1",
+      "nameRu": "Склад",
+      "nameEn": "Warehouse",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 1,
+      "researchCost": 130000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 100000,
+      "fenceMin": 40000,
+      "fenceMax": 60000,
+      "descriptionRu": "Хозяйственная постройка для размещения большого количества дополнительных объектов хранения.",
+      "requires": [
+        "workshop_building_1"
+      ],
+      "children": [],
+      "catalogItemId": "storage_building_1",
+      "weaponId": null,
+      "iconId": "storage_building_1"
+    },
+    {
+      "id": "cargo_manifest_2_cumulative",
+      "nameRu": "Грузовой манифест II",
+      "nameEn": "CargoManifest2Cumulative",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 410,
+      "rarity": "Эпический",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "action_camera_1_cumulative"
+      ],
+      "children": [],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "cargo_manifest_1_cumulative"
+    },
+    {
+      "id": "narco_farm_1",
+      "nameRu": "Плантация",
+      "nameEn": "Grow Room",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 1,
+      "researchCost": 150000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 100000,
+      "fenceMin": 40000,
+      "fenceMax": 60000,
+      "descriptionRu": "Небольшая агроферма, скрытая от посторонних глаз.",
+      "requires": [],
+      "children": [
+        "cargo_charge_workbench_garden_bed"
+      ],
+      "catalogItemId": "narco_farm_1",
+      "weaponId": null,
+      "iconId": "narco_farm_1"
+    },
+    {
+      "id": "cargo_charge_workbench_garden_bed",
+      "nameRu": "Стол для рассады",
+      "nameEn": "Grow Table",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 1,
+      "researchCost": 30000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 40000,
+      "fenceMin": 16000,
+      "fenceMax": 24000,
+      "descriptionRu": "Усиленный агротехнический стол для крупных растений.",
+      "requires": [
+        "narco_farm_1"
+      ],
+      "children": [
+        "fan_1"
+      ],
+      "catalogItemId": "cargo_charge_workbench_garden_bed",
+      "weaponId": null,
+      "iconId": "cargo_charge_workbench_garden_bed"
+    },
+    {
+      "id": "fan_1",
+      "nameRu": "Вентилятор",
+      "nameEn": "Fan",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 1,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 25000,
+      "fenceMin": 10000,
+      "fenceMax": 15000,
+      "descriptionRu": "Устройство для циркуляции воздуха в помещении. Устанавливается на столе для рассады.",
+      "requires": [
+        "cargo_charge_workbench_garden_bed"
+      ],
+      "children": [
+        "water_pump_2"
+      ],
+      "catalogItemId": "fan_1",
+      "weaponId": null,
+      "iconId": "fan_1"
+    },
+    {
+      "id": "water_pump_2",
+      "nameRu": "Водяной насос",
+      "nameEn": "Water Pump",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 2,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 70000,
+      "fenceMin": 28000,
+      "fenceMax": 42000,
+      "descriptionRu": "Устройство для подачи и циркуляции воды. Устанавливается на столе для рассады.",
+      "requires": [
+        "fan_1"
+      ],
+      "children": [
+        "uv_lamp_3"
+      ],
+      "catalogItemId": "water_pump_2",
+      "weaponId": null,
+      "iconId": "water_pump_2"
+    },
+    {
+      "id": "uv_lamp_3",
+      "nameRu": "Ультрафиолетовая лампа",
+      "nameEn": "UV Lamp",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 3,
+      "researchCost": 500000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 250000,
+      "fenceMin": 100000,
+      "fenceMax": 150000,
+      "descriptionRu": "Источник света, ускоряющий рост растений. Устанавливается на столе для рассады.",
+      "requires": [
+        "water_pump_2"
+      ],
+      "children": [],
+      "catalogItemId": "uv_lamp_3",
+      "weaponId": null,
+      "iconId": "uv_lamp_3"
+    },
+    {
+      "id": "meth_lab_1",
+      "nameRu": "Химическая лаборатория",
+      "nameEn": "Chemical Laboratory",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 1,
+      "researchCost": 160000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 110000,
+      "fenceMin": 44000,
+      "fenceMax": 66000,
+      "descriptionRu": "Переоборудованный гараж для синтеза химических веществ. Подходит для обработки канистр с реагентом.",
+      "requires": [],
+      "children": [
+        "cargo_workbench_lab_table_1",
+        "cargo_production_workbench_1"
+      ],
+      "catalogItemId": "meth_lab_1",
+      "weaponId": null,
+      "iconId": "meth_lab_1"
+    },
+    {
+      "id": "cargo_workbench_lab_table_1",
+      "nameRu": "Лабораторный стол",
+      "nameEn": "Lab Table",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 1,
+      "researchCost": 10000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": null,
+      "fenceMin": 6000,
+      "fenceMax": 9000,
+      "descriptionRu": "Оборудованное рабочее место для обработки и дробления готовых кристаллов на мелкие кусочки.",
+      "requires": [
+        "meth_lab_1"
+      ],
+      "children": [
+        "cargo_open_workbench_upgrade_additional_slot_2"
+      ],
+      "catalogItemId": "cargo_open_workbench_lab_table_1",
+      "weaponId": null,
+      "iconId": "cargo_open_workbench_lab_table_1"
+    },
+    {
+      "id": "cargo_open_workbench_upgrade_additional_slot_2",
+      "nameRu": "Дополнительный слот лабораторного стола II",
+      "nameEn": "CargoOpenWorkbenchUpgradeAdditionalSlot2",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 2,
+      "researchCost": 15000,
+      "coinsCost": 0,
+      "imprisonmentYears": 335,
+      "rarity": "Эпический",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "cargo_workbench_lab_table_1"
+      ],
+      "children": [],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "cargo_open_workbench_slot_1"
+    },
+    {
+      "id": "cargo_production_workbench_1",
+      "nameRu": "Производственный верстак I",
+      "nameEn": "Chemical Reactor",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 1,
+      "researchCost": 20000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": null,
+      "fenceMin": 16000,
+      "fenceMax": 24000,
+      "descriptionRu": "",
+      "requires": [
+        "meth_lab_1"
+      ],
+      "children": [
+        "cargo_production_workbench_2",
+        "cargo_production_workbench_upgrade_engine_1",
+        "cargo_charge_workbench_lab_freezer_1"
+      ],
+      "catalogItemId": "table_cargo_production_workbench_1",
+      "weaponId": null,
+      "iconId": "table_cargo_production_workbench_1"
+    },
+    {
+      "id": "cargo_production_workbench_2",
+      "nameRu": "Производственный верстак II",
+      "nameEn": "Chemical Reactor",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 2,
+      "researchCost": 150000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "cargo_production_workbench_1"
+      ],
+      "children": [
+        "cargo_production_workbench_3"
+      ],
+      "catalogItemId": "table_cargo_production_workbench_2",
+      "weaponId": null,
+      "iconId": "table_cargo_production_workbench_2"
+    },
+    {
+      "id": "cargo_production_workbench_3",
+      "nameRu": "Производственный верстак III",
+      "nameEn": "Chemical Reactor",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 3,
+      "researchCost": 350000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 280000,
+      "fenceMax": 420000,
+      "descriptionRu": "",
+      "requires": [
+        "cargo_production_workbench_2"
+      ],
+      "children": [],
+      "catalogItemId": "table_cargo_production_workbench_3",
+      "weaponId": null,
+      "iconId": "table_cargo_production_workbench_3"
+    },
+    {
+      "id": "cargo_production_workbench_upgrade_engine_1",
+      "nameRu": "Двигатель производственного верстака",
+      "nameEn": "CargoProductionWorkbenchUpgradeEngine1",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 1,
+      "researchCost": 10000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "cargo_production_workbench_1"
+      ],
+      "children": [
+        "cargo_production_workbench_upgrade_thermometer_1"
+      ],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "item_cargo_production_workbench_1"
+    },
+    {
+      "id": "cargo_production_workbench_upgrade_thermometer_1",
+      "nameRu": "Термометр производственного верстака",
+      "nameEn": "CargoProductionWorkbenchUpgradeThermometer1",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 2,
+      "researchCost": 50000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "cargo_production_workbench_upgrade_engine_1"
+      ],
+      "children": [
+        "CargoProductionWorkbenchUpgradeConverter1"
+      ],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "item_cargo_production_workbench_2"
+    },
+    {
+      "id": "CargoProductionWorkbenchUpgradeConverter1",
+      "nameRu": "Конвертер производственного верстака",
+      "nameEn": "CargoProductionWorkbenchUpgradeConverter1",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 3,
+      "researchCost": 150000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "cargo_production_workbench_upgrade_thermometer_1"
+      ],
+      "children": [],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "item_cargo_production_workbench_3"
+    },
+    {
+      "id": "cargo_charge_workbench_lab_freezer_1",
+      "nameRu": "Промышленный фризер I",
+      "nameEn": "Industrial Freezer",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 1,
+      "researchCost": 15000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 20000,
+      "fenceMin": 8000,
+      "fenceMax": 12000,
+      "descriptionRu": "Специализированный фризер глубокой заморозки для перевода жидкой фазы в твердую кристаллическую структуру.",
+      "requires": [
+        "cargo_production_workbench_1"
+      ],
+      "children": [
+        "cargo_charge_workbench_lab_freezer_2",
+        "cargo_charge_workbench_upgrade_evaporator_1"
+      ],
+      "catalogItemId": "cargo_charge_workbench_lab_freezer_1",
+      "weaponId": null,
+      "iconId": "cargo_charge_workbench_lab_freezer_1"
+    },
+    {
+      "id": "cargo_charge_workbench_lab_freezer_2",
+      "nameRu": "Промышленный фризер II",
+      "nameEn": "Industrial Freezer",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 2,
+      "researchCost": 30000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 90000,
+      "fenceMin": 36000,
+      "fenceMax": 54000,
+      "descriptionRu": "Специализированный фризер глубокой заморозки для перевода жидкой фазы в твердую кристаллическую структуру.",
+      "requires": [
+        "cargo_charge_workbench_lab_freezer_1"
+      ],
+      "children": [
+        "cargo_charge_workbench_lab_freezer_3"
+      ],
+      "catalogItemId": "cargo_charge_workbench_lab_freezer_2",
+      "weaponId": null,
+      "iconId": "cargo_charge_workbench_lab_freezer_2"
+    },
+    {
+      "id": "cargo_charge_workbench_lab_freezer_3",
+      "nameRu": "Промышленный фризер III",
+      "nameEn": "Industrial Freezer",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 3,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 250000,
+      "fenceMin": 100000,
+      "fenceMax": 150000,
+      "descriptionRu": "Специализированный фризер глубокой заморозки для перевода жидкой фазы в твердую кристаллическую структуру.",
+      "requires": [
+        "cargo_charge_workbench_lab_freezer_2"
+      ],
+      "children": [],
+      "catalogItemId": "cargo_charge_workbench_lab_freezer_3",
+      "weaponId": null,
+      "iconId": "cargo_charge_workbench_lab_freezer_3"
+    },
+    {
+      "id": "cargo_charge_workbench_upgrade_evaporator_1",
+      "nameRu": "Испаритель лаборатории",
+      "nameEn": "CargoChargeWorkbenchUpgradeEvaporator1",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 2,
+      "researchCost": 40000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "cargo_charge_workbench_lab_freezer_1"
+      ],
+      "children": [
+        "cargo_charge_workbench_upgrade_refrigerant_1"
+      ],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "cargo_charge_workbench_lab_freezer_2"
+    },
+    {
+      "id": "cargo_charge_workbench_upgrade_refrigerant_1",
+      "nameRu": "Хладагент лаборатории",
+      "nameEn": "CargoChargeWorkbenchUpgradeRefrigerant1",
+      "branchId": "production",
+      "wikiCategory": "Производство",
+      "requiredTier": 3,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "cargo_charge_workbench_upgrade_evaporator_1"
+      ],
+      "children": [],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "cargo_charge_workbench_lab_freezer_3"
+    },
+    {
+      "id": "action_camera_2_cumulative",
+      "nameRu": "Экшн-камера II",
+      "nameEn": "ActionCamera2Cumulative",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 35000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "action_camera_1_cumulative"
+      ],
+      "children": [
+        "action_camera_3_cumulative"
+      ],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "action_camera_1_cumulative"
+    },
+    {
+      "id": "action_camera_3_cumulative",
+      "nameRu": "Экшн-камера III",
+      "nameEn": "ActionCamera3Cumulative",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 80000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": null,
+      "fenceMax": null,
+      "descriptionRu": "",
+      "requires": [
+        "action_camera_2_cumulative"
+      ],
+      "children": [],
+      "catalogItemId": null,
+      "weaponId": null,
+      "iconId": "action_camera_1_cumulative"
+    },
+    {
+      "id": "collection_table",
+      "nameRu": "Стол для коллекций",
+      "nameEn": "Collection Table",
+      "branchId": "furniture",
+      "wikiCategory": "Мебель и хранение",
+      "requiredTier": 1,
+      "researchCost": 5000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 15000,
+      "fenceMin": 6000,
+      "fenceMax": 9000,
+      "descriptionRu": "При упаковке коллекции вы получите груз, который можно продать контрабандисту.",
+      "requires": [],
+      "children": [
+        "collection_upgrade_1"
+      ],
+      "catalogItemId": "collection_table",
+      "weaponId": null,
+      "iconId": "collection_table"
+    },
+    {
+      "id": "frag_grenade_1",
+      "nameRu": "Осколочная граната",
+      "nameEn": "Frag Grenade",
+      "branchId": "gear",
+      "wikiCategory": "Снаряжение",
+      "requiredTier": 2,
+      "researchCost": 75000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 14960,
+      "fenceMin": 5984,
+      "fenceMax": 8976,
+      "descriptionRu": "Граната, наносящая значительный урон в радиусе взрыва.",
+      "requires": [
+        "flash_grenade_1"
+      ],
+      "children": [],
+      "catalogItemId": "frag_grenade_1",
+      "weaponId": null,
+      "iconId": "frag_grenade_1"
+    },
+    {
+      "id": "cb45_m1",
+      "nameRu": "CB45 Mk1",
+      "nameEn": "CB45 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Оружие",
+      "requiredTier": 1,
+      "researchCost": 15000,
+      "coinsCost": 0,
+      "imprisonmentYears": 15,
+      "rarity": "Необычный",
+      "buyPrice": 3780,
+      "fenceMin": 1512,
+      "fenceMax": 2268,
+      "descriptionRu": "Универсальный и надежный пистолет-пулемет.",
+      "requires": [
+        "mc10_m1"
+      ],
+      "children": [
+        "cb45_m2"
+      ],
+      "catalogItemId": "cb45_m1",
+      "weaponId": "cb45_m1",
+      "iconId": "cb45_m1"
+    },
+    {
+      "id": "cb45_m2",
+      "nameRu": "CB45 Mk2",
+      "nameEn": "CB45 Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 1,
+      "researchCost": 30000,
+      "coinsCost": 0,
+      "imprisonmentYears": 25,
+      "rarity": "Необычный",
+      "buyPrice": 3780,
+      "fenceMin": 1512,
+      "fenceMax": 2268,
+      "descriptionRu": "",
+      "requires": [
+        "cb45_m1"
+      ],
+      "children": [
+        "cb45_m3"
+      ],
+      "catalogItemId": "cb45_m2",
+      "weaponId": "cb45_m2",
+      "iconId": "cb45_m2"
+    },
+    {
+      "id": "cb45_m3",
+      "nameRu": "CB45 Mk3",
+      "nameEn": "CB45 Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 60000,
+      "coinsCost": 0,
+      "imprisonmentYears": 35,
+      "rarity": "Необычный",
+      "buyPrice": 3780,
+      "fenceMin": 1512,
+      "fenceMax": 2268,
+      "descriptionRu": "",
+      "requires": [
+        "cb45_m2"
+      ],
+      "children": [],
+      "catalogItemId": "cb45_m3",
+      "weaponId": "cb45_m3",
+      "iconId": "cb45_m3"
+    },
+    {
+      "id": "starh_m1",
+      "nameRu": "STAR-H Mk1",
+      "nameEn": "STAR-H Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 100000,
+      "coinsCost": 0,
+      "imprisonmentYears": 180,
+      "rarity": "Эпический",
+      "buyPrice": 27500,
+      "fenceMin": 11000,
+      "fenceMax": 16500,
+      "descriptionRu": "Мощная штурмовая винтовка.",
+      "requires": [
+        "kl545_m1"
+      ],
+      "children": [
+        "starh_m2"
+      ],
+      "catalogItemId": "starh_m1",
+      "weaponId": "starh_m1",
+      "iconId": "starh_m1"
+    },
+    {
+      "id": "starh_m2",
+      "nameRu": "STAR-H Mk2",
+      "nameEn": "STAR-H Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 190,
+      "rarity": "Эпический",
+      "buyPrice": 27500,
+      "fenceMin": 11000,
+      "fenceMax": 16500,
+      "descriptionRu": "",
+      "requires": [
+        "starh_m1"
+      ],
+      "children": [
+        "starh_m3"
+      ],
+      "catalogItemId": "starh_m2",
+      "weaponId": "starh_m2",
+      "iconId": "starh_m2"
+    },
+    {
+      "id": "starh_m3",
+      "nameRu": "STAR-H Mk3",
+      "nameEn": "STAR-H Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 400000,
+      "coinsCost": 0,
+      "imprisonmentYears": 200,
+      "rarity": "Эпический",
+      "buyPrice": 27500,
+      "fenceMin": 11000,
+      "fenceMax": 16500,
+      "descriptionRu": "",
+      "requires": [
+        "starh_m2"
+      ],
+      "children": [],
+      "catalogItemId": "starh_m3",
+      "weaponId": "starh_m3",
+      "iconId": "starh_m3"
+    },
+    {
+      "id": "drm14_m1",
+      "nameRu": "DRM-14 Mk1",
+      "nameEn": "DRM-14 Mk1",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 950,
+      "rarity": "Легендарный",
+      "buyPrice": 103500,
+      "fenceMin": 41400,
+      "fenceMax": 62100,
+      "descriptionRu": "Винтовка для стрельбы на большую дистанцию.",
+      "requires": [
+        "rc556_m1"
+      ],
+      "children": [
+        "drm14_m2"
+      ],
+      "catalogItemId": "drm14_m1",
+      "weaponId": "drm14_m1",
+      "iconId": "drm14_m1"
+    },
+    {
+      "id": "drm14_m2",
+      "nameRu": "DRM-14 Mk2",
+      "nameEn": "DRM-14 Mk2",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 400000,
+      "coinsCost": 0,
+      "imprisonmentYears": 975,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 41400,
+      "fenceMax": 62100,
+      "descriptionRu": "",
+      "requires": [
+        "drm14_m1"
+      ],
+      "children": [
+        "drm14_m3"
+      ],
+      "catalogItemId": "weapon_drm14_mk2",
+      "weaponId": "weapon_drm14_mk2",
+      "iconId": "weapon_drm14_mk2"
+    },
+    {
+      "id": "drm14_m3",
+      "nameRu": "DRM-14 Mk3",
+      "nameEn": "DRM-14 Mk3",
+      "branchId": "weapons",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 800000,
+      "coinsCost": 0,
+      "imprisonmentYears": 1000,
+      "rarity": "Легендарный",
+      "buyPrice": null,
+      "fenceMin": 41400,
+      "fenceMax": 62100,
+      "descriptionRu": "",
+      "requires": [
+        "drm14_m2"
+      ],
+      "children": [],
+      "catalogItemId": "weapon_drm14_mk3",
+      "weaponId": "weapon_drm14_mk3",
+      "iconId": "weapon_drm14_mk3"
+    },
+    {
+      "id": "police_radio_1",
+      "nameRu": "Полицейская рация",
+      "nameEn": "Police Radio",
+      "branchId": "gadgets",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 25000,
+      "coinsCost": 0,
+      "imprisonmentYears": 60,
+      "rarity": "Эпический",
+      "buyPrice": 10000,
+      "fenceMin": 1000,
+      "fenceMax": 1500,
+      "descriptionRu": "Показывает расположение ближайших патрулей на карте и ленту столкновений в Лути-Бей.",
+      "requires": [],
+      "children": [],
+      "catalogItemId": "police_radio_1",
+      "weaponId": null,
+      "iconId": "police_radio_1"
+    },
+    {
+      "id": "police_badge_1",
+      "nameRu": "Жетон сержанта",
+      "nameEn": "Sergeant's Badge",
+      "branchId": "documents",
+      "wikiCategory": "Документы",
+      "requiredTier": 1,
+      "researchCost": 30000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": 8000,
+      "fenceMin": 800,
+      "fenceMax": 1200,
+      "descriptionRu": "На службе в полиции позволяет единожды выбрать экипировку сержанта. Можно обменять в бартере.",
+      "requires": [],
+      "children": [
+        "police_badge_2"
+      ],
+      "catalogItemId": "police_badge_1",
+      "weaponId": null,
+      "iconId": "police_badge_1"
+    },
+    {
+      "id": "police_badge_2",
+      "nameRu": "Жетон лейтенанта",
+      "nameEn": "Lieutenant's Badge",
+      "branchId": "documents",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 2,
+      "researchCost": 200000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": 40000,
+      "fenceMin": 4000,
+      "fenceMax": 6000,
+      "descriptionRu": "На службе в полиции позволяет единожды выбрать экипировку лейтенанта.",
+      "requires": [
+        "police_badge_1"
+      ],
+      "children": [
+        "police_badge_3"
+      ],
+      "catalogItemId": "police_badge_2",
+      "weaponId": null,
+      "iconId": "police_badge_2"
+    },
+    {
+      "id": "police_badge_3",
+      "nameRu": "Жетон капитана",
+      "nameEn": "Captain's Badge",
+      "branchId": "documents",
+      "wikiCategory": "Модификации оружия",
+      "requiredTier": 3,
+      "researchCost": 500000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Легендарный",
+      "buyPrice": 100000,
+      "fenceMin": 10000,
+      "fenceMax": 15000,
+      "descriptionRu": "На службе в полиции позволяет единожды выбрать экипировку капитана.",
+      "requires": [
+        "police_badge_2"
+      ],
+      "children": [],
+      "catalogItemId": "police_badge_3",
+      "weaponId": null,
+      "iconId": "police_badge_3"
+    },
+    {
+      "id": "barbed_wire_1",
+      "nameRu": "Колючая проволока",
+      "nameEn": "Barbed Wire",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 1,
+      "researchCost": 60000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Необычный",
+      "buyPrice": null,
+      "fenceMin": 20000,
+      "fenceMax": 30000,
+      "descriptionRu": "Устанавливается в слот системы безопасности забора. Наносит урон и замедляет тех, кто пытается перелезть через забор или ворота.",
+      "requires": [],
+      "children": [
+        "barbed_wire_electric_1"
+      ],
+      "catalogItemId": "barbed_wire_1",
+      "weaponId": null,
+      "iconId": "barbed_wire_1"
+    },
+    {
+      "id": "barbed_wire_electric_1",
+      "nameRu": "Колючая проволока под напряжением",
+      "nameEn": "Electrified Barbed Wire",
+      "branchId": "buildings",
+      "wikiCategory": "Постройки",
+      "requiredTier": 2,
+      "researchCost": 180000,
+      "coinsCost": 0,
+      "imprisonmentYears": 0,
+      "rarity": "Эпический",
+      "buyPrice": null,
+      "fenceMin": 40000,
+      "fenceMax": 60000,
+      "descriptionRu": "Устанавливается в слот системы безопасности забора. Наносит повышенный урон и замедляет тех, кто пытается перелезть через забор или ворота.",
+      "requires": [
+        "barbed_wire_1"
+      ],
+      "children": [],
+      "catalogItemId": "barbed_wire_electric_1",
+      "weaponId": null,
+      "iconId": "barbed_wire_electric_1"
+    }
+  ]
+}

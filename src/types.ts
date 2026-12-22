@@ -2,7 +2,7 @@ export type ThemeId = 'auto' | 'noir' | 'paper';
 
 export type ResolvedThemeId = 'noir' | 'paper';
 
-export type ActiveTab = 'raid' | 'loadout' | 'prices' | 'map';
+export type ActiveTab = 'raid' | 'loadout' | 'supplies' | 'prices' | 'map';
 
 export type DecoderOptimizeMode = 'cheap' | 'slots';
 
@@ -182,3 +182,50 @@ export interface BagSpec {
   slots: number;
   iconId: string;
 }
+
+export type SupplyBranchId =
+  | 'weapons'
+  | 'gear'
+  | 'gadgets'
+  | 'vehicles'
+  | 'buildings'
+  | 'furniture'
+  | 'production'
+  | 'documents';
+
+export type SupplyModelArchetype =
+  | 'weapon'
+  | 'vehicle'
+  | 'car-part'
+  | 'armor'
+  | 'bag'
+  | 'med'
+  | 'breach'
+  | 'building'
+  | 'security'
+  | 'lab'
+  | 'storage'
+  | 'document';
+
+export interface SupplyNode {
+  id: string;
+  nameRu: string;
+  nameEn: string;
+  branchId: SupplyBranchId;
+  wikiCategory: string;
+  requiredTier: number;
+  researchCost: number;
+  coinsCost: number;
+  imprisonmentYears: number;
+  rarity: string;
+  buyPrice: number | null;
+  fenceMin: number | null;
+  fenceMax: number | null;
+  descriptionRu: string;
+  requires: string[];
+  children: string[];
+  catalogItemId: string | null;
+  weaponId: string | null;
+  iconId: string;
+}
+
