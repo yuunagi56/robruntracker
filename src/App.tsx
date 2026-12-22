@@ -4,6 +4,7 @@ import {
   Cloud,
   Copy,
   Crosshair,
+  Dices,
   Download,
   ExternalLink,
   GitBranch,
@@ -14,6 +15,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { BottomSheet } from './components/BottomSheet';
+import { CasinoOverlay } from './components/casino/CasinoOverlay';
 import { FederalRaidTimer } from './components/FederalRaidTimer';
 import { LoadoutBuilder } from './components/LoadoutBuilder';
 import { MapModule } from './components/MapModule';
@@ -141,6 +143,7 @@ export default function App() {
     return 'auto';
   });
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [casinoOpen, setCasinoOpen] = useState(false);
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedThemeId>(() => resolveTheme(theme));
 
   // Shared cross-tab state
@@ -446,9 +449,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col">
-      {/* Compact Single-Row Sticky Header (~50px): Brand + Live Timer Badge + Settings */}
+      {/* Compact Single-Row Sticky Header (~50px): Brand + Live Timer Badge + Casino + Settings */}
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md pt-safe">
-        <div className="max-w-xl mx-auto px-3.5 h-[50px] flex items-center justify-between gap-2">
+        <div className="max-w-xl mx-auto px-3 sm:px-3.5 h-[50px] flex items-center justify-between gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => handleSelectTab('raid')}
@@ -457,8 +460,22 @@ export default function App() {
             ROB RUN
           </button>
 
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <FederalRaidTimer variant="header" onOpenSettings={() => setSettingsOpen(true)} />
+
+            <button
+              type="button"
+              data-testid="open-casino-btn"
+              onClick={() => {
+                hapticTap('light');
+                setCasinoOpen(true);
+              }}
+              aria-label="Казино"
+              title="Казино"
+              className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] flex items-center justify-center text-[var(--ink)] shrink-0 transition-colors"
+            >
+              <Dices className="w-4 h-4" />
+            </button>
 
             <button
               type="button"
@@ -734,6 +751,9 @@ export default function App() {
           </div>
         </div>
       </BottomSheet>
+
+      {/* Full-Screen Casino Mini-Games Overlay */}
+      {casinoOpen && <CasinoOverlay onClose={() => setCasinoOpen(false)} />}
     </div>
   );
 }

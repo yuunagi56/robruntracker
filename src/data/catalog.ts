@@ -644,7 +644,8 @@ const ICON_AVAILABLE = new Set((iconManifest as { aliases: Record<string, string
 export function getIconSrc(id: string): string | null {
   const canonical = ICON_ALIASES[id] ?? id;
   if (ICON_AVAILABLE.has(id) || ICON_AVAILABLE.has(canonical)) {
-    return `${import.meta.env.BASE_URL}icons-webp/${canonical}.webp`;
+    const base = import.meta.env?.BASE_URL ?? '/';
+    return `${base}icons-webp/${canonical}.webp`;
   }
   return null;
 }
