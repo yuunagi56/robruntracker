@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ArrowRight, ShoppingBag } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   SUSPICIOUS_DOOR_BARTERS,
   evaluateSuspiciousDoorDeal,
@@ -7,11 +7,7 @@ import {
 import { formatUsd, getRarityColorVar } from '../data/catalog';
 import { ItemIcon } from './ItemIcon';
 
-interface BarterCalculatorProps {
-  onAddToLoadout: (items: Record<string, number>, label: string) => void;
-}
-
-export function BarterCalculator({ onAddToLoadout }: BarterCalculatorProps) {
+export function BarterCalculator() {
   const deals = useMemo(
     () => SUSPICIOUS_DOOR_BARTERS.map((deal) => evaluateSuspiciousDoorDeal(deal, 'fence')),
     []
@@ -22,7 +18,6 @@ export function BarterCalculator({ onAddToLoadout }: BarterCalculatorProps) {
       {deals.map((ev, idx) => {
         const { deal } = ev;
         const rarityColor = getRarityColorVar(ev.resultRarity);
-        const hasBuyableIngredients = Object.keys(ev.buyableIngredients).length > 0;
 
         return (
           <article
@@ -126,21 +121,6 @@ export function BarterCalculator({ onAddToLoadout }: BarterCalculatorProps) {
                 )}
               </div>
             </div>
-
-            {/* Optional "+ Ингредиенты в закуп" for shop-buyable ingredients */}
-            {hasBuyableIngredients && (
-              <button
-                type="button"
-                data-testid={`barter-add-loadout-${deal.id}`}
-                onClick={() =>
-                  onAddToLoadout(ev.buyableIngredients, ev.buyableIngredientsLabel)
-                }
-                className="w-full min-h-[38px] px-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] hover:border-[var(--accent)] text-xs font-semibold text-[var(--ink)] inline-flex items-center justify-center gap-1.5 transition-colors"
-              >
-                <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
-                <span>+ Ингредиенты в закуп</span>
-              </button>
-            )}
           </article>
         );
       })}

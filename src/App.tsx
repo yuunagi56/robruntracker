@@ -519,7 +519,6 @@ export default function App() {
             raidBurnedCost={raidBurnedCost}
             hasWipeGoal={wipeGoal.nodeIds.length > 0}
             onBankProfitToGoal={handleBankProfitToGoal}
-            onAddToLoadout={handleAddToLoadout}
           />
         )}
         {activeTab === 'map' && <MapModule onAddToLoadout={handleAddToLoadout} />}

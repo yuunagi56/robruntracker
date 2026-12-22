@@ -56,7 +56,6 @@ interface PricesCatalogProps {
   raidBurnedCost: number;
   hasWipeGoal: boolean;
   onBankProfitToGoal: (amount: number) => void;
-  onAddToLoadout: (items: Record<string, number>, label: string) => void;
 }
 
 export function PricesCatalog({
@@ -69,7 +68,6 @@ export function PricesCatalog({
   raidBurnedCost,
   hasWipeGoal,
   onBankProfitToGoal,
-  onAddToLoadout,
 }: PricesCatalogProps) {
   const [scope, setScope] = useState<'loot' | 'base' | 'barter'>('loot');
   const [search, setSearch] = useState('');
@@ -339,7 +337,7 @@ export function PricesCatalog({
       </div>
 
       {scope === 'barter' ? (
-        <BarterCalculator onAddToLoadout={onAddToLoadout} />
+        <BarterCalculator />
       ) : (
         <>
           {/* Category Horizontal Scroller */}
