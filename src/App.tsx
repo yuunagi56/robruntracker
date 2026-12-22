@@ -4,9 +4,9 @@ import {
   Cloud,
   Copy,
   Crosshair,
-  Dices,
   Download,
   ExternalLink,
+  Gamepad2,
   GitBranch,
   HardDrive,
   Map as MapIcon,
@@ -34,6 +34,7 @@ import {
   pluralizeRu,
 } from './data/catalog';
 import { SUPPLY_NODES_BY_ID, SUPPLY_NODE_IDS } from './data/supplyCatalog';
+import { normalizeThemeId } from './data/themes';
 import type {
   ActiveTab,
   ResolvedThemeId,
@@ -51,6 +52,7 @@ import {
 import {
   copyToClipboard,
   hapticNotify,
+  hapticSelect,
   hapticTap,
   initTelegramWebApp,
   resolveTheme,
@@ -135,8 +137,8 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('raid');
   const [theme, setTheme] = useState<ThemeId>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_THEME_KEY) as ThemeId | null;
-      if (saved && THEMES.some((t) => t.id === saved)) return saved;
+      const saved = localStorage.getItem(STORAGE_THEME_KEY);
+      if (saved) return normalizeThemeId(saved, 'auto');
     } catch {
       // ignore
     }
@@ -209,8 +211,8 @@ export default function App() {
           if (cloud.savedPresets && cloud.savedPresets.length > 0) {
             setSavedPresets(cloud.savedPresets);
           }
-          if (cloud.theme && THEMES.some((t) => t.id === cloud.theme)) {
-            setTheme(cloud.theme);
+          if (cloud.theme) {
+            setTheme(normalizeThemeId(cloud.theme, 'auto'));
           }
           if (cloud.bagId && BAG_OPTIONS.some((b) => b.id === cloud.bagId)) {
             setBagId(cloud.bagId);
@@ -407,8 +409,8 @@ export default function App() {
     setWipeGoal(result.data.wipeGoal);
     setSavedPresets(result.data.savedPresets);
     // Legacy custom barters field (`b`) in old RR1 codes is safely ignored.
-    if (result.data.theme && THEMES.some((t) => t.id === result.data.theme)) {
-      setTheme(result.data.theme);
+    if (result.data.theme) {
+      setTheme(normalizeThemeId(result.data.theme, 'auto'));
     }
     if (result.data.bagId && BAG_OPTIONS.some((b) => b.id === result.data.bagId)) {
       setBagId(result.data.bagId);
@@ -443,19 +445,19 @@ export default function App() {
   };
 
   const handleSelectTheme = (nextTheme: ThemeId) => {
-    hapticTap('medium');
+    hapticSelect();
     setTheme(nextTheme);
   };
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col">
-      {/* Compact Single-Row Sticky Header (~50px): Brand + Live Timer Badge + Casino + Settings */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md pt-safe">
-        <div className="max-w-xl mx-auto px-3 sm:px-3.5 h-[50px] flex items-center justify-between gap-1.5 sm:gap-2">
+      {/* Compact Single-Row Sticky Header (~50px): Brand + Live Timer Badge + Mini-Games + Settings */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--tabbar-bg)] backdrop-blur-md pt-safe">
+        <div className="max-w-xl mx-auto px-2.5 sm:px-3.5 h-[50px] flex items-center justify-between gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => handleSelectTab('raid')}
-            className="font-display text-lg font-bold tracking-wider text-[var(--ink)] whitespace-nowrap shrink-0"
+            className="font-display text-[17px] sm:text-lg font-bold tracking-wider text-[var(--ink)] whitespace-nowrap shrink-0"
           >
             ROB RUN
           </button>
@@ -465,16 +467,17 @@ export default function App() {
 
             <button
               type="button"
-              data-testid="open-casino-btn"
+              data-testid="open-minigames-btn"
               onClick={() => {
                 hapticTap('light');
                 setCasinoOpen(true);
               }}
-              aria-label="Казино"
-              title="Казино"
-              className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] flex items-center justify-center text-[var(--ink)] shrink-0 transition-colors"
+              aria-label="Мини-игры"
+              title="Мини-игры"
+              className="h-9 px-2 sm:px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] inline-flex items-center justify-center gap-1 text-[11px] sm:text-xs font-semibold text-[var(--ink)] whitespace-nowrap shrink-0 transition-colors"
             >
-              <Dices className="w-4 h-4" />
+              <Gamepad2 className="w-3.5 h-3.5 shrink-0" />
+              <span>Игры</span>
             </button>
 
             <button
@@ -571,7 +574,7 @@ export default function App() {
       {/* Fixed Bottom Tab Bar */}
       <nav
         aria-label="Основная навигация"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md pb-safe"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--border)] bg-[var(--tabbar-bg)] backdrop-blur-md pb-safe"
       >
         <div className="max-w-xl mx-auto grid grid-cols-5 h-16 items-center gap-0.5 px-1.5">
           {NAV_ITEMS.map((item) => {
@@ -588,11 +591,14 @@ export default function App() {
               <button
                 key={item.key}
                 type="button"
+                data-testid={`nav-tab-${item.key}`}
+                data-active={active ? 'true' : 'false'}
+                aria-current={active ? 'page' : undefined}
                 onClick={() => handleSelectTab(item.key)}
-                className={`relative my-1.5 min-h-[48px] px-0.5 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] ${
+                className={`relative my-1.5 min-h-[48px] px-0.5 rounded-2xl flex flex-col items-center justify-center gap-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] ${
                   active
                     ? 'bg-[var(--accent-soft)] text-[var(--ink)]'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                    : 'bg-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 }`}
               >
                 <div className="relative">
@@ -620,31 +626,53 @@ export default function App() {
         subtitle={`База ROB RUN · v${APP_META.gameVersion} · проверено ${APP_META.verifiedDate}`}
       >
         <div className="space-y-4">
-          {/* 3-option Theme Selector */}
+          {/* Compact 3×3 Theme Selector (9 themes: Auto + 8 dark/light palettes) */}
           <div className="space-y-2">
-            <div className="text-xs font-semibold text-[var(--ink)]">Тема оформления</div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[var(--ink)]">Тема оформления</span>
+              <span className="text-[11px] text-[var(--ink-muted)] truncate">
+                {theme === 'auto'
+                  ? `Авто → ${THEMES.find((t) => t.id === resolvedTheme)?.name ?? 'Тёмная'}`
+                  : THEMES.find((t) => t.id === theme)?.description}
+              </span>
+            </div>
+            <div
+              data-testid="theme-selector-grid"
+              className="grid grid-cols-3 gap-1.5"
+            >
               {THEMES.map((t) => {
                 const active = t.id === theme;
                 return (
                   <button
                     key={t.id}
                     type="button"
+                    data-testid={`theme-option-${t.id}`}
+                    aria-pressed={active}
                     onClick={() => handleSelectTheme(t.id)}
-                    className={`min-h-[60px] p-2.5 rounded-xl border flex flex-col items-start justify-between gap-1 text-left transition-colors ${
+                    className={`relative min-h-[44px] px-2 py-2 rounded-xl border flex items-center gap-1.5 text-left ${
                       active
-                        ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                        ? 'border-[var(--accent)] ring-1 ring-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)]'
                         : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--border-strong)]'
                     }`}
                   >
-                    <span className="text-xs font-semibold leading-tight">{t.name}</span>
                     <span
-                      className={`text-[10px] leading-tight ${
-                        active ? 'opacity-80' : 'text-[var(--ink-muted)]'
-                      }`}
-                    >
-                      {t.description}
+                      aria-hidden="true"
+                      className="w-5 h-5 rounded-full shrink-0 border border-[var(--border-strong)]"
+                      style={{
+                        background: `linear-gradient(135deg, ${t.bgHex} 50%, ${t.accentHex} 50%)`,
+                      }}
+                    />
+                    <span className="text-[11px] font-semibold leading-none whitespace-nowrap">
+                      {t.name}
                     </span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center shadow-sm"
+                      >
+                        <Check className="w-2.5 h-2.5 stroke-[3]" />
+                      </span>
+                    )}
                   </button>
                 );
               })}

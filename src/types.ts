@@ -1,6 +1,14 @@
-export type ThemeId = 'auto' | 'noir' | 'paper';
+export type ResolvedThemeId =
+  | 'dark'
+  | 'light'
+  | 'crimson'
+  | 'emerald'
+  | 'amber'
+  | 'violet'
+  | 'arctic'
+  | 'sand';
 
-export type ResolvedThemeId = 'noir' | 'paper';
+export type ThemeId = 'auto' | ResolvedThemeId;
 
 export type ActiveTab = 'raid' | 'loadout' | 'supplies' | 'prices' | 'map';
 

@@ -1,3 +1,4 @@
+import { normalizeThemeId } from '../data/themes';
 import type { BarterRecipe, SavedLoadoutPreset, ThemeId, WipeGoalState } from '../types';
 import { supportsTelegramCloudStorage } from './telegram';
 
@@ -225,8 +226,8 @@ export function decodeBackupCode(
       .slice(0, 20);
 
     const theme =
-      parsed.th === 'auto' || parsed.th === 'noir' || parsed.th === 'paper'
-        ? parsed.th
+      typeof parsed.th === 'string'
+        ? normalizeThemeId(parsed.th, 'auto')
         : undefined;
     const bagId = typeof parsed.bag === 'string' ? parsed.bag : undefined;
 
@@ -375,8 +376,8 @@ export async function loadProgressFromCloud(
   }
   if (base[CLOUD_KEYS.prefs]) {
     try {
-      const pr = JSON.parse(base[CLOUD_KEYS.prefs]) as { t?: ThemeId; b?: string };
-      if (pr.t === 'auto' || pr.t === 'noir' || pr.t === 'paper') result.theme = pr.t;
+      const pr = JSON.parse(base[CLOUD_KEYS.prefs]) as { t?: string; b?: string };
+      if (typeof pr.t === 'string') result.theme = normalizeThemeId(pr.t, 'auto');
       if (typeof pr.b === 'string') result.bagId = pr.b;
       hasAny = true;
     } catch {

@@ -116,19 +116,19 @@ export function FederalRaidTimer({ variant = 'full', onOpenSettings }: FederalRa
           onOpenSettings?.();
         }}
         aria-label={`Federal Raid через ${formatHeaderCountdown(msLeft)}, сервер ${config.region}. Открыть настройки`}
-        className="h-9 px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] inline-flex items-center gap-1.5 max-w-full min-w-0 transition-colors"
+        className="h-9 px-2 sm:px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] inline-flex items-center gap-1 sm:gap-1.5 max-w-full min-w-0 transition-colors"
       >
         <Clock
           className="w-3.5 h-3.5 shrink-0"
           style={{ color: isUrgent ? 'var(--danger)' : 'var(--ink-secondary)' }}
         />
         <span
-          className="font-mono-num text-xs font-semibold whitespace-nowrap truncate"
+          className="font-mono-num text-[11px] sm:text-xs font-semibold whitespace-nowrap truncate"
           style={{ color: isUrgent ? 'var(--danger)' : 'var(--ink)' }}
         >
           {formatHeaderCountdown(msLeft)}
         </span>
-        <span className="text-[11px] font-medium text-[var(--ink-muted)] whitespace-nowrap shrink-0">
+        <span className="text-[10.5px] sm:text-[11px] font-medium text-[var(--ink-muted)] whitespace-nowrap shrink-0">
           · {config.region}
         </span>
       </button>

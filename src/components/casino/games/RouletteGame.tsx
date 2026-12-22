@@ -37,9 +37,9 @@ const INITIAL_HISTORY: RouletteColor[] = [
 ];
 
 const COLOR_LABELS: Record<RouletteColor, string> = {
-  red: 'Красное ×2',
-  green: 'Зеро ×14',
-  black: 'Чёрное ×2',
+  red: 'Красный ×2',
+  green: 'Зелёный ×14',
+  black: 'Чёрный ×2',
 };
 
 export function RouletteGame({ balance, onDebit, onCredit }: RouletteGameProps) {
@@ -229,7 +229,7 @@ export function RouletteGame({ balance, onDebit, onCredit }: RouletteGameProps) 
                   <div className="flex flex-col items-center">
                     <ItemIcon
                       id="egg_faberge_1"
-                      alt="Зеро"
+                      alt="Зелёный сектор"
                       size="xs"
                       rarity="Экзотический"
                       eager
@@ -268,9 +268,9 @@ export function RouletteGame({ balance, onDebit, onCredit }: RouletteGameProps) 
       <div className="grid grid-cols-3 gap-2">
         {(
           [
-            { id: 'red', title: 'Красное', mult: '×2', bg: '#b91c1c' },
-            { id: 'green', title: 'Зеро', mult: '×14', bg: '#15803d' },
-            { id: 'black', title: 'Чёрное', mult: '×2', bg: '#18181c' },
+            { id: 'red', title: 'Красный', mult: '×2', bg: '#b91c1c' },
+            { id: 'green', title: 'Зелёный', mult: '×14', bg: '#15803d' },
+            { id: 'black', title: 'Чёрный', mult: '×2', bg: '#18181c' },
           ] as const
         ).map((opt) => {
           const active = selectedColor === opt.id;
@@ -311,7 +311,7 @@ export function RouletteGame({ balance, onDebit, onCredit }: RouletteGameProps) 
       >
         <RotateCw className={`w-4 h-4 ${spinning ? 'animate-spin' : ''}`} />
         <span>
-          {spinning ? 'Лента крутится...' : `Крутить (${COLOR_LABELS[selectedColor]})`}
+          {spinning ? 'Лента в движении...' : `Запустить (${COLOR_LABELS[selectedColor]})`}
         </span>
       </button>
     </div>

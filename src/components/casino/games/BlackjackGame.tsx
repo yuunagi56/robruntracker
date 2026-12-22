@@ -31,7 +31,7 @@ function CardTile({
   if (hidden) {
     return (
       <div
-        aria-label="Скрытая карта дилера"
+        aria-label="Скрытая карта Ленни"
         className="w-[54px] h-[78px] rounded-xl border-2 border-[var(--border-strong)] bg-[var(--surface-elevated)] flex items-center justify-center shadow-sm shrink-0 animate-node-reveal select-none"
       >
         <div className="w-[40px] h-[64px] rounded-lg border border-dashed border-[var(--ink-muted)]/45 flex items-center justify-center">
@@ -61,10 +61,10 @@ function CardTile({
 }
 
 const RESULT_COPY: Record<BlackjackResult, { label: string; kind: 'win' | 'loss' | 'push' }> = {
-  blackjack: { label: 'Блэкджек! Выплата 3:2', kind: 'win' },
-  win: { label: 'Победа! Выплата ×2', kind: 'win' },
-  push: { label: 'Ничья — ставка возвращена', kind: 'push' },
-  lose: { label: 'Дилер выиграл', kind: 'loss' },
+  blackjack: { label: '21 с раздачи! Бонус ×2.5', kind: 'win' },
+  win: { label: 'Победа! Бонус ×2', kind: 'win' },
+  push: { label: 'Ничья — взнос возвращён', kind: 'push' },
+  lose: { label: 'Ленни забрал раунд', kind: 'loss' },
 };
 
 export function BlackjackGame({ balance, onDebit, onCredit }: BlackjackGameProps) {
@@ -238,7 +238,7 @@ export function BlackjackGame({ balance, onDebit, onCredit }: BlackjackGameProps
         {/* Dealer Zone */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-[var(--ink-secondary)]">Дилер (Ленни)</span>
+            <span className="font-semibold text-[var(--ink-secondary)]">Ленни</span>
             <span
               data-testid="bj-dealer-score"
               className="font-mono-num font-bold text-[var(--ink)]"
@@ -251,7 +251,7 @@ export function BlackjackGame({ balance, onDebit, onCredit }: BlackjackGameProps
           <div className="min-h-[82px] flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {dealerHand.length === 0 ? (
               <div className="w-full h-[78px] rounded-xl border border-dashed border-[var(--border)] flex items-center justify-center text-xs text-[var(--ink-muted)]">
-                Дилер добирает до 17
+                Ленни добирает до 17
               </div>
             ) : (
               dealerHand.map((card, i) => (
@@ -286,7 +286,7 @@ export function BlackjackGame({ balance, onDebit, onCredit }: BlackjackGameProps
           <div className="min-h-[82px] flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {playerHand.length === 0 ? (
               <div className="w-full h-[78px] rounded-xl border border-dashed border-[var(--border)] flex items-center justify-center text-xs text-[var(--ink-muted)]">
-                Блэкджек 3:2 · Победа ×2
+                21 с раздачи ×2.5 · Победа ×2
               </div>
             ) : (
               playerHand.map((card) => <CardTile key={card.id} card={card} />)
@@ -361,7 +361,7 @@ export function BlackjackGame({ balance, onDebit, onCredit }: BlackjackGameProps
             className="w-full min-h-[48px] rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-bold inline-flex items-center justify-center gap-2 disabled:opacity-40 active:scale-[0.99] transition-transform"
           >
             <Play className="w-4 h-4 fill-current" />
-            <span>{phase === 'dealer' ? 'Ход дилера...' : 'Раздать карты'}</span>
+            <span>{phase === 'dealer' ? 'Ход Ленни...' : 'Раздать карты'}</span>
           </button>
         </>
       )}

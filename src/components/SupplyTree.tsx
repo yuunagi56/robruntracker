@@ -30,6 +30,7 @@ import {
   SUPPLY_NODES_BY_BRANCH,
   SUPPLY_NODES_BY_ID,
 } from '../data/supplyCatalog';
+import { isLightTheme } from '../data/themes';
 import type { ResolvedThemeId, SupplyBranchId, SupplyNode, WipeGoalState } from '../types';
 import {
   SUPPLY_BRANCHES,
@@ -750,10 +751,9 @@ export function SupplyTree({
             data-testid="supply-graph-scroller"
             className="overflow-auto max-h-[58vh] min-h-[340px] relative"
             style={{
-              backgroundImage:
-                theme === 'paper'
-                  ? 'radial-gradient(rgba(9,9,11,0.08) 1px, transparent 1px)'
-                  : 'radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)',
+              backgroundImage: isLightTheme(theme)
+                ? 'radial-gradient(rgba(28,25,23,0.11) 1px, transparent 1px)'
+                : 'radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)',
               backgroundSize: '18px 18px',
             }}
           >
@@ -880,12 +880,12 @@ export function SupplyTree({
                           rarity={node.rarity}
                         />
                         {unlocked && (
-                          <span className="absolute -right-1 -bottom-1 w-4 h-4 rounded-full bg-[var(--success)] text-black flex items-center justify-center shadow">
+                          <span className="absolute -right-1 -bottom-1 w-4 h-4 rounded-full bg-[var(--success)] text-[var(--success-ink)] flex items-center justify-center shadow">
                             <Check className="w-2.5 h-2.5 stroke-[3]" />
                           </span>
                         )}
                         {!unlocked && isGoal && (
-                          <span className="absolute -right-1 -bottom-1 w-4 h-4 rounded-full bg-[var(--warning)] text-black flex items-center justify-center shadow">
+                          <span className="absolute -right-1 -bottom-1 w-4 h-4 rounded-full bg-[var(--warning)] text-[var(--warning-ink)] flex items-center justify-center shadow">
                             <Target className="w-2.5 h-2.5 stroke-[2.5]" />
                           </span>
                         )}
@@ -1005,7 +1005,7 @@ export function SupplyTree({
                           }
                           className={`w-9 h-9 rounded-xl border shrink-0 flex items-center justify-center transition-colors ${
                             unlocked
-                              ? 'bg-[var(--success)] border-[var(--success)] text-black'
+                              ? 'bg-[var(--success)] border-[var(--success)] text-[var(--success-ink)]'
                               : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
                           }`}
                         >

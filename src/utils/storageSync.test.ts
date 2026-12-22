@@ -8,6 +8,7 @@ import {
 } from '../data/barters';
 import { ITEMS_BY_ID, buildLoadoutForBudgetFiltered } from '../data/catalog';
 import { SUPPLY_BY_ITEM_ID, SUPPLY_NODE_IDS, SUPPLY_NODES_BY_ID } from '../data/supplyCatalog';
+import { RESOLVED_THEME_IDS, THEMES, THEME_BG_HEX, isLightTheme, normalizeThemeId } from '../data/themes';
 import {
   decodeBackupCode,
   decodeUnlockedBitmask,
@@ -103,7 +104,7 @@ test('encodeBackupCode and decodeBackupCode keep backward compatibility with leg
         ingredients: [{ itemId: 'decoder_1', qty: 3 }],
       },
     ],
-    theme: 'noir' as const,
+    theme: 'crimson' as const,
     bagId: 'backpack_4',
   };
 
@@ -116,9 +117,53 @@ test('encodeBackupCode and decodeBackupCode keep backward compatibility with leg
     assert.deepEqual(decodedLegacy.data.unlockedIds, legacyPayload.unlockedIds);
     assert.deepEqual(decodedLegacy.data.wipeGoal, legacyPayload.wipeGoal);
     assert.equal(decodedLegacy.data.savedPresets.length, 1);
-    assert.equal(decodedLegacy.data.theme, 'noir');
+    assert.equal(decodedLegacy.data.theme, 'crimson');
     assert.equal(decodedLegacy.data.bagId, 'backpack_4');
     assert.equal(decodedLegacy.stats.unlockedCount, 3);
+  }
+
+  // Legacy 'noir' and 'paper' backup codes migrate seamlessly to 'dark' and 'light'
+  const oldNoirRaw = Buffer.from(
+    JSON.stringify({ v: 1, u: '', g: { n: [], s: 0 }, p: [], th: 'noir', bag: 'backpack_3' }),
+    'utf8'
+  )
+    .toString('base64')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+  const decodedOldNoir = decodeBackupCode(`RR1-${oldNoirRaw}`, SUPPLY_NODE_IDS);
+  assert.equal(decodedOldNoir.ok, true);
+  if (decodedOldNoir.ok) {
+    assert.equal(decodedOldNoir.data.theme, 'dark');
+  }
+
+  const oldPaperRaw = Buffer.from(
+    JSON.stringify({ v: 1, u: '', g: { n: [], s: 0 }, p: [], th: 'paper', bag: 'backpack_3' }),
+    'utf8'
+  )
+    .toString('base64')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+  const decodedOldPaper = decodeBackupCode(`RR1-${oldPaperRaw}`, SUPPLY_NODE_IDS);
+  assert.equal(decodedOldPaper.ok, true);
+  if (decodedOldPaper.ok) {
+    assert.equal(decodedOldPaper.data.theme, 'light');
+  }
+
+  // Unknown theme ID in backup safely falls back to 'auto'
+  const unknownThemeRaw = Buffer.from(
+    JSON.stringify({ v: 1, u: '', g: { n: [], s: 0 }, p: [], th: 'legacy_neon_999' }),
+    'utf8'
+  )
+    .toString('base64')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+  const decodedUnknown = decodeBackupCode(`RR1-${unknownThemeRaw}`, SUPPLY_NODE_IDS);
+  assert.equal(decodedUnknown.ok, true);
+  if (decodedUnknown.ok) {
+    assert.equal(decodedUnknown.data.theme, 'auto');
   }
 
   // New backup code without customBarters also round-trips cleanly
@@ -127,7 +172,7 @@ test('encodeBackupCode and decodeBackupCode keep backward compatibility with leg
       unlockedIds: legacyPayload.unlockedIds,
       wipeGoal: legacyPayload.wipeGoal,
       savedPresets: legacyPayload.savedPresets,
-      theme: 'paper',
+      theme: 'sand',
       bagId: 'backpack_3',
     },
     SUPPLY_NODE_IDS
@@ -136,12 +181,30 @@ test('encodeBackupCode and decodeBackupCode keep backward compatibility with leg
   assert.equal(decodedNew.ok, true);
   if (decodedNew.ok) {
     assert.deepEqual(decodedNew.data.unlockedIds, legacyPayload.unlockedIds);
-    assert.equal(decodedNew.data.theme, 'paper');
+    assert.equal(decodedNew.data.theme, 'sand');
   }
 
   assert.equal(decodeBackupCode('', SUPPLY_NODE_IDS).ok, false);
   assert.equal(decodeBackupCode('INVALID-CODE', SUPPLY_NODE_IDS).ok, false);
   assert.equal(decodeBackupCode('RR1-%%%not-base64%%%', SUPPLY_NODE_IDS).ok, false);
+});
+
+test('9-theme registry has valid hex codes, legacy migration, and safe fallbacks', () => {
+  assert.equal(THEMES.length, 9);
+  assert.equal(new Set(THEMES.map((t) => t.id)).size, 9);
+  for (const id of RESOLVED_THEME_IDS) {
+    assert.match(THEME_BG_HEX[id], /^#[0-9a-f]{6}$/i);
+  }
+  assert.equal(normalizeThemeId('noir'), 'dark');
+  assert.equal(normalizeThemeId('paper'), 'light');
+  assert.equal(normalizeThemeId('CRIMSON'), 'crimson');
+  assert.equal(normalizeThemeId('unknown_theme'), 'auto');
+  assert.equal(normalizeThemeId(null), 'auto');
+  assert.equal(isLightTheme('light'), true);
+  assert.equal(isLightTheme('sand'), true);
+  assert.equal(isLightTheme('dark'), false);
+  assert.equal(isLightTheme('crimson'), false);
+  assert.equal(isLightTheme('arctic'), false);
 });
 
 test('SUSPICIOUS_DOOR_BARTERS has all 9 real deals backed by robrun-data.json with accurate verdicts', () => {

@@ -8,7 +8,6 @@ import type {
   DecoderOptimizeMode,
   MapSummary,
   RaidBuildingSpec,
-  ThemeId,
   WeaponGroup,
   WeaponItem,
 } from '../types';
@@ -130,17 +129,7 @@ export const BUYABLE_WEAPON_GROUPS: WeaponGroup[] = WEAPON_GROUPS.map((g) => {
   };
 }).filter((g): g is WeaponGroup => g !== null);
 
-export const THEMES: {
-  id: ThemeId;
-  name: string;
-  description: string;
-  swatchBg: string;
-  swatchAccent: string;
-}[] = [
-  { id: 'auto', name: 'Авто (Telegram)', description: 'По теме клиента', swatchBg: '#18181c', swatchAccent: '#e4e4e7' },
-  { id: 'noir', name: 'Тёмная', description: 'Строгий ч/б', swatchBg: '#08080a', swatchAccent: '#ffffff' },
-  { id: 'paper', name: 'Светлая', description: 'Дневной режим', swatchBg: '#f6f6f8', swatchAccent: '#09090b' },
-];
+export { THEMES } from './themes';
 
 export const BAG_OPTIONS: BagSpec[] = [
   { id: 'none', nameRu: 'Без сумки (карманы)', slots: 10, iconId: 'belt_1' },

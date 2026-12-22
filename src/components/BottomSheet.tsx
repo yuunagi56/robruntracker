@@ -70,7 +70,7 @@ export function BottomSheet({
                   hapticTap('light');
                   onClose();
                 }}
-                className="w-10 h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--ink)] hover:border-[var(--accent)] transition-colors"
+                className="w-10 h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--ink)] hover:border-[var(--accent)]"
               >
                 <X className="w-4 h-4" />
               </button>

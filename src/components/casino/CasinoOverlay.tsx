@@ -41,8 +41,8 @@ const CASINO_GAMES: {
   title: string;
   icon: typeof TrendingUp;
 }[] = [
-  { id: 'crash', label: 'Краш', title: 'Уход от облавы', icon: TrendingUp },
-  { id: 'roulette', label: 'Рулетка', title: 'Лента Лути-Бея', icon: Disc3 },
+  { id: 'crash', label: 'Облава', title: 'Уход от облавы', icon: TrendingUp },
+  { id: 'roulette', label: 'Барабан', title: 'Лента Лути-Бея', icon: Disc3 },
   { id: 'mines', label: 'Сейфы', title: 'Взлом сейфов', icon: Grid3x3 },
   { id: 'cases', label: 'Груз', title: 'Вскрытие груза', icon: PackageOpen },
   { id: 'blackjack', label: '21', title: 'Стол у Ленни', icon: Spade },
@@ -156,45 +156,55 @@ export function CasinoOverlay({ onClose }: CasinoOverlayProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Казино ROB RUN"
-      data-testid="casino-overlay"
+      aria-label="Мини-игры ROB RUN"
+      data-testid="minigames-overlay"
       className="fixed inset-0 z-50 bg-[var(--bg)] text-[var(--ink)] flex flex-col overflow-hidden"
     >
       {/* Top Bar + Quick 5-Game Selector */}
-      <header className="shrink-0 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md pt-safe">
+      <header className="shrink-0 border-b border-[var(--border)] bg-[var(--tabbar-bg)] backdrop-blur-md pt-safe">
         <div className="max-w-xl mx-auto px-3 h-[54px] flex items-center justify-between gap-2">
-          <button
-            type="button"
-            data-testid="casino-close-btn"
-            onClick={() => {
-              hapticTap('light');
-              onClose();
-            }}
-            className="min-h-[38px] px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)] whitespace-nowrap shrink-0 transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Назад</span>
-          </button>
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              data-testid="minigames-close-btn"
+              onClick={() => {
+                hapticTap('light');
+                onClose();
+              }}
+              className="min-h-[38px] px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)] whitespace-nowrap shrink-0 transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Назад</span>
+            </button>
+            <div className="min-w-0 hidden min-[350px]:block">
+              <div className="text-xs font-bold text-[var(--ink)] leading-tight truncate">
+                Мини-игры
+              </div>
+              <div className="text-[9.5px] text-[var(--ink-muted)] leading-tight truncate">
+                Симулятор
+              </div>
+            </div>
+          </div>
 
-          <div className="flex items-center gap-1.5 min-w-0">
+          <div className="flex items-center gap-1.5 min-w-0 shrink-0">
             <div className="text-right min-w-0">
               <div
-                data-testid="casino-balance"
+                data-testid="minigames-balance"
                 className="font-mono-num text-[15px] font-bold tracking-tight text-[var(--ink)] whitespace-nowrap leading-tight"
               >
                 {formatUsd(state.balance)}
               </div>
               <div className="text-[9px] font-semibold uppercase tracking-wider text-[var(--ink-muted)] leading-none mt-0.5 whitespace-nowrap">
-                Фан-баланс
+                Игровые фишки
               </div>
             </div>
 
             {needsTopup && (
               <button
                 type="button"
-                data-testid="casino-topup-btn"
+                data-testid="minigames-topup-btn"
                 onClick={handleFreeTopup}
-                className="min-h-[34px] px-2 rounded-xl bg-[var(--success)] text-white font-mono-num text-[11px] font-bold inline-flex items-center gap-0.5 whitespace-nowrap shrink-0 active:scale-[0.97] transition-transform"
+                className="min-h-[34px] px-2 rounded-xl bg-[var(--success)] text-[var(--success-ink)] font-mono-num text-[11px] font-bold inline-flex items-center gap-0.5 whitespace-nowrap shrink-0 active:scale-[0.97] transition-transform"
               >
                 <Plus className="w-3 h-3" />
                 <span>50k $</span>
@@ -203,8 +213,8 @@ export function CasinoOverlay({ onClose }: CasinoOverlayProps) {
 
             <button
               type="button"
-              data-testid="casino-stats-btn"
-              aria-label="Статистика казино"
+              data-testid="minigames-stats-btn"
+              aria-label="Статистика мини-игр"
               onClick={() => {
                 hapticTap('light');
                 setResetDone(false);
@@ -297,19 +307,19 @@ export function CasinoOverlay({ onClose }: CasinoOverlayProps) {
         </div>
       </div>
 
-      {/* Stats & Balance Reset BottomSheet */}
+      {/* Stats & Virtual Score Reset BottomSheet */}
       <BottomSheet
         open={statsOpen}
         onClose={() => setStatsOpen(false)}
-        title="Статистика казино"
-        subtitle="Виртуальный фан-баланс · хранится локально"
+        title="Статистика мини-игр"
+        subtitle="Режим ожидания · виртуальные очки"
       >
-        <div className="space-y-3.5" data-testid="casino-stats-sheet">
+        <div className="space-y-3.5" data-testid="minigames-stats-sheet">
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5">
               <div className="text-[10px] text-[var(--ink-muted)] leading-tight">Раундов</div>
               <div
-                data-testid="casino-stat-rounds"
+                data-testid="minigames-stat-rounds"
                 className="font-mono-num text-base font-bold text-[var(--ink)] mt-1"
               >
                 {state.stats.roundsPlayed}
@@ -322,7 +332,7 @@ export function CasinoOverlay({ onClose }: CasinoOverlayProps) {
               </div>
             </div>
             <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5">
-              <div className="text-[10px] text-[var(--ink-muted)] leading-tight">Макс. Краш</div>
+              <div className="text-[10px] text-[var(--ink-muted)] leading-tight">Макс. множ.</div>
               <div className="font-mono-num text-base font-bold text-[var(--warning)] mt-1">
                 {state.stats.maxCrashMultiplier > 0
                   ? `${state.stats.maxCrashMultiplier.toFixed(2)}×`
@@ -371,20 +381,20 @@ export function CasinoOverlay({ onClose }: CasinoOverlayProps) {
 
           <button
             type="button"
-            data-testid="casino-reset-btn"
+            data-testid="minigames-reset-btn"
             onClick={handleResetBalance}
             className="w-full min-h-[42px] px-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] hover:border-[var(--accent)] text-xs font-semibold text-[var(--ink)] inline-flex items-center justify-center gap-1.5 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>
               {resetDone
-                ? 'Баланс сброшен до 100 000 $ ✓'
-                : `Сбросить баланс до ${formatUsd(INITIAL_FUN_BALANCE)}`}
+                ? 'Игровые фишки сброшены до 100 000 $ ✓'
+                : `Сбросить фишки до ${formatUsd(INITIAL_FUN_BALANCE)}`}
             </span>
           </button>
 
           <p className="text-[11px] text-[var(--ink-muted)] leading-snug text-center">
-            Развлекательный режим на виртуальные фан-деньги. Не влияет на расчёты трекера, цели вайпа и бэкапы.
+            Симулятор · без реальных денег. Виртуальные очки не влияют на расчёты трекера, цели вайпа и бэкапы.
           </p>
         </div>
       </BottomSheet>

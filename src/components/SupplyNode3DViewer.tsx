@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RotateCcw } from 'lucide-react';
+import { isLightTheme } from '../data/themes';
 import type { ResolvedThemeId, SupplyModelArchetype, SupplyNode } from '../types';
 import { classifySupplyModelArchetype } from '../utils/supplyTree';
 import { hapticTap } from '../utils/telegram';
@@ -514,7 +515,7 @@ export function SupplyNode3DViewer({ node, theme, unlocked }: SupplyNode3DViewer
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const isLight = theme === 'paper';
+    const isLight = isLightTheme(theme);
     // Always use a sleek dark studio stage so metallic silhouettes & rarity accents pop on both themes
     scene.background = new THREE.Color(isLight ? 0x181922 : 0x0d0e13);
 

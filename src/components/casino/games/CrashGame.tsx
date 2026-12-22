@@ -330,7 +330,7 @@ export function CrashGame({ balance, onDebit, onCredit }: CrashGameProps) {
             {multiplier.toFixed(2)}×
           </div>
           <div className="mt-1 text-xs font-medium text-[var(--ink-secondary)]">
-            {phase === 'idle' && 'Сделайте ставку и успейте уйти до облавы'}
+            {phase === 'idle' && 'Укажите взнос и успейте уйти до облавы'}
             {phase === 'running' && (
               <span className="inline-flex items-center gap-1 text-[var(--warning)] font-semibold">
                 <TrendingUp className="w-3.5 h-3.5" /> В бегах · забрать {formatUsd(currentPayout)}
@@ -400,7 +400,7 @@ export function CrashGame({ balance, onDebit, onCredit }: CrashGameProps) {
           type="button"
           data-testid="crash-cashout-btn"
           onClick={() => executeCashout(multiplier)}
-          className="w-full min-h-[48px] rounded-2xl bg-[var(--success)] text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-lg active:scale-[0.99] transition-transform"
+          className="w-full min-h-[48px] rounded-2xl bg-[var(--success)] text-[var(--success-ink)] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-lg active:scale-[0.99] transition-transform"
         >
           <span>Забрать (+{formatUsd(currentPayout)})</span>
         </button>

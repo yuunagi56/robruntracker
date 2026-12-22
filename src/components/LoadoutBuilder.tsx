@@ -321,47 +321,53 @@ export function LoadoutBuilder({
   };
 
   return (
-    <div className={`space-y-3 ${cartSummary.totalCount > 0 ? 'pb-floating-safe' : 'pb-6'}`}>
-      {/* Header + Save, Budget & Bag Quick Controls */}
+    <div className={`space-y-2 ${cartSummary.totalCount > 0 ? 'pb-floating-safe' : 'pb-6'}`}>
+      {/* Row 1: Compact Title + Save & Budget Actions */}
       <div className="space-y-2">
-        <div className="min-w-0">
-          <h1 className="font-display text-lg sm:text-2xl font-semibold tracking-tight text-[var(--ink)] leading-tight">
-            Конструктор закупа
-          </h1>
-          <p className="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">
-            {BUYABLE_WEAPON_GROUPS.length} моделей ({BUYABLE_WEAPONS.length} мод.) · только покупное
-          </p>
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="font-display text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink)] leading-tight truncate">
+              Конструктор закупа
+            </h1>
+            <p className="text-[10.5px] sm:text-xs text-[var(--ink-muted)] leading-tight truncate">
+              {BUYABLE_WEAPON_GROUPS.length} моделей ({BUYABLE_WEAPONS.length} мод.) · покупное
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              disabled={cartSummary.totalCount === 0}
+              onClick={() => {
+                hapticTap('medium');
+                setPresetName('');
+                setSaveSheetOpen(true);
+              }}
+              className="min-h-[32px] px-2 sm:px-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-35 transition-opacity"
+            >
+              <BookmarkPlus className="w-3.5 h-3.5 shrink-0" />
+              <span>Сохранить</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                hapticTap('light');
+                setShowBudgetPanel((v) => !v);
+              }}
+              className={`min-h-[32px] px-2 sm:px-2.5 rounded-xl border text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
+                showBudgetPanel
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span>Бюджет</span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            disabled={cartSummary.totalCount === 0}
-            onClick={() => {
-              hapticTap('medium');
-              setPresetName('');
-              setSaveSheetOpen(true);
-            }}
-            className="min-h-[34px] px-2 sm:px-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-35 transition-opacity"
-          >
-            <BookmarkPlus className="w-3.5 h-3.5 shrink-0" />
-            <span>Сохранить</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              hapticTap('light');
-              setShowBudgetPanel((v) => !v);
-            }}
-            className={`min-h-[34px] px-2 sm:px-2.5 rounded-xl border text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
-              showBudgetPanel
-                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span>На бюджет</span>
-          </button>
+        {/* Row 2: Compact Bag Chip + Only-Unlocked Switch in ONE row at 360px */}
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => {
@@ -369,7 +375,7 @@ export function LoadoutBuilder({
               setBagSheetOpen(true);
             }}
             aria-label="Выбрать сумку"
-            className={`min-h-[34px] px-2 sm:px-2.5 rounded-xl border text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
+            className={`min-h-[34px] px-2 rounded-xl border text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
               cartSummary.isOverloaded
                 ? 'border-[var(--danger)] bg-[var(--danger)]/10 text-[var(--danger)]'
                 : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]'
@@ -377,18 +383,53 @@ export function LoadoutBuilder({
           >
             <Backpack className="w-3.5 h-3.5 shrink-0" />
             <span>{formatBagShortName(activeBag)}</span>
-            <span className="font-mono-num text-[11px] opacity-75">
+            <span className="font-mono-num text-[10.5px] opacity-75">
               · {activeBag.slots}&nbsp;сл.
             </span>
             <ChevronDown className="w-3 h-3 shrink-0 opacity-75" />
           </button>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={onlyUnlocked}
+            onClick={() => {
+              hapticTap('light');
+              setOnlyUnlocked((v) => !v);
+            }}
+            className={`flex-1 min-w-0 min-h-[34px] px-2 rounded-xl border flex items-center justify-between gap-1.5 text-[11px] transition-colors ${
+              onlyUnlocked
+                ? 'border-[var(--success)]/70 bg-[var(--success)]/10 text-[var(--ink)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+            }`}
+          >
+            <span className="flex items-center gap-1.5 min-w-0">
+              <span
+                aria-hidden="true"
+                className={`w-7 h-4 rounded-full p-0.5 flex items-center transition-colors shrink-0 ${
+                  onlyUnlocked ? 'bg-[var(--success)] justify-end' : 'bg-[var(--border-strong)] justify-start'
+                }`}
+              >
+                <span className="w-3 h-3 rounded-full bg-white shadow-sm block" />
+              </span>
+              <span className="font-semibold truncate">Только изученное</span>
+            </span>
+            <span className="font-mono-num text-[10px] text-[var(--ink-muted)] whitespace-nowrap shrink-0">
+              {onlyUnlocked
+                ? hiddenCount > 0
+                  ? `−${hiddenCount}`
+                  : 'всё'
+                : `${unlockedSupplyIds.size}`}
+            </span>
+          </button>
         </div>
 
-        {/* Collapsible Interactive 3D Loadout Showcase (no duplicate price/count badges) */}
+        {/* Collapsible 3D Loadout Showcase — collapsed by default when cart is empty */}
         <Loadout3DShowcase
           items={cart}
           bagId={activeBag.id}
           collapsible
+          autoExpandWhenNonEmpty
           hideOverlayBadges
         />
 
@@ -562,7 +603,7 @@ export function LoadoutBuilder({
 
       {/* Category Horizontal Bar */}
       <div className="relative">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pr-8">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pr-7">
           {GROUP_TABS.map((tab) => {
             const active = tab.key === group;
             return (
@@ -573,7 +614,7 @@ export function LoadoutBuilder({
                   hapticTap('light');
                   setGroup(tab.key);
                 }}
-                className={`min-h-[42px] px-3.5 rounded-xl border text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                className={`min-h-[34px] px-3 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   active
                     ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
@@ -586,36 +627,36 @@ export function LoadoutBuilder({
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 bottom-0.5 w-8 bg-gradient-to-l from-[var(--bg)] to-transparent flex items-center justify-end"
+          className="pointer-events-none absolute right-0 top-0 bottom-0.5 w-7 bg-gradient-to-l from-[var(--bg)] to-transparent flex items-center justify-end"
         >
           <ChevronRight className="w-4 h-4 text-[var(--ink-muted)]" />
         </div>
       </div>
 
-      {/* Search & Filters */}
-      <div className="space-y-2">
+      {/* Compact Search & Filters */}
+      <div className="space-y-1.5">
         <div className="relative w-full">
-          <Search className="w-4 h-4 text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Поиск модели оружия или предмета..."
-            className="w-full min-h-[44px] pl-9 pr-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+            className="w-full min-h-[36px] pl-8 pr-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs sm:text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
           />
           {search && (
             <button
               type="button"
               aria-label="Очистить поиск"
               onClick={() => setSearch('')}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[var(--ink-muted)]"
+              className="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-[var(--ink-muted)]"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </button>
           )}
         </div>
 
-        <div className={`grid gap-2 ${group === 'weapons' ? 'grid-cols-2' : 'grid-cols-1'}`}>
+        <div className={`grid gap-1.5 ${group === 'weapons' ? 'grid-cols-2' : 'grid-cols-1'}`}>
           {group === 'weapons' && (
             <select
               aria-label="Сортировка оружия"
@@ -623,7 +664,7 @@ export function LoadoutBuilder({
               onChange={(e) =>
                 setSortBy(e.target.value as 'dps' | 'price-asc' | 'price-desc' | 'damage')
               }
-              className="min-h-[42px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--ink)]"
+              className="min-h-[34px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink)]"
             >
               <option value="dps">Сортировка: По DPS</option>
               <option value="damage">По урону</option>
@@ -636,7 +677,7 @@ export function LoadoutBuilder({
             aria-label="Фильтр редкости"
             value={rarityFilter}
             onChange={(e) => setRarityFilter(e.target.value)}
-            className="min-h-[42px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--ink)]"
+            className="min-h-[34px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink)]"
           >
             <option value="all">Все редкости</option>
             <option value="Обычный">Обычный</option>
@@ -646,41 +687,6 @@ export function LoadoutBuilder({
             <option value="Экзотический">Экзотический</option>
           </select>
         </div>
-
-        {/* Toggle: Only Unlocked from Supply Tree */}
-        <button
-          type="button"
-          role="switch"
-          aria-checked={onlyUnlocked}
-          onClick={() => {
-            hapticTap('light');
-            setOnlyUnlocked((v) => !v);
-          }}
-          className={`w-full min-h-[40px] px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-xs transition-colors ${
-            onlyUnlocked
-              ? 'border-[var(--success)]/70 bg-[var(--success)]/10 text-[var(--ink)]'
-              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
-          }`}
-        >
-          <span className="flex items-center gap-2 min-w-0">
-            <span
-              aria-hidden="true"
-              className={`w-8 h-4.5 rounded-full p-0.5 flex items-center transition-colors shrink-0 ${
-                onlyUnlocked ? 'bg-[var(--success)] justify-end' : 'bg-[var(--border-strong)] justify-start'
-              }`}
-            >
-              <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm block" />
-            </span>
-            <span className="font-semibold truncate">Только изученное мной</span>
-          </span>
-          <span className="font-mono-num text-[11px] text-[var(--ink-muted)] whitespace-nowrap shrink-0">
-            {onlyUnlocked
-              ? hiddenCount > 0
-                ? `скрыто ${hiddenCount}`
-                : 'всё доступно'
-              : `поставок: ${unlockedSupplyIds.size}`}
-          </span>
-        </button>
       </div>
 
       {/* Items List */}
@@ -1048,8 +1054,8 @@ export function LoadoutBuilder({
                   className="min-h-[24px] px-2 py-0.5 rounded-lg text-[11px] font-mono-num font-semibold inline-flex items-center gap-1 max-w-full transition-opacity hover:opacity-90"
                   style={{
                     backgroundColor: cartSummary.isOverloaded
-                      ? 'rgba(239, 68, 68, 0.25)'
-                      : 'rgba(128, 128, 128, 0.22)',
+                      ? 'rgba(220, 38, 38, 0.28)'
+                      : 'color-mix(in srgb, var(--accent-ink) 14%, transparent)',
                   }}
                   aria-label="Сменить сумку"
                 >

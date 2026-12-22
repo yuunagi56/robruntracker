@@ -46,15 +46,15 @@ export function BetControls({
     >
       <div className="flex items-center justify-between gap-2">
         <label
-          htmlFor="casino-bet-input"
+          htmlFor="minigames-entry-input"
           className="text-xs font-semibold text-[var(--ink-secondary)] whitespace-nowrap"
         >
-          Ставка
+          Взнос
         </label>
         <div className="relative flex items-center flex-1 max-w-[190px]">
           <input
-            id="casino-bet-input"
-            data-testid="casino-bet-input"
+            id="minigames-entry-input"
+            data-testid="minigames-entry-input"
             type="text"
             inputMode="numeric"
             disabled={disabled}
@@ -116,10 +116,10 @@ export function BetControls({
       {isInvalid && !disabled && (
         <div className="text-[11px] text-[var(--danger)] leading-snug">
           {maxBet <= 0
-            ? 'Баланс пуст — нажмите «+50k $» в шапке для бесплатного пополнения.'
+            ? 'Фишки закончились — нажмите «+50k $» в шапке для бесплатного пополнения.'
             : bet <= 0
-            ? 'Введите ставку больше 0 $.'
-            : `Ставка превышает баланс (${formatUsd(maxBet)}).`}
+            ? 'Укажите взнос больше 0 $.'
+            : `Взнос превышает доступные фишки (${formatUsd(maxBet)}).`}
         </div>
       )}
     </div>

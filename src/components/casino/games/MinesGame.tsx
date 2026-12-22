@@ -237,7 +237,7 @@ export function MinesGame({ balance, onDebit, onCredit }: MinesGameProps) {
           data-testid="mines-cashout-btn"
           disabled={safeOpened <= 0}
           onClick={() => handleCashout()}
-          className="w-full min-h-[48px] rounded-2xl bg-[var(--success)] text-white text-sm font-bold inline-flex items-center justify-center gap-2 disabled:opacity-45 active:scale-[0.99] transition-transform"
+          className="w-full min-h-[48px] rounded-2xl bg-[var(--success)] text-[var(--success-ink)] text-sm font-bold inline-flex items-center justify-center gap-2 disabled:opacity-45 active:scale-[0.99] transition-transform"
         >
           <span>
             {safeOpened > 0

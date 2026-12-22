@@ -124,6 +124,16 @@ export function PricesCatalog({
     }
   };
 
+  const handleInspectBarterIngredient = (itemId: string, fallbackName: string) => {
+    const item = ALL_ITEMS.find((i) => i.id === itemId);
+    const targetScope = item && BASE_ONLY_CATEGORIES.has(item.categoryRu) ? 'base' : 'loot';
+    setScope(targetScope);
+    setCategory('all');
+    setRarity('all');
+    setSearch(item?.nameRu ?? fallbackName);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const getAvgValue = (item: (typeof ALL_ITEMS)[number]) => {
     if (item.fenceMin !== null && item.fenceMax !== null) {
       return Math.round((item.fenceMin + item.fenceMax) / 2);
@@ -337,7 +347,7 @@ export function PricesCatalog({
       </div>
 
       {scope === 'barter' ? (
-        <BarterCalculator />
+        <BarterCalculator onInspectIngredient={handleInspectBarterIngredient} />
       ) : (
         <>
           {/* Category Horizontal Scroller */}

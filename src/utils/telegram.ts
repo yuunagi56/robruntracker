@@ -1,3 +1,4 @@
+import { THEME_BG_HEX, normalizeThemeId } from '../data/themes';
 import type { ResolvedThemeId, ThemeId } from '../types';
 
 interface TelegramWebApp {
@@ -39,11 +40,6 @@ declare global {
   }
 }
 
-const THEME_HEX: Record<ResolvedThemeId, string> = {
-  noir: '#08080a',
-  paper: '#f6f6f8',
-};
-
 function supportsWebAppVersion(tg: TelegramWebApp | undefined, minVersion: string): boolean {
   if (!tg) return false;
   try {
@@ -72,19 +68,20 @@ export function supportsTelegramCloudStorage(): boolean {
   return Boolean(tg?.CloudStorage && supportsWebAppVersion(tg, '6.9'));
 }
 
-export function resolveTheme(theme: ThemeId): ResolvedThemeId {
-  if (theme === 'noir' || theme === 'paper') return theme;
+export function resolveTheme(theme: ThemeId | string): ResolvedThemeId {
+  const normalized = normalizeThemeId(theme, 'auto');
+  if (normalized !== 'auto') return normalized;
   try {
     const scheme = window.Telegram?.WebApp?.colorScheme;
-    if (scheme === 'light') return 'paper';
-    if (scheme === 'dark') return 'noir';
+    if (scheme === 'light') return 'light';
+    if (scheme === 'dark') return 'dark';
     if (window.matchMedia?.('(prefers-color-scheme: light)').matches) {
-      return 'paper';
+      return 'light';
     }
   } catch {
     // ignore
   }
-  return 'noir';
+  return 'dark';
 }
 
 export function initTelegramWebApp(theme: ThemeId): void {
@@ -103,12 +100,24 @@ export function syncTelegramTheme(theme: ThemeId): void {
   const tg = window.Telegram?.WebApp;
   if (!tg || !supportsWebAppVersion(tg, '6.1')) return;
   const resolved = resolveTheme(theme);
-  const hex = THEME_HEX[resolved];
+  const bgHex = THEME_BG_HEX[resolved];
   try {
-    tg.setHeaderColor?.(hex);
-    tg.setBackgroundColor?.(hex);
+    tg.setBackgroundColor?.(bgHex);
   } catch {
     // Ignore unsupported Telegram client versions
+  }
+  try {
+    if (supportsWebAppVersion(tg, '6.9')) {
+      tg.setHeaderColor?.(bgHex);
+    } else {
+      tg.setHeaderColor?.('bg_color');
+    }
+  } catch {
+    try {
+      tg.setHeaderColor?.('bg_color');
+    } catch {
+      // ignore
+    }
   }
 }
 
@@ -117,6 +126,16 @@ export function hapticTap(style: 'light' | 'medium' | 'heavy' = 'light'): void {
   if (!supportsWebAppVersion(tg, '6.1')) return;
   try {
     tg?.HapticFeedback?.impactOccurred(style);
+  } catch {
+    // Ignore outside Telegram
+  }
+}
+
+export function hapticSelect(): void {
+  const tg = window.Telegram?.WebApp;
+  if (!supportsWebAppVersion(tg, '6.1')) return;
+  try {
+    tg?.HapticFeedback?.selectionChanged();
   } catch {
     // Ignore outside Telegram
   }

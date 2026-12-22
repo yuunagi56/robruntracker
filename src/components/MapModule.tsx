@@ -796,11 +796,11 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
               }}
               className={`min-h-[34px] px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 ${
                 showServices
-                  ? 'border-[#22c55e] bg-[#22c55e]/15 text-[var(--ink)]'
+                  ? 'border-[var(--success)] bg-[var(--success)]/15 text-[var(--ink)]'
                   : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)]'
               }`}
             >
-              <LogOut className="w-3.5 h-3.5 text-[#22c55e]" />
+              <LogOut className="w-3.5 h-3.5 text-[var(--success)]" />
               Выходы и Больница
             </button>
             <button
@@ -811,11 +811,11 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
               }}
               className={`min-h-[34px] px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 ${
                 showDangerZones
-                  ? 'border-[#ff4d4d] bg-[#ff4d4d]/15 text-[var(--ink)]'
+                  ? 'border-[var(--danger)] bg-[var(--danger)]/15 text-[var(--ink)]'
                   : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)]'
               }`}
             >
-              <Flame className="w-3.5 h-3.5 text-[#ff4d4d]" />
+              <Flame className="w-3.5 h-3.5 text-[var(--danger)]" />
               PvP-зоны
             </button>
             {activeFilterCount > 0 && (
