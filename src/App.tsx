@@ -34,7 +34,6 @@ import {
 import { SUPPLY_NODES_BY_ID, SUPPLY_NODE_IDS } from './data/supplyCatalog';
 import type {
   ActiveTab,
-  BarterRecipe,
   ResolvedThemeId,
   SavedLoadoutPreset,
   ThemeId,
@@ -64,7 +63,6 @@ const STORAGE_UNLOCKED_KEY = 'robrun_supply_unlocked_v1';
 const STORAGE_WIPE_GOAL_KEY = 'robrun_wipe_goal_v1';
 const STORAGE_BAG_KEY = 'robrun_loadout_bag_v1';
 const STORAGE_PRESETS_KEY = 'robrun_loadout_presets_v1';
-const STORAGE_BARTERS_KEY = 'robrun_custom_barters_v1';
 
 const NAV_ITEMS: { key: ActiveTab; label: string; icon: typeof Shield }[] = [
   { key: 'raid', label: 'Рейд', icon: Shield },
@@ -131,17 +129,6 @@ function loadSavedPresets(): SavedLoadoutPreset[] {
   }
 }
 
-function loadCustomBarters(): BarterRecipe[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_BARTERS_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as BarterRecipe[]) : [];
-  } catch {
-    return [];
-  }
-}
-
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('raid');
   const [theme, setTheme] = useState<ThemeId>(() => {
@@ -188,7 +175,6 @@ export default function App() {
   const [savedPresets, setSavedPresets] = useState<SavedLoadoutPreset[]>(() =>
     loadSavedPresets()
   );
-  const [customBarters, setCustomBarters] = useState<BarterRecipe[]>(() => loadCustomBarters());
 
   // Settings backup UI state
   const [backupCopied, setBackupCopied] = useState(false);
@@ -219,9 +205,6 @@ export default function App() {
           }
           if (cloud.savedPresets && cloud.savedPresets.length > 0) {
             setSavedPresets(cloud.savedPresets);
-          }
-          if (cloud.customBarters && cloud.customBarters.length > 0) {
-            setCustomBarters(cloud.customBarters);
           }
           if (cloud.theme && THEMES.some((t) => t.id === cloud.theme)) {
             setTheme(cloud.theme);
@@ -311,14 +294,6 @@ export default function App() {
     }
   }, [savedPresets]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_BARTERS_KEY, JSON.stringify(customBarters));
-    } catch {
-      // ignore
-    }
-  }, [customBarters]);
-
   // Debounced Telegram CloudStorage sync whenever progress slices change
   useEffect(() => {
     if (!hasCloudStorage || !cloudHydratedRef.current) return;
@@ -328,7 +303,6 @@ export default function App() {
           unlockedIds: [...unlockedSupplyIds],
           wipeGoal,
           savedPresets,
-          customBarters,
           theme,
           bagId,
         },
@@ -341,7 +315,6 @@ export default function App() {
     unlockedSupplyIds,
     wipeGoal,
     savedPresets,
-    customBarters,
     theme,
     bagId,
   ]);
@@ -405,7 +378,6 @@ export default function App() {
         unlockedIds: [...unlockedSupplyIds],
         wipeGoal,
         savedPresets,
-        customBarters,
         theme,
         bagId,
       },
@@ -431,7 +403,7 @@ export default function App() {
     setUnlockedSupplyIds(new Set(result.data.unlockedIds));
     setWipeGoal(result.data.wipeGoal);
     setSavedPresets(result.data.savedPresets);
-    setCustomBarters(result.data.customBarters);
+    // Legacy custom barters field (`b`) in old RR1 codes is safely ignored.
     if (result.data.theme && THEMES.some((t) => t.id === result.data.theme)) {
       setTheme(result.data.theme);
     }
@@ -547,8 +519,7 @@ export default function App() {
             raidBurnedCost={raidBurnedCost}
             hasWipeGoal={wipeGoal.nodeIds.length > 0}
             onBankProfitToGoal={handleBankProfitToGoal}
-            customBarters={customBarters}
-            setCustomBarters={setCustomBarters}
+            onAddToLoadout={handleAddToLoadout}
           />
         )}
         {activeTab === 'map' && <MapModule onAddToLoadout={handleAddToLoadout} />}

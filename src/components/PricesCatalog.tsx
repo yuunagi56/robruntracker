@@ -24,7 +24,6 @@ import {
   getRarityOrder,
   pluralizeRu,
 } from '../data/catalog';
-import type { BarterRecipe } from '../types';
 import { copyToClipboard, hapticNotify, hapticTap } from '../utils/telegram';
 import { BarterCalculator } from './BarterCalculator';
 import { BottomSheet } from './BottomSheet';
@@ -57,8 +56,7 @@ interface PricesCatalogProps {
   raidBurnedCost: number;
   hasWipeGoal: boolean;
   onBankProfitToGoal: (amount: number) => void;
-  customBarters: BarterRecipe[];
-  setCustomBarters: React.Dispatch<React.SetStateAction<BarterRecipe[]>>;
+  onAddToLoadout: (items: Record<string, number>, label: string) => void;
 }
 
 export function PricesCatalog({
@@ -71,8 +69,7 @@ export function PricesCatalog({
   raidBurnedCost,
   hasWipeGoal,
   onBankProfitToGoal,
-  customBarters,
-  setCustomBarters,
+  onAddToLoadout,
 }: PricesCatalogProps) {
   const [scope, setScope] = useState<'loot' | 'base' | 'barter'>('loot');
   const [search, setSearch] = useState('');
@@ -285,11 +282,11 @@ export function PricesCatalog({
       <div className="space-y-3">
         <div>
           <h1 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink)]">
-            {scope === 'barter' ? 'Бартер и крафт' : 'База предметов'}
+            {scope === 'barter' ? 'Бартер' : 'База предметов'}
           </h1>
           <p className="text-xs text-[var(--ink-muted)] mt-0.5">
             {scope === 'barter'
-              ? 'сравнение прямой покупки и обмена по реальным ценам базы'
+              ? 'Подозрительная дверь · 9 сделок'
               : `${scopedItems.length} ${pluralizeRu(
                   scopedItems.length,
                   'предмет',
@@ -342,10 +339,7 @@ export function PricesCatalog({
       </div>
 
       {scope === 'barter' ? (
-        <BarterCalculator
-          customBarters={customBarters}
-          setCustomBarters={setCustomBarters}
-        />
+        <BarterCalculator onAddToLoadout={onAddToLoadout} />
       ) : (
         <>
           {/* Category Horizontal Scroller */}

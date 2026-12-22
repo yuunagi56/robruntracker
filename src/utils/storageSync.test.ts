@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { VERIFIED_BARTER_RECIPES, evaluateBarterRecipe } from '../data/barters';
-import { buildLoadoutForBudgetFiltered } from '../data/catalog';
+import {
+  DECODER_2_BASE_BARTER_COST,
+  SUSPICIOUS_DOOR_BARTERS,
+  compareDecoder2Variants,
+  evaluateSuspiciousDoorDeal,
+} from '../data/barters';
+import { ITEMS_BY_ID, buildLoadoutForBudgetFiltered } from '../data/catalog';
 import { SUPPLY_BY_ITEM_ID, SUPPLY_NODE_IDS, SUPPLY_NODES_BY_ID } from '../data/supplyCatalog';
 import {
   decodeBackupCode,
@@ -26,7 +31,6 @@ test('formatUsdCompact formats small, thousands, and millions cleanly for graph 
 });
 
 test('calculateMultiGoalCost deduplicates shared prerequisites across multiple wipe goals', () => {
-  // longhorn_wild is a prerequisite of buletti_soltempra
   const parent = SUPPLY_NODES_BY_ID['longhorn_wild'];
   const child = SUPPLY_NODES_BY_ID['buletti_soltempra'];
   assert.ok(parent && child, 'expected longhorn_wild & buletti_soltempra in supply catalog');
@@ -44,7 +48,6 @@ test('calculateMultiGoalCost deduplicates shared prerequisites across multiple w
     200_000
   );
 
-  // Since longhorn_wild is an ancestor of buletti_soltempra, targeting both must cost the same as targeting buletti_soltempra alone
   assert.equal(combined.totalRequiredUsd, justChild.totalRequiredUsd);
   assert.equal(combined.remainingUsd, Math.max(0, justChild.totalRequiredUsd - 200_000));
   assert.equal(new Set(combined.missingNodeIds).size, combined.missingNodeIds.length);
@@ -52,10 +55,8 @@ test('calculateMultiGoalCost deduplicates shared prerequisites across multiple w
 
 test('isLoadoutItemUnlocked unlocks starter items by default and gates researched items', () => {
   const emptyUnlocked = new Set<string>();
-  // Ammo is not gated by a Supply Tree node -> always unlocked
   assert.equal(isLoadoutItemUnlocked('ammo_9mm', emptyUnlocked, SUPPLY_BY_ITEM_ID), true);
 
-  // High-tier weapon requires its supply node
   const gatedNode = SUPPLY_BY_ITEM_ID['srreaper_m1'];
   assert.ok(gatedNode, 'expected srreaper_m1 supply node');
   assert.equal(isLoadoutItemUnlocked('srreaper_m1', emptyUnlocked, SUPPLY_BY_ITEM_ID), false);
@@ -86,8 +87,8 @@ test('encodeUnlockedBitmask and decodeUnlockedBitmask round-trip compactly for a
   assert.deepEqual(decoded, sample);
 });
 
-test('encodeBackupCode and decodeBackupCode round-trip progress and reject corrupted strings', () => {
-  const payload = {
+test('encodeBackupCode and decodeBackupCode keep backward compatibility with legacy custom barters field', () => {
+  const legacyPayload = {
     unlockedIds: [SUPPLY_NODE_IDS[0], SUPPLY_NODE_IDS[5], SUPPLY_NODE_IDS[42]],
     wipeGoal: { nodeIds: [SUPPLY_NODE_IDS[10], SUPPLY_NODE_IDS[20]], savedUsd: 350_000 },
     savedPresets: [
@@ -96,7 +97,7 @@ test('encodeBackupCode and decodeBackupCode round-trip progress and reject corru
     customBarters: [
       {
         id: 'b1',
-        name: 'Тест бартер',
+        name: 'Старый кастомный бартер',
         targetItemId: 'decoder_2',
         cashCost: 10_000,
         ingredients: [{ itemId: 'decoder_1', qty: 3 }],
@@ -106,19 +107,36 @@ test('encodeBackupCode and decodeBackupCode round-trip progress and reject corru
     bagId: 'backpack_4',
   };
 
-  const code = encodeBackupCode(payload, SUPPLY_NODE_IDS);
-  assert.ok(code.startsWith('RR1-'));
+  const legacyCode = encodeBackupCode(legacyPayload, SUPPLY_NODE_IDS);
+  assert.ok(legacyCode.startsWith('RR1-'));
 
-  const decoded = decodeBackupCode(code, SUPPLY_NODE_IDS);
-  assert.equal(decoded.ok, true);
-  if (decoded.ok) {
-    assert.deepEqual(decoded.data.unlockedIds, payload.unlockedIds);
-    assert.deepEqual(decoded.data.wipeGoal, payload.wipeGoal);
-    assert.equal(decoded.data.savedPresets.length, 1);
-    assert.equal(decoded.data.customBarters.length, 1);
-    assert.equal(decoded.data.theme, 'noir');
-    assert.equal(decoded.data.bagId, 'backpack_4');
-    assert.equal(decoded.stats.unlockedCount, 3);
+  const decodedLegacy = decodeBackupCode(legacyCode, SUPPLY_NODE_IDS);
+  assert.equal(decodedLegacy.ok, true);
+  if (decodedLegacy.ok) {
+    assert.deepEqual(decodedLegacy.data.unlockedIds, legacyPayload.unlockedIds);
+    assert.deepEqual(decodedLegacy.data.wipeGoal, legacyPayload.wipeGoal);
+    assert.equal(decodedLegacy.data.savedPresets.length, 1);
+    assert.equal(decodedLegacy.data.theme, 'noir');
+    assert.equal(decodedLegacy.data.bagId, 'backpack_4');
+    assert.equal(decodedLegacy.stats.unlockedCount, 3);
+  }
+
+  // New backup code without customBarters also round-trips cleanly
+  const newCode = encodeBackupCode(
+    {
+      unlockedIds: legacyPayload.unlockedIds,
+      wipeGoal: legacyPayload.wipeGoal,
+      savedPresets: legacyPayload.savedPresets,
+      theme: 'paper',
+      bagId: 'backpack_3',
+    },
+    SUPPLY_NODE_IDS
+  );
+  const decodedNew = decodeBackupCode(newCode, SUPPLY_NODE_IDS);
+  assert.equal(decodedNew.ok, true);
+  if (decodedNew.ok) {
+    assert.deepEqual(decodedNew.data.unlockedIds, legacyPayload.unlockedIds);
+    assert.equal(decodedNew.data.theme, 'paper');
   }
 
   assert.equal(decodeBackupCode('', SUPPLY_NODE_IDS).ok, false);
@@ -126,26 +144,64 @@ test('encodeBackupCode and decodeBackupCode round-trip progress and reject corru
   assert.equal(decodeBackupCode('RR1-%%%not-base64%%%', SUPPLY_NODE_IDS).ok, false);
 });
 
-test('evaluateBarterRecipe computes accurate savings and verdicts on real catalog prices', () => {
-  const decoderRecipe = VERIFIED_BARTER_RECIPES.find((r) => r.targetItemId === 'decoder_2');
-  assert.ok(decoderRecipe);
-  const evalBuy = evaluateBarterRecipe(decoderRecipe, 'buy');
-  assert.equal(evalBuy.cashCost, 10_000);
-  assert.ok(evalBuy.targetBuyPrice !== null && evalBuy.targetBuyPrice > 0);
-  assert.equal(evalBuy.totalCraftCost, evalBuy.ingredientsCost + 10_000);
-  assert.equal(evalBuy.savings, evalBuy.targetBuyPrice - evalBuy.totalCraftCost);
+test('SUSPICIOUS_DOOR_BARTERS has all 9 real deals backed by robrun-data.json with accurate verdicts', () => {
+  assert.equal(SUSPICIOUS_DOOR_BARTERS.length, 9);
+  assert.equal(DECODER_2_BASE_BARTER_COST, 13_750);
 
-  // Profitable custom craft: 1x decoder_1 + 1000 $ for decoder_2 (13 750 $) -> must say 'barter'
-  const profitable = evaluateBarterRecipe(
-    {
-      id: 'cheap',
-      name: 'Дешёвый обмен',
-      targetItemId: 'decoder_2',
-      cashCost: 1_000,
-      ingredients: [{ itemId: 'decoder_1', qty: 1 }],
-    },
-    'fence'
+  // Every result and ingredient ID must exist in robrun-data.json
+  for (const deal of SUSPICIOUS_DOOR_BARTERS) {
+    assert.ok(ITEMS_BY_ID[deal.resultItemId], `Missing result item ${deal.resultItemId}`);
+    for (const ing of deal.ingredients) {
+      assert.ok(ITEMS_BY_ID[ing.itemId], `Missing ingredient item ${ing.itemId}`);
+    }
+  }
+
+  // Deal #5: defense_module_3 is directly buyable (250k); barter costs 300k (fence) / 350k (buy) -> verdict 'buy'
+  const fuseDeal = SUSPICIOUS_DOOR_BARTERS.find((d) => d.id === 'door_defense_module_3')!;
+  assert.equal(fuseDeal.isDirectlyBuyable, true);
+  const fuseFence = evaluateSuspiciousDoorDeal(fuseDeal, 'fence');
+  assert.equal(fuseFence.totalCost, 300_000);
+  assert.equal(fuseFence.shopPrice, 250_000);
+  assert.equal(fuseFence.savings, -50_000);
+  assert.equal(fuseFence.verdict, 'buy');
+  assert.deepEqual(fuseFence.buyableIngredients, { defense_module_2: 1 });
+
+  // Deal #6 & #7: Decoder II variants are NOT directly buyable -> verdict 'barter-only', never fake 0 $ comparison
+  const decVar1 = evaluateSuspiciousDoorDeal(
+    SUSPICIOUS_DOOR_BARTERS.find((d) => d.id === 'door_decoder_2_decoders')!,
+    'buy'
   );
-  assert.equal(profitable.verdict, 'barter');
-  assert.ok((profitable.savings ?? 0) > 0);
+  assert.equal(decVar1.verdict, 'barter-only');
+  assert.equal(decVar1.shopPrice, null);
+  assert.equal(decVar1.totalCost, 13_750);
+  assert.equal(decVar1.ingredientBreakdown[0].source, 'loot-fallback');
+
+  // Variant comparison flips accurately between fence mode (camera cheaper) and buy mode (decoders cheaper)
+  const cmpFence = compareDecoder2Variants('fence');
+  assert.equal(cmpFence.cheaperDealId, 'door_decoder_2_camera');
+  assert.equal(cmpFence.savingsDiff, 13_750 - 1_875);
+
+  const cmpBuy = compareDecoder2Variants('buy');
+  assert.equal(cmpBuy.cheaperDealId, 'door_decoder_2_decoders');
+  assert.equal(cmpBuy.savingsDiff, 15_000 - 13_750);
+
+  // Deal #8: police_badge_2 is directly buyable (40k); fence = 15k (save 25k), buy = 120k (overpay 80k)
+  const badgeDeal = SUSPICIOUS_DOOR_BARTERS.find((d) => d.id === 'door_police_badge_2')!;
+  const badgeFence = evaluateSuspiciousDoorDeal(badgeDeal, 'fence');
+  assert.equal(badgeFence.verdict, 'barter');
+  assert.equal(badgeFence.savings, 25_000);
+  const badgeBuy = evaluateSuspiciousDoorDeal(badgeDeal, 'buy');
+  assert.equal(badgeBuy.verdict, 'buy');
+  assert.equal(badgeBuy.savings, -80_000);
+
+  // Deal #9: evict_plot_1 evaluates 50× decoder_2 + 5× decoder_3 without infinite recursion
+  const evictDeal = SUSPICIOUS_DOOR_BARTERS.find((d) => d.id === 'door_evict_plot_1')!;
+  const evictFence = evaluateSuspiciousDoorDeal(evictDeal, 'fence');
+  assert.equal(evictFence.verdict, 'barter-only');
+  assert.equal(evictFence.totalCost, 50 * 6_250 + 5 * 50_000);
+  const evictBuy = evaluateSuspiciousDoorDeal(evictDeal, 'buy');
+  assert.equal(evictBuy.totalCost, 50 * 13_750 + 5 * 50_000);
+  assert.equal(evictBuy.ingredientBreakdown[0].source, 'barter-nested');
+  assert.equal(evictBuy.ingredientBreakdown[1].source, 'loot-fallback');
+  assert.deepEqual(evictBuy.buyableIngredients, {});
 });

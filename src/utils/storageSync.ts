@@ -18,7 +18,7 @@ export interface ProgressBackupPayload {
   unlockedIds: string[];
   wipeGoal: WipeGoalState;
   savedPresets: SavedLoadoutPreset[];
-  customBarters: BarterRecipe[];
+  customBarters?: BarterRecipe[];
   theme?: ThemeId;
   bagId?: string;
 }
@@ -115,13 +115,17 @@ export function encodeBackupCode(
       m: p.items,
       c: p.createdAt,
     })),
-    b: payload.customBarters.slice(0, 20).map((b) => ({
-      i: b.id,
-      n: b.name.slice(0, 48),
-      t: b.targetItemId,
-      $: Math.max(0, Math.round(b.cashCost)),
-      g: b.ingredients.slice(0, 5).map((ing) => [ing.itemId, ing.qty] as const),
-    })),
+    ...(payload.customBarters && payload.customBarters.length > 0
+      ? {
+          b: payload.customBarters.slice(0, 20).map((b) => ({
+            i: b.id,
+            n: b.name.slice(0, 48),
+            t: b.targetItemId,
+            $: Math.max(0, Math.round(b.cashCost)),
+            g: b.ingredients.slice(0, 5).map((ing) => [ing.itemId, ing.qty] as const),
+          })),
+        }
+      : {}),
     th: payload.theme,
     bag: payload.bagId,
   };
@@ -329,11 +333,6 @@ export async function syncProgressToCloud(
       CLOUD_KEYS.presetsMeta,
       CLOUD_KEYS.presetsPrefix,
       JSON.stringify(payload.savedPresets.slice(0, 12))
-    ),
-    cloudWriteChunked(
-      CLOUD_KEYS.bartersMeta,
-      CLOUD_KEYS.bartersPrefix,
-      JSON.stringify(payload.customBarters.slice(0, 20))
     ),
   ]);
 }

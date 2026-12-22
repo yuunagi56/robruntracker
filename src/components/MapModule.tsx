@@ -855,8 +855,10 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
               <button
                 key={pin.id}
                 type="button"
+                data-testid="map-building-card"
+                data-building-id={pin.id}
                 onClick={() => handleOpenPin(pin.id)}
-                className="w-full min-h-[58px] rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] px-3 py-2.5 text-left flex items-center justify-between gap-2 transition-colors"
+                className="w-full min-h-[56px] rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] px-2.5 sm:px-3 py-2.5 text-left flex items-center justify-between gap-1.5 sm:gap-2 transition-colors"
               >
                 <div className="flex items-start gap-2 min-w-0 flex-1">
                   <span
@@ -864,7 +866,10 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
                     style={{ backgroundColor: tierMeta.color }}
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="text-[13px] sm:text-sm font-semibold text-[var(--ink)] leading-tight whitespace-normal break-words">
+                    <div
+                      data-testid="map-building-title"
+                      className="text-[13px] sm:text-sm font-semibold text-[var(--ink)] leading-snug whitespace-normal break-words"
+                    >
                       {pin.nameRu}
                     </div>
                     <div className="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5 flex flex-wrap items-center gap-x-1 gap-y-0.5">
@@ -880,8 +885,8 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 font-mono-num text-[11px] sm:text-xs font-semibold text-[var(--ink)] whitespace-nowrap shrink-0">
-                  <MapPinIcon className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+                <div className="flex items-center gap-0.5 sm:gap-1 font-mono-num text-[11px] sm:text-xs font-semibold text-[var(--ink)] whitespace-nowrap shrink-0">
+                  <MapPinIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink-muted)] shrink-0" />
                   <span>{pin.totalPoints}&nbsp;т.&nbsp;лута</span>
                 </div>
               </button>
@@ -914,22 +919,24 @@ export function MapModule({ onAddToLoadout }: MapModuleProps) {
               key={pin.id}
               type="button"
               onClick={() => handleOpenPin(pin.id)}
-              className="w-full min-h-[56px] rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] p-3 flex items-center justify-between gap-3 text-left"
+              className="w-full min-h-[56px] rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] px-2.5 sm:px-3 py-2.5 flex items-center justify-between gap-2 text-left"
             >
-              <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-start gap-2 min-w-0 flex-1">
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  className="w-2.5 h-2.5 rounded-full shrink-0 mt-1"
                   style={{ backgroundColor: TIER_META[pin.tier].color }}
                 />
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[var(--ink)]">{pin.nameRu}</div>
-                  <div className="text-xs text-[var(--ink-muted)]">
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] sm:text-sm font-semibold text-[var(--ink)] leading-snug whitespace-normal break-words">
+                    {pin.nameRu}
+                  </div>
+                  <div className="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">
                     {pin.category} · {pin.totalPoints}&nbsp;т.&nbsp;лута
                     {pin.keys.length > 0 ? ' · Нужен ключ' : ''}
                   </div>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-[var(--ink-secondary)] shrink-0">
+              <span className="text-xs font-semibold text-[var(--ink-secondary)] whitespace-nowrap shrink-0">
                 Открыть →
               </span>
             </button>
